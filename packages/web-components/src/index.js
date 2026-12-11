@@ -200,7 +200,7 @@ export class VlTabs extends HTMLElementBase {
     tabs.forEach((tab, i) => {
       tab.setAttribute("aria-selected", String(i === next));
       tab.tabIndex = i === next ? 0 : -1;
-      if (this._panels[i]) this._panels[i].setAttribute("aria-hidden", String(i !== next));
+      if (this._panels[i]) {\n        this._panels[i].setAttribute("aria-hidden", String(i !== next));\n        this._panels[i].hidden = i !== next;\n      }
     });
     this.setAttribute("selected", String(next));
     emit(this, "vl-change", { selectedIndex: next });
