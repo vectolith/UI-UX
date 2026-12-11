@@ -41,11 +41,69 @@ const styles = `
   button:disabled, input:disabled { opacity: .55; cursor: not-allowed; }
   button[data-variant="primary"] { color: #fff; background: var(--vl-color-accent-strong, #0033CC); border-color: transparent; }
   button[data-variant="danger"] { color: #fff; background: var(--vl-color-danger, #F06B72); border-color: transparent; }
+  button[data-variant="tertiary"] { background: transparent; border-color: transparent; }
+  button:hover:not(:disabled) { filter: brightness(1.08); }
+  button:active:not(:disabled) { transform: translateY(1px); }
   button[data-size="small"] { min-height: 2rem; padding: .375rem .75rem; }
   button[data-size="large"] { min-height: 3rem; padding: .75rem 1.25rem; }
   button[data-loading="true"] { cursor: progress; }
   button[data-loading="true"]::after { content: ""; display: inline-block; width: .85em; height: .85em; margin-inline-start: .65em; border: 2px solid currentColor; border-inline-end-color: transparent; border-radius: 50%; vertical-align: -.12em; animation: vl-spin .7s linear infinite; }
   @keyframes vl-spin { to { transform: rotate(360deg); } }
+  input[type="checkbox"][role="switch"] {
+    appearance: none;
+    position: relative;
+    width: 2.75rem;
+    min-width: 2.75rem;
+    height: 1.6rem;
+    min-height: 1.6rem;
+    padding: 0;
+    border: 1px solid var(--vl-color-border-strong, #46546A);
+    border-radius: 999px;
+    background: var(--vl-color-surface-elevated, #1B2330);
+    cursor: pointer;
+    vertical-align: middle;
+    transition: background-color var(--vl-motion-duration-fast, 120ms) ease, border-color var(--vl-motion-duration-fast, 120ms) ease;
+  }
+  input[type="checkbox"][role="switch"]::before {
+    content: "";
+    position: absolute;
+    width: 1.1rem;
+    height: 1.1rem;
+    inset-block-start: .2rem;
+    inset-inline-start: .2rem;
+    border-radius: 50%;
+    background: var(--vl-color-text, #F2F5FA);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, .24);
+    transition: transform var(--vl-motion-duration-fast, 120ms) ease;
+  }
+  input[type="checkbox"][role="switch"]:checked {
+    background: var(--vl-color-accent, #4D7CFF);
+    border-color: var(--vl-color-accent, #4D7CFF);
+  }
+  input[type="checkbox"][role="switch"]:checked::before { transform: translateX(1.15rem); background: #fff; }
+  input[type="checkbox"][role="switch"]:disabled { opacity: .55; cursor: not-allowed; }
+  input[type="checkbox"][role="switch"]:focus-visible { outline: 2px solid var(--vl-color-focus, #8FB0FF); outline-offset: 3px; }
+  dialog {
+    width: min(36rem, calc(100vw - 2rem));
+    max-width: calc(100vw - 2rem);
+    max-height: min(80vh, 48rem);
+    overflow: auto;
+    padding: 1.5rem;
+    color: var(--vl-color-text, #F2F5FA);
+    background: var(--vl-color-surface-elevated, #1B2330);
+    border: 1px solid var(--vl-color-border, #2B3545);
+    border-radius: var(--vl-radius-large, 12px);
+    box-shadow: 0 24px 80px rgba(0, 0, 0, .36);
+  }
+  dialog::backdrop { background: rgba(0, 0, 0, .56); backdrop-filter: blur(3px); }
+  @media (forced-colors: active) {
+    input[type="checkbox"][role="switch"] { forced-color-adjust: none; border-color: ButtonText; background: Canvas; }
+    input[type="checkbox"][role="switch"]::before { background: ButtonText; }
+    input[type="checkbox"][role="switch"]:checked { background: Highlight; border-color: Highlight; }
+    input[type="checkbox"][role="switch"]:checked::before { background: HighlightText; }
+    dialog { border: 2px solid CanvasText; }
+    dialog::backdrop { background: Canvas; }
+  }
   input { min-height: 2.5rem; max-width: 100%; padding: .5rem .75rem; color: inherit; background: var(--vl-color-surface, #141923); border: 1px solid var(--vl-color-border, #46546A); border-radius: var(--vl-radius-medium, 8px); }
   label { display: inline-flex; align-items: center; gap: .5rem; }
   input[type="checkbox"], input[type="radio"], input[type="range"] { accent-color: var(--vl-color-accent, #8B7CFF); }
@@ -226,6 +284,7 @@ export class VlCheckbox extends HTMLElementBase {
   connectedCallback() {
     if (!globalThis.document || this._input) return;
     const root = rootFor(this);
+    if (!this.hasAttribute("checked") && this.hasAttribute("default-checked")) this.setAttribute("checked", "");
     this._label = document.createElement("label");
     this._input = document.createElement("input");
     this._input.type = "checkbox";
@@ -288,6 +347,7 @@ export class VlSwitch extends HTMLElementBase {
   connectedCallback() {
     if (!globalThis.document || this._input) return;
     const root = rootFor(this);
+    if (!this.hasAttribute("checked") && this.hasAttribute("default-checked")) this.setAttribute("checked", "");
     this._label = document.createElement("label");
     this._input = document.createElement("input");
     this._input.type = "checkbox";

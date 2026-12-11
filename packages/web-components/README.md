@@ -87,4 +87,9 @@ Text fields now forward common native constraint and input-assistance attributes
 
 ### Button form behavior
 
-`vl-button` is form-associated. A `type="submit"` activation requests form submission, and `type="reset"` resets the associated form. Loading and disabled states suppress activation. The custom element does not act as a native submitter for submitter-specific name/value semantics; use a native button where those semantics are required.
+`vl-button` is form-associated. A `type="submit"` activation requests form submission, and `type="reset"` resets the associated form. Loading and disabled states suppress activation. The adapter requests form submission from the associated form, but does not yet reproduce all native submitter semantics (including submitter-specific name/value contribution and per-button form overrides). Use a native button when those semantics are required.
+
+
+## Interaction styling
+
+The web adapter uses native controls for keyboard and assistive-technology semantics. Switches receive a compact track-and-thumb treatment while retaining a native checkbox input with `role="switch"`. Button variants, pressed feedback, focus indicators, and dialog surfaces use semantic tokens with system-color fallbacks. Forced-colors and reduced-motion preferences take precedence over decorative effects.

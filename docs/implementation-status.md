@@ -35,3 +35,12 @@ This document records shipped repository artifacts separately from planned work.
 ## Definition of done
 
 A component or pattern is complete only when its contract, platform implementation, examples, automated tests, accessibility verification, responsive behavior, localization behavior, and documentation agree. A Figma frame or schema alone does not satisfy this definition.
+
+
+## Web adapter implementation update
+
+- Button styling now includes a distinct tertiary treatment, pressed feedback, and token-driven sizing.
+- Switches retain native checkbox semantics and now have a dedicated track/thumb treatment with focus and forced-colors behavior.
+- Dialog surfaces have a constrained responsive width, bounded height, visible boundary, and backdrop treatment.
+- Checkbox and switch initialize their live state from `default-checked` when no explicit `checked` attribute is present; form reset returns to that default.
+- Remaining web-runtime gaps include full submitter-specific button semantics, native browser integration coverage, and real-browser accessibility verification.

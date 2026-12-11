@@ -90,3 +90,23 @@ test("button declares form association and form lifecycle support", () => {
   assert.ok(elements.VlButton.observedAttributes.includes("form"));
   assert.equal(typeof elements.VlButton.prototype.formDisabledCallback, "function");
 });
+
+
+test("switch and checkbox support a default checked state on first connection", () => {
+  for (const Constructor of [elements.VlCheckbox, elements.VlSwitch]) {
+    assert.ok(Constructor.observedAttributes.includes("default-checked"));
+    assert.ok(Constructor.observedAttributes.includes("checked"));
+    assert.equal(typeof Constructor.prototype.formResetCallback, "function");
+  }
+});
+
+test("button variants and sizes are reflected through observed attributes", () => {
+  for (const name of ["variant", "size", "disabled", "loading", "type"]) {
+    assert.ok(elements.VlButton.observedAttributes.includes(name), name);
+  }
+});
+
+test("dialog exposes imperative show and close methods", () => {
+  assert.equal(typeof elements.VlDialog.prototype.show, "function");
+  assert.equal(typeof elements.VlDialog.prototype.close, "function");
+});
