@@ -10,20 +10,20 @@ This document records shipped repository artifacts separately from planned work.
 - Experience patterns for application shell, command palette, and data table.
 - TypeScript structural validators and type definitions.
 - CSS and native interchange token export.
-- Initial Web Component adapters for button, text field, checkbox, switch, tabs, dialog, and tooltip.
+- Initial Web Component adapters registered for all 20 foundational contracts. Several are semantic/native shells and are not yet contract-complete.
 - Python structural validation script for JSON specifications.
 - UX methodology, accessibility, responsive, localization, governance, platform, component-authoring, and QA documentation.
 - Research plan, journey map, and usability test templates.
 
 ## Known incomplete work
 
-- The Web Component adapter remains early-stage. Form association, robust state synchronization, full component parity, browser compatibility, SSR/hydration, and comprehensive DOM/assistive-technology tests are not complete.
+- The Web Component adapter remains early-stage. Form association, robust state synchronization, full component parity, browser compatibility, SSR/hydration, and comprehensive DOM/assistive-technology tests are not complete. Registration tests do not verify rendered browser behavior.
 - No React, Vue, Svelte, Angular, iOS, Android, desktop, game-engine, spatial, or embedded runtime adapters are implemented.
 - No complete live documentation site or interactive playground is implemented.
 - Visual regression, cross-browser, manual screen-reader, and end-to-end usability verification are incomplete.
 - Token values are provisional pending authoritative brand-token reconciliation.
 - Generated Android and Swift JSON are interchange artifacts, not compiled native resource or Swift packages.
-- Automated checks have not yet been confirmed green in GitHub Actions.
+- Local tests and browser behavior still require execution in a real development environment; this session has not established a passing test result.
 
 ## Definition of done
 
