@@ -1,56 +1,278 @@
 const HTMLElementBase = globalThis.HTMLElement ?? class {};
 
+const styles = `
+  :host { color: var(--vl-color-text, #F2F5FA); font: inherit; }
+  *, *::before, *::after { box-sizing: border-box; }
+  button, input { font: inherit; }
+  :focus-visible { outline: 2px solid var(--vl-color-focus, #8FB0FF); outline-offset: 2px; }
+  button { min-height: 2.5rem; padding: .625rem 1rem; border: 1px solid var(--vl-color-border, #46546A); border-radius: var(--vl-radius-medium, 8px); color: inherit; background: var(--vl-color-surface, #141923); cursor: pointer; }
+  button:disabled, input:disabled { opacity: .55; cursor: not-allowed; }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; animation: none !important; } }
+`;
+
+function rootFor(element) {
+  if (!element.shadowRoot) element.attachShadow({ mode: "open" });
+  if (!element.shadowRoot.querySelector("style[data-vl]")) {
+    const style = document.createElement("style");
+    style.dataset.vl = "";
+    style.textContent = styles;
+    element.shadowRoot.append(style);
+  }
+  return element.shadowRoot;
+}
+
+function emit(element, name, detail) {
+  element.dispatchEvent(new CustomEvent(name, { bubbles: true, composed: true, detail }));
+}
+
 export class VlButton extends HTMLElementBase {
   static observedAttributes = ["disabled", "variant", "size", "type"];
-
-  constructor() {
-    super();
-    this.attachShadow?.({ mode: "open" });
-  }
-
   connectedCallback() {
-    if (!this.shadowRoot || this.shadowRoot.childElementCount) return;
-    const style = document.createElement("style");
-    style.textContent = `
-      :host { display: inline-block; }
-      button { font: inherit; min-height: 2.5rem; padding: .625rem 1rem; border: 1px solid var(--vl-color-border, #46546A); border-radius: var(--vl-radius-medium, 8px); color: var(--vl-color-text, #F2F5FA); background: var(--vl-color-surface, #141923); cursor: pointer; }
-      button[data-variant="primary"] { color: white; background: var(--vl-color-accent-strong, #0033CC); border-color: transparent; }
-      button[data-variant="danger"] { color: white; background: var(--vl-color-danger, #B42332); border-color: transparent; }
-      button:focus-visible { outline: 2px solid var(--vl-color-focus, #8FB0FF); outline-offset: 2px; }
-      button:disabled { opacity: .55; cursor: not-allowed; }
-      @media (prefers-reduced-motion: no-preference) { button { transition: background-color 120ms ease, border-color 120ms ease; } }
-      @media (prefers-reduced-motion: reduce) { button { transition: none; } }
-    `;
+    if (!globalThis.document || this._button) return;
+    const root = rootFor(this);
     this._button = document.createElement("button");
-    this._button.type = this.getAttribute("type") || "button";
-    this._button.dataset.variant = this.getAttribute("variant") || "secondary";
-    this._button.disabled = this.hasAttribute("disabled");
-    const slot = document.createElement("slot");
-    this._button.append(slot);
-    this.shadowRoot.append(style, this._button);
-    this._syncAttributes();
+    this._button.append(document.createElement("slot"));
+    this._button.addEventListener("click", (event) => {
+      if (!this.hasAttribute("disabled")) emit(this, "vl-activate", { originalEvent: event });
+    });
+    root.append(this._button);
+    this._sync();
   }
-
-  attributeChangedCallback() {
-    this._syncAttributes();
-  }
-
-  _syncAttributes() {
+  attributeChangedCallback() { this._sync(); }
+  _sync() {
     if (!this._button) return;
     this._button.disabled = this.hasAttribute("disabled");
     this._button.type = this.getAttribute("type") || "button";
     this._button.dataset.variant = this.getAttribute("variant") || "secondary";
     this._button.dataset.size = this.getAttribute("size") || "medium";
+    this._button.setAttribute("part", "button");
   }
+  focus(options) { this._button?.focus(options); }
+}
 
-  focus(options) {
-    this._button?.focus(options);
+export class VlTextField extends HTMLElementBase {
+  static observedAttributes = ["disabled", "required", "readonly", "type", "value", "placeholder", "name"];
+  connectedCallback() {
+    if (!globalThis.document || this._input) return;
+    const root = rootFor(this);
+    this._label = document.createElement("label");
+    this._label.textContent = this.getAttribute("label") || "";
+    this._input = document.createElement("input");
+    this._input.id = "control";
+    this._label.htmlFor = this._input.id;
+    this._input.addEventListener("input", () => {
+      emit(this, "vl-input", { value: this._input.value });
+    });
+    this._input.addEventListener("change", () => {
+      emit(this, "vl-change", { value: this._input.value });
+    });
+    root.append(this._label, this._input);
+    this._sync();
+  }
+  attributeChangedCallback() { this._sync(); }
+  _sync() {
+    if (!this._input) return;
+    this._input.type = this.getAttribute("type") || "text";
+    this._input.disabled = this.hasAttribute("disabled");
+    this._input.required = this.hasAttribute("required");
+    this._input.readOnly = this.hasAttribute("readonly");
+    this._input.placeholder = this.getAttribute("placeholder") || "";
+    this._input.name = this.getAttribute("name") || "";
+    if (this.hasAttribute("value") && this._input.value !== this.getAttribute("value")) this._input.value = this.getAttribute("value");
+    this._label.textContent = this.getAttribute("label") || "";
+    this._label.hidden = !this._label.textContent;
+  }
+  get value() { return this._input?.value ?? this.getAttribute("value") ?? ""; }
+  set value(value) { if (this._input) this._input.value = String(value); this.setAttribute("value", String(value)); }
+  focus(options) { this._input?.focus(options); }
+}
+
+export class VlCheckbox extends HTMLElementBase {
+  static observedAttributes = ["checked", "disabled", "required", "name", "value"];
+  connectedCallback() {
+    if (!globalThis.document || this._input) return;
+    const root = rootFor(this);
+    this._label = document.createElement("label");
+    this._input = document.createElement("input");
+    this._input.type = "checkbox";
+    this._text = document.createElement("span");
+    this._text.append(document.createElement("slot"));
+    this._label.append(this._input, this._text);
+    this._input.addEventListener("change", () => {
+      this.toggleAttribute("checked", this._input.checked);
+      emit(this, "vl-change", { checked: this._input.checked });
+    });
+    root.append(this._label);
+    this._sync();
+  }
+  attributeChangedCallback() { this._sync(); }
+  _sync() {
+    if (!this._input) return;
+    this._input.checked = this.hasAttribute("checked");
+    this._input.disabled = this.hasAttribute("disabled");
+    this._input.required = this.hasAttribute("required");
+    this._input.name = this.getAttribute("name") || "";
+    this._input.value = this.getAttribute("value") || "on";
+  }
+  get checked() { return this._input?.checked ?? this.hasAttribute("checked"); }
+  set checked(value) { this.toggleAttribute("checked", Boolean(value)); }
+  focus(options) { this._input?.focus(options); }
+}
+
+export class VlSwitch extends VlCheckbox {
+  connectedCallback() {
+    super.connectedCallback();
+    if (this._input) this._input.setAttribute("role", "switch");
+  }
+}
+
+export class VlTabs extends HTMLElementBase {
+  connectedCallback() {
+    if (!globalThis.document || this._ready) return;
+    this._ready = true;
+    const root = rootFor(this);
+    this._list = document.createElement("div");
+    this._list.setAttribute("role", "tablist");
+    this._list.setAttribute("aria-label", this.getAttribute("label") || "Sections");
+    this._panel = document.createElement("div");
+    this._panel.setAttribute("part", "panel");
+    this._tabs = [...this.querySelectorAll("[data-tab]")];
+    this._panels = [...this.querySelectorAll("[data-panel]")];
+    this._tabs.forEach((source, index) => {
+      const tab = document.createElement("button");
+      tab.type = "button";
+      tab.id = `vl-tab-${index}`;
+      tab.setAttribute("role", "tab");
+      tab.textContent = source.textContent.trim();
+      tab.setAttribute("aria-controls", `vl-panel-${index}`);
+      tab.addEventListener("click", () => this.select(index));
+      tab.addEventListener("keydown", (event) => this._key(event, index));
+      this._list.append(tab);
+    });
+    this._panels.forEach((panel, index) => {
+      panel.id = `vl-panel-${index}`;
+      panel.setAttribute("role", "tabpanel");
+      panel.setAttribute("aria-labelledby", `vl-tab-${index}`);
+    });
+    root.append(this._list, this._panel);
+    this.select(Math.max(0, Number(this.getAttribute("selected") || 0)));
+  }
+  select(index) {
+    if (!this._list) return;
+    const tabs = [...this._list.children];
+    if (!tabs.length) return;
+    const next = Math.min(Math.max(0, index), tabs.length - 1);
+    tabs.forEach((tab, i) => {
+      tab.setAttribute("aria-selected", String(i === next));
+      tab.tabIndex = i === next ? 0 : -1;
+      this._panels[i]?.toggleAttribute("hidden", i !== next);
+    });
+    this.setAttribute("selected", String(next));
+    emit(this, "vl-change", { selectedIndex: next });
+  }
+  _key(event, index) {
+    const horizontal = this.getAttribute("orientation") !== "vertical";
+    const forward = horizontal ? "ArrowRight" : "ArrowDown";
+    const backward = horizontal ? "ArrowLeft" : "ArrowUp";
+    let next = index;
+    if (event.key === forward) next = (index + 1) % this._tabs.length;
+    else if (event.key === backward) next = (index - 1 + this._tabs.length) % this._tabs.length;
+    else if (event.key === "Home") next = 0;
+    else if (event.key === "End") next = this._tabs.length - 1;
+    else return;
+    event.preventDefault();
+    this.select(next);
+    this._list.children[next]?.focus();
+  }
+}
+
+export class VlDialog extends HTMLElementBase {
+  static observedAttributes = ["open", "label"];
+  connectedCallback() {
+    if (!globalThis.document || this._dialog) return;
+    const root = rootFor(this);
+    this._dialog = document.createElement("dialog");
+    this._dialog.setAttribute("part", "dialog");
+    this._dialog.setAttribute("aria-label", this.getAttribute("label") || "Dialog");
+    const content = document.createElement("slot");
+    this._dialog.append(content);
+    this._dialog.addEventListener("cancel", (event) => {
+      if (this.hasAttribute("prevent-dismiss")) event.preventDefault();
+    });
+    this._dialog.addEventListener("close", () => {
+      this.removeAttribute("open");
+      emit(this, "vl-close", {});
+    });
+    root.append(this._dialog);
+    if (this.hasAttribute("open")) this.show();
+  }
+  attributeChangedCallback(name) {
+    if (!this._dialog || name !== "open") return;
+    if (this.hasAttribute("open")) this.show();
+    else if (this._dialog.open) this._dialog.close();
+  }
+  show() {
+    if (!this._dialog || this._dialog.open) return;
+    this._previousFocus = document.activeElement;
+    if (this.hasAttribute("modal") && this._dialog.showModal) this._dialog.showModal();
+    else this._dialog.show();
+    this._dialog.querySelector("button, input, [tabindex]:not([tabindex='-1'])")?.focus();
+    emit(this, "vl-open", {});
+  }
+  close() {
+    if (!this._dialog?.open) return;
+    this._dialog.close();
+    this._previousFocus?.focus?.();
+  }
+}
+
+export class VlTooltip extends HTMLElementBase {
+  static observedAttributes = ["content"];
+  connectedCallback() {
+    if (!globalThis.document || this._tooltip) return;
+    const root = rootFor(this);
+    this._tooltip = document.createElement("span");
+    this._tooltip.setAttribute("role", "tooltip");
+    this._tooltip.textContent = this.getAttribute("content") || "";
+    this._tooltip.hidden = true;
+    this._tooltip.id = "tooltip";
+    const slot = document.createElement("slot");
+    slot.addEventListener("slotchange", () => this._wire());
+    root.append(slot, this._tooltip);
+    this._wire();
+  }
+  attributeChangedCallback() {
+    if (this._tooltip) this._tooltip.textContent = this.getAttribute("content") || "";
+  }
+  _wire() {
+    const trigger = this.shadowRoot?.querySelector("slot")?.assignedElements({ flatten: true })[0];
+    if (!trigger || trigger.dataset.vlTooltipWired) return;
+    trigger.dataset.vlTooltipWired = "true";
+    trigger.setAttribute("aria-describedby", this._tooltip.id);
+    const show = () => { this._tooltip.hidden = false; };
+    const hide = () => { this._tooltip.hidden = true; };
+    trigger.addEventListener("mouseenter", show);
+    trigger.addEventListener("mouseleave", hide);
+    trigger.addEventListener("focus", show);
+    trigger.addEventListener("blur", hide);
+    trigger.addEventListener("keydown", (event) => { if (event.key === "Escape") hide(); });
   }
 }
 
 export function defineVectolithElements(registry = globalThis.customElements) {
   if (!registry) return;
-  if (!registry.get("vl-button")) registry.define("vl-button", VlButton);
+  const elements = [
+    ["vl-button", VlButton],
+    ["vl-text-field", VlTextField],
+    ["vl-checkbox", VlCheckbox],
+    ["vl-switch", VlSwitch],
+    ["vl-tabs", VlTabs],
+    ["vl-dialog", VlDialog],
+    ["vl-tooltip", VlTooltip]
+  ];
+  for (const [name, constructor] of elements) {
+    if (!registry.get(name)) registry.define(name, constructor);
+  }
 }
 
 if (globalThis.customElements) defineVectolithElements();
