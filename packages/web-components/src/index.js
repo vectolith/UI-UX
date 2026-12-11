@@ -119,11 +119,36 @@ export class VlCheckbox extends HTMLElementBase {
   focus(options) { this._input?.focus(options); }
 }
 
-export class VlSwitch extends VlCheckbox {
+export class VlSwitch extends HTMLElementBase {
+  static observedAttributes = ["checked", "disabled", "required", "name"];
   connectedCallback() {
-    super.connectedCallback();
-    if (this._input) this._input.setAttribute("role", "switch");
+    if (!globalThis.document || this._input) return;
+    const root = rootFor(this);
+    this._label = document.createElement("label");
+    this._input = document.createElement("input");
+    this._input.type = "checkbox";
+    this._input.setAttribute("role", "switch");
+    this._text = document.createElement("span");
+    this._text.append(document.createElement("slot"));
+    this._label.append(this._input, this._text);
+    this._input.addEventListener("change", () => {
+      this.toggleAttribute("checked", this._input.checked);
+      emit(this, "vl-change", { checked: this._input.checked });
+    });
+    root.append(this._label);
+    this._sync();
   }
+  attributeChangedCallback() { this._sync(); }
+  _sync() {
+    if (!this._input) return;
+    this._input.checked = this.hasAttribute("checked");
+    this._input.disabled = this.hasAttribute("disabled");
+    this._input.required = this.hasAttribute("required");
+    this._input.name = this.getAttribute("name") || "";
+  }
+  get checked() { return this._input?.checked ?? this.hasAttribute("checked"); }
+  set checked(value) { this.toggleAttribute("checked", Boolean(value)); }
+  focus(options) { this._input?.focus(options); }
 }
 
 export class VlTabs extends HTMLElementBase {
@@ -153,6 +178,10 @@ export class VlTabs extends HTMLElementBase {
       panel.id = `vl-panel-${index}`;
       panel.setAttribute("role", "tabpanel");
       panel.setAttribute("aria-labelledby", `vl-tab-${index}`);
+      panel.slot = `panel-${index}`;
+      const panelSlot = document.createElement("slot");
+      panelSlot.name = `panel-${index}`;
+      this._panel.append(panelSlot);
     });
     root.append(this._list, this._panel);
     this.select(Math.max(0, Number(this.getAttribute("selected") || 0)));
@@ -165,7 +194,7 @@ export class VlTabs extends HTMLElementBase {
     tabs.forEach((tab, i) => {
       tab.setAttribute("aria-selected", String(i === next));
       tab.tabIndex = i === next ? 0 : -1;
-      this._panels[i]?.toggleAttribute("hidden", i !== next);
+      if (this._panels[i]) this._panels[i].setAttribute("aria-hidden", String(i !== next));
     });
     this.setAttribute("selected", String(next));
     emit(this, "vl-change", { selectedIndex: next });
