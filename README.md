@@ -10,7 +10,7 @@ It covers web, mobile, desktop, developer tools, AI and agent interfaces, cloud 
 
 - **UX methodology:** discovery, research operations, information architecture, journeys, task flows, interaction design, evaluation, and handoff.
 - **Design foundations:** semantic tokens, typography, color, spacing, shape, density, and motion.
-- **Component contracts:** machine-readable definitions for anatomy, properties, variants, states, accessibility, motion, and tests.
+- **Component and experience-pattern contracts:** machine-readable definitions for anatomy, properties, variants, states, accessibility, motion, failure modes, and acceptance criteria.
 - **Platform guidance:** responsive/adaptive behavior, localization, web implementation, and native platform adapter requirements.
 - **Reference implementation:** framework-neutral Web Components as the first web adapter.
 - **Tooling:** TypeScript contract validation and canonical token exporters.
@@ -28,6 +28,9 @@ See:
 - [Responsive and adaptive design](docs/responsive-and-adaptive-design.md)
 - [Localization and content](docs/localization-and-content.md)
 - [Design QA](docs/design-qa.md)
+- [Research plan template](docs/ux-artifacts/research-plan.template.md)
+- [Journey map template](docs/ux-artifacts/journey-map.template.md)
+- [Usability test template](docs/ux-artifacts/usability-test.template.md)
 - [Interaction and motion](docs/interaction-and-motion.md)
 - [Contributing](CONTRIBUTING.md)
 
@@ -38,6 +41,7 @@ docs/                       UX, accessibility, design, platform and governance g
 specs/schemas/              JSON Schemas for tokens and component contracts
 specs/tokens/               Canonical semantic token source
 specs/components/           Machine-readable component contracts
+specs/patterns/             Machine-readable experience-pattern contracts
 packages/core-spec/         TypeScript types and structural validators
 packages/tokens/            CSS and native interchange token exporters
 packages/web-components/    Framework-neutral web reference adapter
@@ -50,6 +54,7 @@ Implemented:
 - Token and component JSON Schemas.
 - Initial semantic token document (values remain provisional pending final brand-source reconciliation).
 - Button, Text Field, Checkbox, Switch, Dialog, Tabs, and Tooltip contracts.
+- Application Shell, Command Palette, and Data Table experience patterns.
 - TypeScript contract types and structural validation.
 - Token export to CSS custom properties and native interchange JSON.
 - Initial `vl-button` Web Component reference implementation.
@@ -64,6 +69,8 @@ Not yet complete:
 - Package release/publishing, compatibility policy, and finalized brand tokens.
 
 Figma designs are design references, not proof that corresponding runtime components or platform adapters exist. A passing build does not establish WCAG conformance or usability.
+
+The initial experience-pattern schema and contracts define application shell, command palette, and data table patterns. Research-plan, journey-map, and usability-test templates provide repeatable UX artifacts.
 
 ## Development
 
