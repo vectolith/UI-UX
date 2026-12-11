@@ -229,8 +229,14 @@ function validVector3(value: unknown): value is SpatialVector3 {
 export function validateSpatialScene(input: unknown): ValidationResult {
   const errors: string[] = [];
   if (!isRecord(input)) return { valid: false, errors: ["Spatial scene must be an object."] };
-  for (const key of ["id", "coordinateSystem", "units"] as const) {
-    if (!isNonEmptyString(input[key])) errors.push(`${key} must be a non-empty string.`);
+  if (!isNonEmptyString(input.id)) errors.push("id must be a non-empty string.");
+  const coordinateSystems = ["right-handed-y-up", "right-handed-z-up", "left-handed-y-up", "left-handed-z-up"];
+  if (typeof input.coordinateSystem !== "string" || !coordinateSystems.includes(input.coordinateSystem)) {
+    errors.push("coordinateSystem must be a supported handedness and up-axis convention.");
+  }
+  const units = ["px", "mm", "cm", "m", "unitless"];
+  if (typeof input.units !== "string" || !units.includes(input.units)) {
+    errors.push("units must be px, mm, cm, m, or unitless.");
   }
   if (input.schemaVersion !== "1.0.0") errors.push("schemaVersion must be 1.0.0.");
   if (!isRecord(input.projection)) {
@@ -248,6 +254,14 @@ export function validateSpatialScene(input: unknown): ValidationResult {
         (typeof input.projection.orthographicScale !== "number" ||
          input.projection.orthographicScale <= 0)) {
       errors.push("orthographic projection requires a positive orthographicScale.");
+    }
+    if (input.projection.near !== undefined &&
+        (typeof input.projection.near !== "number" || !Number.isFinite(input.projection.near) || input.projection.near < 0)) {
+      errors.push("projection.near must be a finite non-negative number.");
+    }
+    if (input.projection.far !== undefined &&
+        (typeof input.projection.far !== "number" || !Number.isFinite(input.projection.far) || input.projection.far <= 0)) {
+      errors.push("projection.far must be a finite positive number.");
     }
     if (typeof input.projection.near === "number" &&
         typeof input.projection.far === "number" &&
@@ -270,6 +284,9 @@ export function validateSpatialScene(input: unknown): ValidationResult {
       else ids.add(raw.id);
       if (!["object", "group", "anchor", "camera", "light", "annotation", "interaction"].includes(String(raw.role))) {
         errors.push(`entities[${index}].role is invalid.`);
+      }
+      if (!(raw.parentId === null || isNonEmptyString(raw.parentId))) {
+        errors.push(`entities[${index}].parentId must be a non-empty entity ID or null.`);
       }
       parents.push({ id: String(raw.id ?? ""), parentId: raw.parentId });
       if (!isRecord(raw.transform)) {
