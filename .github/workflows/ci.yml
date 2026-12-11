@@ -1,0 +1,54 @@
+name: UI-UX CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  specifications:
+    name: Specification validation
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate specifications
+        run: python tools/validate_specs.py
+
+  web-components:
+    name: Web component contracts
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Run component tests
+        working-directory: packages/web-components
+        run: npm test
+
+  tokens:
+    name: Token exports
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Run token tests
+        working-directory: packages/tokens
+        run: npm test
+      - name: Build token exports
+        working-directory: packages/tokens
+        run: npm run build
