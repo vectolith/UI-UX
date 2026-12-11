@@ -354,7 +354,9 @@ export class VlProgress extends VlSimpleElement {
     const root = rootFor(this);
     if (this._node) {
       this._node.max = Number(this.getAttribute("max") || 100);
-      this._node.value = this.hasAttribute("value") ? Number(this.getAttribute("value")) : null;
+      if (this.hasAttribute("value")) this._node.value = Number(this.getAttribute("value"));
+      else this._node.removeAttribute("value");
+      this._node.setAttribute("aria-label", this.getAttribute("label") || "Progress");
       return;
     }
     this._node = document.createElement("progress");
