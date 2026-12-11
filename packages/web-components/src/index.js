@@ -440,7 +440,10 @@ export class VlBreadcrumbs extends VlSimpleElement {
   render() {
     if (!globalThis.document) return;
     const root = rootFor(this);
-    if (this._nav) return;
+    if (this._nav) {
+      this._nav.setAttribute("aria-label", this.getAttribute("label") || "Breadcrumb");
+      return;
+    }
     this._nav = document.createElement("nav");
     this._nav.setAttribute("aria-label", this.getAttribute("label") || "Breadcrumb");
     const list = document.createElement("ol");
@@ -455,6 +458,7 @@ export class VlPagination extends VlSimpleElement {
     if (!globalThis.document) return;
     const root = rootFor(this);
     if (this._nav) {
+      this._nav.setAttribute("aria-label", this.getAttribute("label") || "Pagination");
       this._update();
       return;
     }
@@ -503,7 +507,24 @@ export class VlAvatar extends VlSimpleElement {
   render() {
     if (!globalThis.document) return;
     const root = rootFor(this);
-    if (this._node) return;
+    if (this._node) {
+      const src = this.getAttribute("src");
+      let img = this._node.querySelector("img");
+      if (src && !img) {
+        img = document.createElement("img");
+        this._node.replaceChildren(img);
+      } else if (!src && img) {
+        this._node.replaceChildren(document.createElement("slot"));
+        img = null;
+      }
+      if (img) {
+        img.src = src;
+        img.alt = this.getAttribute("alt") || "";
+      }
+      if (!src) this._node.setAttribute("aria-label", this.getAttribute("label") || "Avatar");
+      else this._node.removeAttribute("aria-label");
+      return;
+    }
     this._node = document.createElement("span");
     this._node.setAttribute("part", "avatar");
     const src = this.getAttribute("src");
@@ -524,10 +545,17 @@ export class VlSeparator extends VlSimpleElement {
   render() {
     if (!globalThis.document) return;
     const root = rootFor(this);
-    if (this._node) return;
+    if (this._node) {
+      const orientation = this.getAttribute("orientation") || "horizontal";
+      this._node.setAttribute("aria-orientation", orientation);
+      this._node.setAttribute("data-orientation", orientation);
+      return;
+    }
     this._node = document.createElement("hr");
     this._node.setAttribute("part", "separator");
-    this._node.setAttribute("aria-orientation", this.getAttribute("orientation") || "horizontal");
+    const orientation = this.getAttribute("orientation") || "horizontal";
+    this._node.setAttribute("aria-orientation", orientation);
+    this._node.setAttribute("data-orientation", orientation);
     root.append(this._node);
   }
 }
@@ -536,10 +564,14 @@ export class VlRadioGroup extends VlSimpleElement {
   render() {
     if (!globalThis.document) return;
     const root = rootFor(this);
-    if (this._fieldset) return;
+    if (this._fieldset) {
+      this._legend.textContent = this.getAttribute("label") || "Choose an option";
+      return;
+    }
     this._fieldset = document.createElement("fieldset");
     const legend = document.createElement("legend");
     legend.textContent = this.getAttribute("label") || "Choose an option";
+    this._legend = legend;
     this._fieldset.append(legend);
     this._slot = document.createElement("slot");
     this._fieldset.append(this._slot);
@@ -558,6 +590,9 @@ export class VlSelect extends VlSimpleElement {
     if (this._select) {
       this._select.disabled = this.hasAttribute("disabled");
       this._labelText.textContent = this.getAttribute("label") || "";
+      if (this.hasAttribute("value") && this._select.value !== this.getAttribute("value")) {
+        this._select.value = this.getAttribute("value");
+      }
       return;
     }
     this._label = document.createElement("label");
@@ -594,6 +629,7 @@ export class VlSlider extends VlSimpleElement {
     this._label = document.createElement("label");
     const text = document.createElement("span");
     text.textContent = this.getAttribute("label") || "Value";
+    this._labelText = text;
     this._input = document.createElement("input");
     this._input.type = "range";
     this._input.addEventListener("input", () => emit(this, "vl-input", { value: Number(this._input.value) }));
@@ -603,6 +639,7 @@ export class VlSlider extends VlSimpleElement {
     this._sync();
   }
   _sync() {
+    this._labelText.textContent = this.getAttribute("label") || "Value";
     this._input.min = this.getAttribute("min") || "0";
     this._input.max = this.getAttribute("max") || "100";
     this._input.value = this.getAttribute("value") || this._input.min;
