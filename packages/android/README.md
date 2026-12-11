@@ -2,7 +2,7 @@
 
 Experimental Android Jetpack Compose adapter for the standalone UI-UX component system.
 
-The package implements shared component contracts with native Compose controls. It does not embed or depend on the Web Component runtime.
+The package implements shared component contracts with native Compose controls. It does not embed or depend on the Web Component runtime. Components are designed to be hosted inside an application-level `MaterialTheme`; the adapter does not impose a global app theme.
 
 ## Components
 
