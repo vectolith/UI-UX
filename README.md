@@ -42,6 +42,8 @@ specs/schemas/              JSON Schemas for tokens and component contracts
 specs/tokens/               Canonical semantic token source
 specs/components/           Machine-readable component contracts
 specs/patterns/             Machine-readable experience-pattern contracts
+tools/                      Specification validation tooling
+specs/patterns/             Machine-readable experience-pattern contracts
 packages/core-spec/         TypeScript types and structural validators
 packages/tokens/            CSS and native interchange token exporters
 packages/web-components/    Framework-neutral web reference adapter
@@ -53,16 +55,17 @@ packages/web-components/    Framework-neutral web reference adapter
 Implemented:
 - Token and component JSON Schemas.
 - Initial semantic token document (values remain provisional pending final brand-source reconciliation).
-- Button, Text Field, Checkbox, Switch, Dialog, Tabs, and Tooltip contracts.
+- Button, Text Field, Checkbox, Switch, Dialog, Tabs, Tooltip, Radio Group, Select, Slider, Progress, Alert, Toast, Accordion, Breadcrumbs, Pagination, Badge, Card, Avatar, and Separator contracts.
 - Application Shell, Command Palette, and Data Table experience patterns.
 - TypeScript contract types and structural validation.
 - Token export to CSS custom properties and native interchange JSON.
 - Initial `vl-button` Web Component reference implementation.
-- UX, accessibility, responsive, localization, component authoring, QA, motion, and platform guidance.
+- UX, accessibility, responsive, localization, component authoring, QA, motion, governance, platform coverage, and research artifact templates.
+- Dependency-free Python validation of JSON specifications and contracts.
 - GitHub Actions checks for the core spec package, token exporter, and web component package.
 
 Not yet complete:
-- Full component and pattern coverage.
+- Complete runtime coverage for all specified components and experience patterns.
 - Native iOS, Android, Windows, macOS, Linux, game-engine, spatial, and embedded adapters.
 - Production-ready form-associated controls, full dialog/tab implementations, SSR/hydration strategy, and browser compatibility matrix.
 - Automated visual regression, full accessibility automation and manual assistive-technology verification.
