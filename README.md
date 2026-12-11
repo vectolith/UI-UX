@@ -34,6 +34,7 @@ packages/core-spec/         TypeScript types and structural validators
 packages/tokens/            CSS and native interchange token exporters
 packages/web-components/    Framework-neutral web reference adapter
 packages/apple/             Experimental native SwiftUI adapter (iOS/iPadOS/macOS/visionOS)
+packages/android/           Experimental Android Jetpack Compose adapter
 examples/web/               Runnable component lab
 tools/                       Local specification validation
 ```
@@ -46,7 +47,7 @@ tools/                       Local specification validation
 - Initial Web Component adapters for all twenty contracts.
 - Optional Card materials (solid, elevated, glass) with semantic tokens and opaque, reduced-transparency, and forced-colors fallbacks.
 - Independent native adapter requirements and conformance/release gates.
-- Experimental SwiftUI adapter with native Button, Card, Text Field, and Toggle components for Apple platforms.
+- Experimental SwiftUI and Android Compose adapters with native Button, Card, Text Field, and Toggle components.
 - Button loading/disabled states and associated-form submit/reset behavior.
 - ElementInternals-based form participation hooks for Text Field, Checkbox, and Switch where supported.
 - A browser component lab covering actions, forms, materials, tabs, feedback, progress, and dialogs.
@@ -57,7 +58,7 @@ tools/                       Local specification validation
 
 - Full browser-level verification of form submission, reset, validation, autofill, and fallback behavior.
 - Complete runtime parity and interaction coverage across all twenty web components.
-- Complete Apple platform coverage beyond the experimental SwiftUI component slice, plus Android Compose, Windows, Linux, and other platform adapters.
+- Complete Apple and Android platform coverage beyond their experimental component slices, plus Windows, Linux, and other platform adapters.
 - Visual regression, cross-browser, screen-reader, and end-to-end usability verification.
 - SSR/hydration strategy, package release/publishing, compatibility policy, and finalized token values.
 

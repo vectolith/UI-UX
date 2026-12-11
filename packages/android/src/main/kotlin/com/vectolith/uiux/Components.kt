@@ -27,6 +27,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.unit.dp
@@ -206,7 +207,7 @@ public fun VLToggle(
                 role = Role.Switch,
                 onValueChange = onCheckedChange
             )
-            .semantics {
+            .semantics(mergeDescendants = true) {
                 stateDescription = if (checked) "On" else "Off"
             }
             .padding(vertical = 8.dp),
@@ -221,7 +222,8 @@ public fun VLToggle(
         Switch(
             checked = checked,
             onCheckedChange = null,
-            enabled = enabled
+            enabled = enabled,
+            modifier = Modifier.clearAndSetSemantics { }
         )
     }
 }

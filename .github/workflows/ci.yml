@@ -64,3 +64,25 @@ jobs:
         run: swift --version
       - name: Run Apple adapter tests
         run: swift test --package-path packages/apple
+
+
+  android-compose:
+    name: Android Compose adapter
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.10.2"
+      - name: Build and test Android adapter
+        working-directory: packages/android
+        run: gradle test assemble
