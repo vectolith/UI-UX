@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://vectolith.dev/schemas/spatial-scene.schema.json",
+  "title": "Vectolith Spatial Scene Contract",
+  "type": "object",
+  "required": ["schemaVersion", "id", "coordinateSystem", "units", "projection", "entities"],
+  "properties": {
+    "schemaVersion": { "type": "string", "const": "1.0.0" },
+    "id": { "type": "string", "minLength": 1 },
+    "coordinateSystem": { "type": "string", "enum": ["right-handed-y-up", "right-handed-z-up", "left-handed-y-up", "left-handed-z-up"] },
+    "units": { "type": "string", "enum": ["px", "mm", "cm", "m", "unitless"] },
+    "projection": {
+      "type": "object",
+      "required": ["mode"],
+      "properties": {
+        "mode": { "type": "string", "enum": ["perspective", "orthographic"] },
+        "fieldOfView": { "type": "number", "exclusiveMinimum": 0, "maximum": 180 },
+        "orthographicScale": { "type": "number", "exclusiveMinimum": 0 },
+        "near": { "type": "number", "minimum": 0 },
+        "far": { "type": "number", "exclusiveMinimum": 0 }
+      },
+      "additionalProperties": false
+    },
+    "entities": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "role", "transform"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "parentId": { "type": ["string", "null"] },
+          "role": { "type": "string", "enum": ["object", "group", "anchor", "camera", "light", "annotation", "interaction"] },
+          "transform": {
+            "type": "object",
+            "required": ["position", "rotation", "scale", "pivot"],
+            "properties": {
+              "position": { "$ref": "#/$defs/vector3" },
+              "rotation": { "$ref": "#/$defs/vector3" },
+              "scale": { "$ref": "#/$defs/vector3" },
+              "pivot": { "$ref": "#/$defs/vector3" }
+            },
+            "additionalProperties": false
+          },
+          "geometry": { "type": ["string", "null"] },
+          "material": { "type": ["string", "null"] },
+          "constraints": { "type": "array", "items": { "type": "string" } },
+          "accessibleName": { "type": "string" },
+          "description": { "type": "string" }
+        },
+        "additionalProperties": false
+      }
+    },
+    "metadata": { "type": "object" }
+  },
+  "$defs": {
+    "vector3": {
+      "type": "object",
+      "required": ["x", "y", "z"],
+      "properties": {
+        "x": { "type": "number" },
+        "y": { "type": "number" },
+        "z": { "type": "number" }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}
