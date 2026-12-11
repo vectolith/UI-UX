@@ -262,12 +262,15 @@ public fun VLCheckbox(
                 Text(description, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
         }
-        androidx.compose.material3.Checkbox(
-            checked = checked,
-            onCheckedChange = null,
+        androidx.compose.material3.TriStateCheckbox(
+            state = when {
+                indeterminate -> androidx.compose.ui.state.ToggleableState.Indeterminate
+                checked -> androidx.compose.ui.state.ToggleableState.On
+                else -> androidx.compose.ui.state.ToggleableState.Off
+            },
+            onClick = null,
             enabled = enabled,
-            modifier = Modifier.clearAndSetSemantics { },
-            indeterminate = indeterminate
+            modifier = Modifier.clearAndSetSemantics { }
         )
     }
 }
