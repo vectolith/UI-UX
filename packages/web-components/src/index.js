@@ -470,23 +470,44 @@ export class VlPagination extends VlSimpleElement {
     this._update();
   }
   _update() {
-    const total = Math.max(1, Number(this.getAttribute("total") || 1));
-    const current = Math.min(total, Math.max(1, Number(this.getAttribute("current") || 1)));
+    const rawTotal = Number(this.getAttribute("total") || 1);
+    const total = Number.isFinite(rawTotal) ? Math.max(1, Math.floor(rawTotal)) : 1;
+    const rawCurrent = Number(this.getAttribute("current") || 1);
+    const current = Math.min(total, Math.max(1, Number.isFinite(rawCurrent) ? Math.floor(rawCurrent) : 1));
     this._list.replaceChildren();
     const add = (label, page, disabled, currentPage = false) => {
       const button = document.createElement("button");
       button.type = "button";
       button.textContent = label;
       button.disabled = disabled;
-      if (currentPage) button.setAttribute("aria-current", "page");
+      button.setAttribute("aria-label", label === "Previous" ? "Previous page" : label === "Next" ? "Next page" : `Page ${page}`);
+      if (currentPage) {
+        button.setAttribute("aria-current", "page");
+        button.setAttribute("aria-label", `Page ${page}, current page`);
+      }
       button.addEventListener("click", () => {
+        if (disabled || page === current) return;
         this.setAttribute("current", String(page));
         emit(this, "vl-page-change", { page });
       });
       this._list.append(button);
     };
+    const addGap = () => {
+      const gap = document.createElement("span");
+      gap.textContent = "…";
+      gap.setAttribute("aria-hidden", "true");
+      this._list.append(gap);
+    };
     add("Previous", current - 1, current === 1);
-    for (let page = 1; page <= total; page += 1) add(String(page), page, false, page === current);
+    const pages = new Set([1, total]);
+    for (let page = Math.max(1, current - 2); page <= Math.min(total, current + 2); page += 1) pages.add(page);
+    const ordered = [...pages].sort((a, b) => a - b);
+    let previous = 0;
+    for (const page of ordered) {
+      if (previous && page - previous > 1) addGap();
+      add(String(page), page, false, page === current);
+      previous = page;
+    }
     add("Next", current + 1, current === total);
   }
 }
