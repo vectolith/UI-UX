@@ -51,7 +51,7 @@ A component or pattern is complete only when its contract, platform implementati
 ## Experimental Apple adapter
 
 - Added a Swift Package supporting iOS 17+, iPadOS 17+, macOS 14+, and visionOS 1+.
-- Implemented native SwiftUI Button, Card, Text Field, Toggle, Checkbox, Progress, Badge, Avatar, Separator, and Alert components.
+- Implemented native SwiftUI Button, Card, Text Field, Toggle, Checkbox, Progress, Badge, Avatar, Separator, Alert, Dialog, and Tabs components.
 - Glass Card uses the host platform's ultra-thin material and falls back to an opaque surface when Reduce Transparency is enabled.
 - Button press animation respects Reduce Motion.
 - Added a machine-readable experimental adapter manifest and a macOS GitHub Actions test job.
@@ -61,7 +61,7 @@ A component or pattern is complete only when its contract, platform implementati
 ## Experimental Android adapter
 
 - Added an Android library package using Kotlin 2.1.20, Jetpack Compose, and Material 3.
-- Implemented native Compose Button, Card, Text Field, Toggle, Checkbox, Progress, Badge, Avatar, Separator, and Alert components.
+- Implemented native Compose Button, Card, Text Field, Toggle, Checkbox, Progress, Badge, Avatar, Separator, Alert, Dialog, and Tabs components.
 - Button variants include primary, secondary, tertiary, and destructive treatments; loading suppresses repeated activation.
 - Card materials use semantic solid/elevated/glass roles. Glass is a restrained tint, not a claim of background blur, and accepts an explicit opaque reduced-transparency fallback.
 - Toggle exposes a row-level switch semantic and clears duplicate semantics from the nested visual Switch.

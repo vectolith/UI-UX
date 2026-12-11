@@ -43,7 +43,8 @@
       "Large font and display scaling verification pending",
       "Keyboard and focus verification pending",
       "No UI automation yet",
-      "No platform reduced-transparency bridge yet"
+      "No platform reduced-transparency bridge yet",
+      "Dialog focus restoration and tabs keyboard/assistive-technology relationships require UI-level verification"
     ]
   }
 }

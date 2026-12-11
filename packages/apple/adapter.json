@@ -44,7 +44,7 @@
     "knownGaps": [
       "No UI automation yet",
       "VoiceOver and Switch Control review pending",
-      "Dialog, navigation, menus, and advanced controls not implemented"
+      "Dialog dismissal policy, navigation relationships, menus, and advanced controls need further conformance work"
     ]
   }
 }
