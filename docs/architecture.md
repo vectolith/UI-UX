@@ -2,27 +2,27 @@
 
 ## Purpose
 
-Define a stable, framework-independent contract for Vectolith UI/UX and allow each target platform to implement that contract using native conventions. **Figma is the primary creation environment** for visual design, design-system assets, component composition, prototypes, and motion. Portable specifications and runtime adapters are synchronized from that authored design system; they do not displace Figma as the creation surface.
+UI-UX is a standalone, component-only framework. It defines reusable components and the contracts, design foundations, and platform adapters required to implement them consistently. It is not an application, dashboard, product-specific UI, or runtime dependency of another repository.
 
 ## System layers
 
-### 1. Design language
+### 1. Component design foundations
 
-The design language defines identity, semantic color, typography, spacing, sizing, shape, elevation, iconography, density, and motion principles. Product surfaces consume semantic roles rather than inventing unrelated local values.
+The foundations define semantic color, typography, spacing, sizing, shape, elevation, materials, iconography, density, and motion. Components consume semantic roles rather than hard-coded product styling. Materials such as glass are optional treatments with opaque accessibility fallbacks.
 
-### 2. Experience specifications
+### 2. Component contracts
 
-Experience specifications describe user goals and complete flows: entry conditions, navigation, states, actions, feedback, validation, errors, recovery, permissions, and completion criteria.
+Each component has a machine-readable and human-readable contract covering purpose, anatomy, semantic structure, properties, variants, states, events, responsive behavior, input modalities, accessibility, motion, validation, performance, and tests.
 
-### 3. Component and pattern contracts
+### 3. Component compositions
 
-Each component or pattern has a machine-readable and human-readable contract covering purpose, appropriate use, anatomy, semantic structure, properties, variants, responsive behavior, states, transitions, input modalities, accessibility, motion, validation, performance, and tests.
+Optional compositions combine foundational components into reusable patterns such as tabs, command palettes, and data tables. They remain component recipes, not complete applications, product workflows, or prescribed screen layouts.
 
 ### 4. Platform adapters
 
-Adapters translate the canonical contract into idiomatic platform implementations. They may differ internally where platform conventions require it, but must preserve specified user-facing semantics and behavior.
+The web-native component system is the first reference implementation. Desktop and mobile adapters independently implement the same semantic contracts using idiomatic native rendering, input, lifecycle, and accessibility APIs. Native adapters must not embed or depend on the web runtime.
 
-Potential targets include browser DOM, web component systems, major web frameworks, iOS, Android, Windows, macOS, Linux, game engines, spatial runtimes, and embedded environments.
+Potential targets include browser DOM, iOS/iPadOS, Android, Windows, macOS, Linux, game engines, spatial runtimes, and embedded environments.
 
 ### 5. Verification
 
@@ -30,24 +30,26 @@ Verification combines schema validation, unit and interaction tests, accessibili
 
 ## Dependency direction
 
-Platform adapters depend on specifications and shared design foundations. Specifications must not depend on a specific adapter. Documentation describes the contract and records platform deviations.
+Platform adapters depend on versioned component contracts and semantic design foundations. Contracts must not depend on adapter implementations. The web runtime is not a dependency of native adapters. Documentation records behavior, capabilities, and platform deviations.
 
 ## Canonical data
 
-Where practical, tokens, component metadata, and conformance cases should use versioned machine-readable formats. Human-readable documentation remains required; machine-readable files do not replace explanation.
+Tokens, component metadata, and conformance cases use versioned machine-readable formats where practical. Human-readable documentation remains required; machine-readable files do not replace explanation.
 
-## Initial implementation sequence
+## Implementation sequence
 
-1. Establish token and component schemas.
-2. Define naming, versioning, and compatibility rules.
-3. Implement framework-neutral reference fixtures and conformance tests.
-4. Build the first web adapter.
-5. Validate the adapter against accessibility and interaction contracts.
-6. Add further adapters based on tested demand.
+1. Stabilize semantic tokens and component schemas.
+2. Complete web-native component runtime and browser-level conformance tests.
+3. Verify keyboard, pointer, touch, forms, accessibility, responsive behavior, and visual states.
+4. Implement independent Apple and Android adapters.
+5. Extend to desktop and other targets based on tested requirements.
+6. Publish versioned packages and a compatibility policy.
 
 ## Non-goals
 
+- Shipping a complete application, dashboard, or product-specific screen.
+- Making UI-UX a dependency of another Vectolith project.
 - Forcing every platform into a web runtime.
 - Translating one language's source code mechanically into another.
 - Treating visual similarity as proof of usability or accessibility.
-- Making speculative 3D effects mandatory for ordinary product interfaces.
+- Making glass, blur, animation, or 3D effects mandatory for ordinary components.

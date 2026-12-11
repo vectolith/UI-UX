@@ -1,0 +1,52 @@
+{
+  "id": "apple-swiftui",
+  "platform": [
+    "iOS 17+",
+    "iPadOS 17+",
+    "macOS 14+",
+    "visionOS 1+"
+  ],
+  "contractVersion": "0.1.0",
+  "implementation": {
+    "language": "Swift",
+    "framework": "SwiftUI",
+    "packagePath": "packages/apple"
+  },
+  "status": "experimental",
+  "inputModalities": [
+    "touch",
+    "pointer",
+    "keyboard",
+    "voiceover"
+  ],
+  "accessibility": {
+    "nativeSemantics": true,
+    "dynamicType": "uses system text styles",
+    "voiceOver": "requires manual verification",
+    "reducedMotion": "honors accessibilityReduceMotion",
+    "reducedTransparency": "glass Card falls back to an opaque surface when accessibilityReduceTransparency is enabled"
+  },
+  "capabilities": {
+    "nativeMaterials": true,
+    "formAssociation": false,
+    "serverRendering": false,
+    "adaptiveLayout": true
+  },
+  "deviations": [
+    "All 20 foundational contracts now have an initial SwiftUI component implementation. Native control behavior follows Apple platform conventions; Toast focus pausing, advanced overlays, and full navigation relationships still require conformance work.",
+    "Card glass material uses the platform's ultra-thin material; appearance varies by OS and context."
+  ],
+  "verification": {
+    "automated": "Swift package unit tests",
+    "testedOSVersions": [],
+    "conformanceSuite": "partial",
+    "lastVerified": null,
+    "knownGaps": [
+      "No UI automation yet",
+      "VoiceOver and Switch Control review pending",
+      "Dialog dismissal policy, navigation relationships, menus, and advanced controls need further conformance work",
+      "Tooltip placement follows platform conventions; manual focus, keyboard, and VoiceOver checks remain pending",
+      "Toast pauses on pointer hover; keyboard-focus pause and VoiceOver announcement timing require UI verification"
+    ]
+  }
+}

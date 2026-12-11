@@ -3,52 +3,128 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Vectolith Library — Web adapter example</title>
+  <meta name="color-scheme" content="dark light">
+  <title>UI-UX — Component Lab</title>
   <link rel="stylesheet" href="../../packages/tokens/dist/tokens.css">
   <script type="module" src="../../packages/web-components/src/index.js"></script>
   <style>
-    body { margin: 0; padding: 2rem; color: var(--vl-color-text, #F2F5FA); background: var(--vl-color-canvas, #0B0D12); font: 1rem/1.5 Inter, system-ui, sans-serif; }
-    main { max-width: 48rem; margin: auto; display: grid; gap: 1.25rem; }
-    section { padding: 1.25rem; border: 1px solid var(--vl-color-border, #2B3545); border-radius: 12px; background: var(--vl-color-surface, #141923); }
+    :root { color-scheme: dark; font-family: Inter, ui-sans-serif, system-ui, sans-serif; }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; padding: clamp(1rem, 4vw, 3rem); color: var(--vl-color-text, #F2F5FA); background: var(--vl-color-canvas, #0B0D12); }
+    main { width: min(100%, 64rem); margin: 0 auto; display: grid; gap: 1.25rem; }
+    header { display: flex; align-items: end; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+    h1 { margin: 0; letter-spacing: -.04em; font-size: clamp(2rem, 5vw, 3.25rem); }
+    h2 { margin: 0 0 1rem; font-size: 1.05rem; }
+    p { color: var(--vl-color-text-muted, #AAB5C5); }
+    section { padding: clamp(1rem, 3vw, 1.5rem); border: 1px solid var(--vl-color-border, #2B3545); border-radius: 1rem; background: var(--vl-color-surface, #141923); display: grid; gap: 1rem; }
+    .row { display: flex; align-items: center; gap: .75rem; flex-wrap: wrap; }
+    .stack { display: grid; gap: .85rem; max-width: 34rem; }
+    .muted { color: var(--vl-color-text-muted, #AAB5C5); font-size: .9rem; }
+    pre { overflow: auto; padding: 1rem; border: 1px solid var(--vl-color-border, #2B3545); border-radius: .75rem; background: var(--vl-color-canvas, #0B0D12); color: inherit; }
+    vl-card { display: block; padding: 1rem; border: 1px solid var(--vl-color-border, #2B3545); border-radius: 1rem; background: var(--vl-color-surface, #141923); }
+    vl-card[material="elevated"] { background: var(--vl-color-surface-elevated, #1B2330); }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; animation: none !important; } }
   </style>
 </head>
 <body>
   <main>
-    <h1>Vectolith web adapter</h1>
-    <section>
-      <h2>Actions</h2>
-      <vl-button variant="primary">Save changes</vl-button>
-      <vl-button variant="danger">Delete draft</vl-button>
+    <header>
+      <div>
+        <p class="muted">STANDALONE COMPONENT SYSTEM</p>
+        <h1>UI-UX Component Lab</h1>
+        <p>Framework-neutral web adapter · native semantics · progressive materials</p>
+      </div>
+      <vl-badge variant="success">Preview</vl-badge>
+    </header>
+
+    <section aria-labelledby="actions-heading">
+      <div><h2 id="actions-heading">Actions</h2><p class="muted">Button variants, sizes, loading, and native form activation.</p></div>
+      <div class="row">
+        <vl-button variant="primary">Primary action</vl-button>
+        <vl-button variant="secondary">Secondary</vl-button>
+        <vl-button variant="tertiary">Tertiary</vl-button>
+        <vl-button variant="danger">Destructive</vl-button>
+        <vl-button size="small">Small</vl-button>
+        <vl-button size="large">Large</vl-button>
+        <vl-button loading>Working</vl-button>
+        <vl-button disabled>Disabled</vl-button>
+      </div>
     </section>
-    <section>
-      <h2>Form controls</h2>
-      <vl-text-field label="Project name" name="project" placeholder="Enter a project name" required></vl-text-field>
-      <p><vl-checkbox checked>Enable notifications</vl-checkbox></p>
-      <p><vl-switch>Automatic updates</vl-switch></p>
+
+    <section aria-labelledby="forms-heading">
+      <div><h2 id="forms-heading">Form controls</h2><p class="muted">The following controls use ElementInternals for form participation where supported.</p></div>
+      <form id="component-form" class="stack">
+        <vl-text-field label="Project name" name="project" default-value="UI-UX" placeholder="Enter a project name" required></vl-text-field>
+        <vl-checkbox name="notifications" value="enabled" default-checked checked>Enable notifications</vl-checkbox>
+        <vl-switch name="automatic-updates" value="enabled" default-checked checked>Automatic updates</vl-switch>
+        <div class="row">
+          <vl-button type="submit" variant="primary">Submit form</vl-button>
+          <vl-button type="reset">Reset form</vl-button>
+        </div>
+      </form>
+      <div>
+        <p class="muted">FormData output</p>
+        <pre id="form-output" aria-live="polite">Submit the form to inspect serialized values.</pre>
+      </div>
     </section>
-    <section>
-      <h2>Tabs</h2>
-      <vl-tabs label="Project sections" selected="0">
+
+    <section aria-labelledby="materials-heading">
+      <div><h2 id="materials-heading">Surface materials</h2><p class="muted">Glass is optional. Essential content remains readable with opaque fallbacks.</p></div>
+      <div class="row">
+        <vl-card material="solid"><strong>Solid</strong><p>Default opaque surface.</p></vl-card>
+        <vl-card material="elevated"><strong>Elevated</strong><p>Raised surface hierarchy.</p></vl-card>
+        <vl-card material="glass"><strong>Glass</strong><p>Translucent material with progressive enhancement.</p></vl-card>
+      </div>
+    </section>
+
+    <section aria-labelledby="navigation-heading">
+      <div><h2 id="navigation-heading">Navigation</h2><p class="muted">Tabs preserve native button semantics and tab relationships.</p></div>
+      <vl-tabs label="Component lab sections" selected="0">
         <span data-tab>Overview</span>
-        <span data-tab>Activity</span>
-        <article data-panel><h3>Overview</h3><p>Project summary content.</p></article>
-        <article data-panel><h3>Activity</h3><p>Recent activity content.</p></article>
+        <span data-tab>States</span>
+        <article data-panel><h3>Overview</h3><p>Components are authored as independent contracts and composed at the point of use.</p></article>
+        <article data-panel><h3>States</h3><p>Focus, disabled, loading, selected, invalid, and reduced-motion states are explicit parts of the contract.</p></article>
       </vl-tabs>
     </section>
-    <section>
-      <h2>Dialog</h2>
-      <vl-button id="open-dialog">Open dialog</vl-button>
-      <vl-dialog id="example-dialog" label="Example dialog" modal>
-        <h3>Confirm action</h3>
-        <p>This is a native dialog hosted by a Vectolith element.</p>
-        <vl-button id="close-dialog">Close</vl-button>
+
+    <section aria-labelledby="feedback-heading">
+      <div><h2 id="feedback-heading">Feedback and progress</h2></div>
+      <vl-alert variant="info">Your changes are saved locally in this example.</vl-alert>
+      <vl-alert variant="success">Component contracts loaded.</vl-alert>
+      <vl-progress value="72" max="100" label="Build progress"></vl-progress>
+    </section>
+
+    <section aria-labelledby="dialog-heading">
+      <div><h2 id="dialog-heading">Dialog</h2><p class="muted">Modal by default; non-modal behavior is explicit.</p></div>
+      <div class="row">
+        <vl-button id="open-dialog">Open modal dialog</vl-button>
+        <vl-button id="open-nonmodal">Open non-modal dialog</vl-button>
+      </div>
+      <vl-dialog id="example-dialog" label="Confirm action">
+        <h3 id="dialog-title">Confirm action</h3>
+        <p id="dialog-description">This dialog uses the platform-native dialog element and restores focus when closed.</p>
+        <vl-button id="close-dialog">Close dialog</vl-button>
+      </vl-dialog>
+      <vl-dialog id="nonmodal-dialog" label="Non-modal information" modal="false">
+        <h3>Non-modal information</h3>
+        <p>Background interaction remains available while this dialog is open.</p>
+        <vl-button id="close-nonmodal">Close</vl-button>
       </vl-dialog>
     </section>
   </main>
   <script type="module">
-    const dialog = document.querySelector("#example-dialog");
-    document.querySelector("#open-dialog").addEventListener("vl-activate", () => dialog.show());
-    document.querySelector("#close-dialog").addEventListener("vl-activate", () => dialog.close());
+    const form = document.querySelector("#component-form");
+    const output = document.querySelector("#form-output");
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      output.textContent = JSON.stringify([...new FormData(form).entries()], null, 2);
+    });
+    const modal = document.querySelector("#example-dialog");
+    const nonmodal = document.querySelector("#nonmodal-dialog");
+    document.querySelector("#open-dialog").addEventListener("vl-activate", () => modal.show());
+    document.querySelector("#close-dialog").addEventListener("vl-activate", () => modal.close());
+    document.querySelector("#open-nonmodal").addEventListener("vl-activate", () => nonmodal.show());
+    document.querySelector("#close-nonmodal").addEventListener("vl-activate", () => nonmodal.close());
   </script>
 </body>
 </html>

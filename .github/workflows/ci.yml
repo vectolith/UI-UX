@@ -1,0 +1,90 @@
+name: UI-UX CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  specifications:
+    name: Specification validation
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate specifications
+        run: python tools/validate_specs.py
+
+  web-components:
+    name: Web component contracts
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Run component tests
+        working-directory: packages/web-components
+        run: npm test
+
+  tokens:
+    name: Token exports
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Run token tests
+        working-directory: packages/tokens
+        run: npm test
+      - name: Build token exports
+        working-directory: packages/tokens
+        run: npm run build
+
+
+  apple-swiftui:
+    name: Apple SwiftUI adapter
+    runs-on: macos-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Verify Swift toolchain
+        run: swift --version
+      - name: Run Apple adapter tests
+        run: swift test --package-path packages/apple
+
+
+  android-compose:
+    name: Android Compose adapter
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+        with:
+          packages: 'platform-tools platforms;android-35 build-tools;35.0.0'
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.10.2"
+      - name: Build and test Android adapter
+        working-directory: packages/android
+        run: gradle test assemble

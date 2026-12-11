@@ -23,3 +23,8 @@ Prefer native form controls and form participation. Preserve constraint validati
 ## Browser support
 
 The package should declare its supported browser matrix at release time. Until that matrix is published, do not claim universal browser support.
+
+
+## Optional translucent materials
+
+The reference adapter exposes the `material="glass"` attribute on `vl-card` as progressive enhancement. The base surface remains usable without backdrop-filter support. The adapter must disable blur and use an opaque semantic surface for reduced-transparency and forced-colors modes. Consumers should import generated token CSS and must not assume that all browsers or embedded webviews implement backdrop filters consistently.
