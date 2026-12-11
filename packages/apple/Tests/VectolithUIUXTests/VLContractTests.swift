@@ -10,6 +10,13 @@ final class VLContractTests: XCTestCase {
         XCTAssertEqual(Set(VLCardMaterial.allCases.map(\.rawValue)), ["solid", "elevated", "glass"])
     }
 
+    func testDialogSizeCasesAreDefined() {
+        _ = VLDialogSize.small
+        _ = VLDialogSize.medium
+        _ = VLDialogSize.large
+        _ = VLDialogSize.fullscreen
+    }
+
     func testThemeDefaultsAreUsable() {
         let theme = VLTheme()
         XCTAssertEqual(theme.cornerRadius, 12)

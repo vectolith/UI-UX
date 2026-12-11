@@ -16,6 +16,8 @@ This SwiftUI package is an independent renderer for the shared component contrac
 - `VLAvatar`: initials fallback avatar; host supplies any loaded image.
 - `VLSeparator`: decorative or semantic divider.
 - `VLAlert`: persistent contextual message.
+- `VLDialog`: sheet-backed modal dialog using native presentation and focus behavior.
+- `VLTabs`: native tab container with selection-driven content.
 
 ## Platforms
 

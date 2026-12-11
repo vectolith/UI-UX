@@ -33,6 +33,13 @@ import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.material3.ScrollableTabRow
+import androidx.compose.material3.Tab
+import androidx.compose.ui.window.Dialog
+import androidx.compose.ui.window.DialogProperties
 import androidx.compose.ui.unit.dp
 
 public enum class VLButtonVariant {
@@ -358,6 +365,119 @@ public fun VLAlert(
         Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
             Text(title, style = MaterialTheme.typography.titleSmall, color = tint)
             Text(message, style = MaterialTheme.typography.bodyMedium)
+        }
+    }
+}
+
+public enum class VLDialogSize { Small, Medium, Large, Fullscreen }
+
+@Composable
+public fun VLDialog(
+    open: Boolean,
+    onDismissRequest: () -> Unit,
+    title: String,
+    modifier: Modifier = Modifier,
+    description: String? = null,
+    size: VLDialogSize = VLDialogSize.Medium,
+    confirmLabel: String? = null,
+    onConfirm: (() -> Unit)? = null,
+    dismissLabel: String? = null,
+    content: @Composable () -> Unit
+) {
+    if (!open) return
+    val fullScreen = size == VLDialogSize.Fullscreen
+    val maxWidth = when (size) {
+        VLDialogSize.Small -> 320.dp
+        VLDialogSize.Medium -> 480.dp
+        VLDialogSize.Large -> 720.dp
+        VLDialogSize.Fullscreen -> 0.dp
+    }
+    Dialog(
+        onDismissRequest = onDismissRequest,
+        properties = DialogProperties(usePlatformDefaultWidth = !fullScreen)
+    ) {
+        Surface(
+            modifier = modifier.then(
+                if (fullScreen) Modifier.fillMaxSize()
+                else Modifier.widthIn(max = maxWidth).heightIn(max = 760.dp)
+            ),
+            shape = if (fullScreen) RoundedCornerShape(0.dp) else RoundedCornerShape(24.dp),
+            color = MaterialTheme.colorScheme.surface,
+            tonalElevation = 6.dp
+        ) {
+            Column(Modifier.padding(24.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+                Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    Text(title, style = MaterialTheme.typography.headlineSmall)
+                    if (!description.isNullOrBlank()) {
+                        Text(description, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
+                }
+                content()
+                if (confirmLabel != null || dismissLabel != null) {
+                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
+                        if (dismissLabel != null) TextButton(onClick = onDismissRequest) { Text(dismissLabel) }
+                        if (confirmLabel != null && onConfirm != null) TextButton(onClick = onConfirm) { Text(confirmLabel) }
+                    }
+                }
+            }
+        }
+    }
+}
+
+public enum class VLTabOrientation { Horizontal, Vertical }
+
+public data class VLTabItem(
+    val id: String,
+    val title: String,
+    val enabled: Boolean = true,
+    val content: @Composable () -> Unit
+)
+
+@Composable
+public fun VLTabs(
+    tabs: List<VLTabItem>,
+    selected: String,
+    onSelectedChange: (String) -> Unit,
+    modifier: Modifier = Modifier,
+    orientation: VLTabOrientation = VLTabOrientation.Horizontal
+) {
+    if (tabs.isEmpty()) return
+    val selectedIndex = tabs.indexOfFirst { it.id == selected }
+        .takeIf { it >= 0 }
+        ?: tabs.indexOfFirst { it.enabled }.coerceAtLeast(0)
+
+    Column(modifier = modifier) {
+        if (orientation == VLTabOrientation.Horizontal) {
+            ScrollableTabRow(selectedTabIndex = selectedIndex) {
+                tabs.forEachIndexed { index, tab ->
+                    Tab(
+                        selected = index == selectedIndex,
+                        onClick = { if (tab.enabled) onSelectedChange(tab.id) },
+                        enabled = tab.enabled,
+                        text = { Text(tab.title) }
+                    )
+                }
+            }
+            Box(Modifier.fillMaxWidth().padding(top = 12.dp)) {
+                tabs.getOrNull(selectedIndex)?.content?.invoke()
+            }
+        } else {
+            Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.Top) {
+                Column {
+                    tabs.forEachIndexed { index, tab ->
+                        Tab(
+                            selected = index == selectedIndex,
+                            onClick = { if (tab.enabled) onSelectedChange(tab.id) },
+                            enabled = tab.enabled,
+                            text = { Text(tab.title) },
+                            modifier = Modifier.widthIn(min = 120.dp)
+                        )
+                    }
+                }
+                Box(Modifier.weight(1f).padding(start = 8.dp)) {
+                    tabs.getOrNull(selectedIndex)?.content?.invoke()
+                }
+            }
         }
     }
 }

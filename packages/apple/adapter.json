@@ -33,7 +33,7 @@
     "adaptiveLayout": true
   },
   "deviations": [
-    "Initial adapter includes Button, Card, Text Field, Toggle, Checkbox, Progress, Badge, Avatar, Separator, and Alert; advanced overlays and navigation controls remain outstanding.",
+    "Initial adapter includes Button, Card, Text Field, Toggle, Checkbox, Progress, Badge, Avatar, Separator, Alert, Dialog, and Tabs; remaining advanced overlays and navigation components are outstanding.",
     "Card glass material uses the platform's ultra-thin material; appearance varies by OS and context."
   ],
   "verification": {

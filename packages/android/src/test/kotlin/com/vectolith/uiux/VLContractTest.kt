@@ -21,6 +21,16 @@ class VLContractTest {
     }
 
     @Test
+    fun dialogSizesCoverExpectedVariants() {
+        assertEquals(setOf("Small", "Medium", "Large", "Fullscreen"), VLDialogSize.entries.map { it.name }.toSet())
+    }
+
+    @Test
+    fun tabOrientationsCoverSharedContract() {
+        assertEquals(setOf("Horizontal", "Vertical"), VLTabOrientation.entries.map { it.name }.toSet())
+    }
+
+    @Test
     fun cardMaterialsMatchSharedContract() {
         assertEquals(
             setOf("Solid", "Elevated", "Glass"),

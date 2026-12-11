@@ -16,6 +16,8 @@ The package implements shared component contracts with native Compose controls. 
 - `VLAvatar`: initials fallback avatar; host supplies any loaded image.
 - `VLSeparator`: decorative or semantic divider.
 - `VLAlert`: persistent contextual message.
+- `VLDialog`: modal Compose dialog with size variants and explicit dismissal/confirmation actions.
+- `VLTabs`: horizontal or vertical tab navigation with selected-panel content.
 
 ## Platform
 
