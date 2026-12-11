@@ -15,9 +15,9 @@ It covers web, mobile, desktop, developer tools, AI and agent interfaces, cloud 
 - **Reference implementation:** framework-neutral Web Components as the first web adapter.
 - **Tooling:** TypeScript contract validation and canonical token exporters.
 
-## Architecture
+## Creation environment and architecture
 
-The canonical source of truth is the framework-independent specification and token data. Platform packages are adapters, not authorities over the design language. Native implementations should use idiomatic platform APIs while preserving the specified user-facing behavior.
+**Figma is the primary creation environment.** Visual systems, components, variants, variables, spatial compositions, prototypes, and motion are authored there. Portable JSON/TypeScript contracts describe semantics and behavior; native platform adapters implement those contracts. See [Figma-first workflow](docs/figma-first-workflow.md) and [spatial interaction model](docs/spatial-interaction-model.md).
 
 See:
 - [Architecture](docs/architecture.md)
