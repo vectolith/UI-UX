@@ -415,11 +415,16 @@ export class VlAccordion extends VlSimpleElement {
   render() {
     if (!globalThis.document) return;
     const root = rootFor(this);
-    if (this._details) return;
+    if (this._details) {
+      this._details.open = this.hasAttribute("open");
+      this._summary.textContent = this.getAttribute("label") || "Details";
+      return;
+    }
     this._details = document.createElement("details");
     this._details.open = this.hasAttribute("open");
     const summary = document.createElement("summary");
     summary.textContent = this.getAttribute("label") || "Details";
+    this._summary = summary;
     const content = document.createElement("div");
     content.append(document.createElement("slot"));
     this._details.append(summary, content);
