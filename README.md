@@ -47,14 +47,11 @@ specs/schemas/              JSON Schemas for tokens and component contracts
 specs/tokens/               Canonical semantic token source
 specs/components/           Machine-readable component contracts
 specs/patterns/             Machine-readable experience-pattern contracts
-tools/                      Specification validation tooling
-specs/patterns/             Machine-readable experience-pattern contracts
 packages/core-spec/         TypeScript types and structural validators
 packages/tokens/            CSS and native interchange token exporters
 packages/web-components/    Framework-neutral web reference adapter
 examples/web/               Runnable browser example
-tools/                      Specification validation tooling
-docs/                       UX, accessibility, design, platform and governance guides
+tools/                       Local specification validation
 ```
 
 ## Current implementation
@@ -85,25 +82,18 @@ The initial experience-pattern schema and contracts define application shell, co
 
 ## Development
 
-Each package contains its own scripts and local instructions. The token pipeline is run from `packages/tokens`:
+Each package contains its own scripts and local instructions. Run the dependency-free contract check from the repository root:
 
 ```sh
-npm run build
-npm test
+python3 tools/validate_specs.py
 ```
 
-The web component package uses Node's built-in test runner:
+Run package checks from each package directory. Node.js 20 or newer is required; the core package also installs TypeScript 5.8.3:
 
 ```sh
-npm test
-```
-
-The core specification package requires Node 20+ and TypeScript:
-
-```sh
-npm install
-npm run typecheck
-npm test
+cd packages/core-spec && npm install && npm run typecheck && npm test
+cd ../tokens && npm run build && npm test
+cd ../web-components && npm test
 ```
 
 ## Status
