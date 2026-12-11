@@ -1,0 +1,51 @@
+{
+  "id": "apple-swiftui",
+  "platform": [
+    "iOS 17+",
+    "iPadOS 17+",
+    "macOS 14+",
+    "visionOS 1+"
+  ],
+  "contractVersion": "0.1.0",
+  "implementation": {
+    "language": "Swift",
+    "framework": "SwiftUI",
+    "packagePath": "packages/apple"
+  },
+  "status": "experimental",
+  "inputModalities": [
+    "touch",
+    "pointer",
+    "keyboard",
+    "voiceover"
+  ],
+  "accessibility": {
+    "nativeSemantics": true,
+    "dynamicType": "uses system text styles",
+    "voiceOver": "requires manual verification",
+    "reducedMotion": "system animations; manual verification required",
+    "reducedTransparency": "system materials; opaque fallback still to be implemented"
+  },
+  "capabilities": {
+    "nativeMaterials": true,
+    "formAssociation": false,
+    "serverRendering": false,
+    "adaptiveLayout": true
+  },
+  "deviations": [
+    "Initial adapter includes Button, Card, TextField, and Toggle only.",
+    "Card glass material uses the platform's ultra-thin material; appearance varies by OS and context."
+  ],
+  "verification": {
+    "automated": "Swift package unit tests",
+    "testedOSVersions": [],
+    "conformanceSuite": "partial",
+    "lastVerified": null,
+    "knownGaps": [
+      "No UI automation yet",
+      "VoiceOver and Switch Control review pending",
+      "Dynamic Type and Reduce Transparency verification pending",
+      "Dialog, navigation, menus, and advanced controls not implemented"
+    ]
+  }
+}
