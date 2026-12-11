@@ -44,7 +44,7 @@ Framework-neutral Web Component reference adapter for Vectolith Library. All 20 
 
 Events are composed custom events prefixed with `vl-`. The current event surface includes:
 
-- `vl-activate`: button, with `originalEvent`. Disabled and loading buttons do not activate; loading exposes `aria-busy` and prevents repeated activation.
+- `vl-activate`: button, with `originalEvent`; submit and reset types delegate to the associated form. Disabled and loading buttons do not activate; loading exposes `aria-busy` and prevents repeated activation.
 - `vl-input` and `vl-change`: text field, with `value`.
 - `vl-change`: checkbox and switch, with `checked`.
 - `vl-change`: tabs, with `selectedIndex`.
@@ -83,3 +83,8 @@ Text fields now forward common native constraint and input-assistance attributes
 ## Native form participation
 
 `vl-text-field`, `vl-checkbox`, and `vl-switch` declare form-associated custom element support. In browsers that implement `ElementInternals`, they participate in form submission and expose reset, disabled, state-restore, and constraint-validation callbacks. Text fields accept `default-value`; checkbox and switch accept `default-checked` for reset state. Browser-level integration tests remain required, and older browsers without form-associated custom elements need a documented fallback.
+
+
+### Button form behavior
+
+`vl-button` is form-associated. A `type="submit"` activation requests form submission, and `type="reset"` resets the associated form. Loading and disabled states suppress activation. The custom element does not act as a native submitter for submitter-specific name/value semantics; use a native button where those semantics are required.

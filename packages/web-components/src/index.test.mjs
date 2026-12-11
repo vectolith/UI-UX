@@ -83,3 +83,10 @@ test("text field exposes custom validity and browser validation methods", () => 
     assert.equal(typeof elements.VlTextField.prototype[method], "function", method);
   }
 });
+
+
+test("button declares form association and form lifecycle support", () => {
+  assert.equal(elements.VlButton.formAssociated, true);
+  assert.ok(elements.VlButton.observedAttributes.includes("form"));
+  assert.equal(typeof elements.VlButton.prototype.formDisabledCallback, "function");
+});

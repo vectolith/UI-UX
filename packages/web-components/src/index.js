@@ -71,14 +71,24 @@ function emit(element, name, detail) {
 }
 
 export class VlButton extends HTMLElementBase {
-  static observedAttributes = ["disabled", "loading", "variant", "size", "type"];
+  static formAssociated = true;
+  static observedAttributes = ["disabled", "loading", "variant", "size", "type", "name", "value", "form"];
+  constructor() {
+    super();
+    try { this._internals = this.attachInternals?.() ?? null; } catch { this._internals = null; }
+  }
   connectedCallback() {
     if (!globalThis.document || this._button) return;
     const root = rootFor(this);
     this._button = document.createElement("button");
     this._button.append(document.createElement("slot"));
     this._button.addEventListener("click", (event) => {
-      if (!this.hasAttribute("disabled") && !this.hasAttribute("loading")) emit(this, "vl-activate", { originalEvent: event });
+      if (this.hasAttribute("disabled") || this.hasAttribute("loading")) return;
+      emit(this, "vl-activate", { originalEvent: event });
+      const form = this._internals?.form ?? this.closest?.("form");
+      const type = this._button.type;
+      if (type === "submit") form?.requestSubmit?.();
+      else if (type === "reset") form?.reset?.();
     });
     root.append(this._button);
     this._sync();
@@ -93,11 +103,14 @@ export class VlButton extends HTMLElementBase {
     this._button.dataset.loading = String(loading);
     this._button.dataset.variant = ["primary", "secondary", "tertiary", "danger"].includes(this.getAttribute("variant")) ? this.getAttribute("variant") : "secondary";
     this._button.dataset.size = ["small", "medium", "large"].includes(this.getAttribute("size")) ? this.getAttribute("size") : "medium";
+    const accessibleName = this.getAttribute("aria-label");
+    if (accessibleName) this._button.setAttribute("aria-label", accessibleName);
+    else this._button.removeAttribute("aria-label");
     this._button.setAttribute("part", "button");
   }
+  formDisabledCallback(disabled) { if (this._button) this._button.disabled = disabled || this.hasAttribute("disabled") || this.hasAttribute("loading"); }
   focus(options) { this._button?.focus(options); }
 }
-
 class VlSimpleElement extends HTMLElementBase {
   static observedAttributes = ["variant", "label", "value", "max", "min", "disabled", "open", "current", "total", "src", "alt", "orientation"];
   connectedCallback() { this.render(); }
