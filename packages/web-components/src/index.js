@@ -78,7 +78,7 @@ export class VlButton extends HTMLElementBase {
     this._button = document.createElement("button");
     this._button.append(document.createElement("slot"));
     this._button.addEventListener("click", (event) => {
-      if (!this.hasAttribute("disabled")) emit(this, "vl-activate", { originalEvent: event });
+      if (!this.hasAttribute("disabled") && !this.hasAttribute("loading")) emit(this, "vl-activate", { originalEvent: event });
     });
     root.append(this._button);
     this._sync();
@@ -177,7 +177,6 @@ export class VlTextField extends HTMLElementBase {
       this.toggleAttribute("checked", this._input.checked);
       emit(this, "vl-change", { checked: this._input.checked });
     });
-    root.append(this._label);
     this._sync();
   }
   attributeChangedCallback() { this._sync(); }
