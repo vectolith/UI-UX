@@ -18,7 +18,7 @@ It covers web, mobile, desktop, developer tools, AI and agent interfaces, cloud 
 
 ## Creation environment and architecture
 
-**Figma is the primary creation environment.** Visual systems, components, variants, variables, dimensional compositions, prototypes and motion are authored there. Portable JSON/TypeScript contracts describe semantics and behavior; native platform adapters implement those contracts. [Open the Vectolith Library Figma workspace](https://www.figma.com/design/UJi92DooJ0sdaUgNwBtw0I). See [Figma-first workflow](docs/figma-first-workflow.md) and [immersive and dimensional interaction model](docs/spatial-interaction-model.md).
+**Figma is the primary creation environment.** Visual systems, components, variants, variables, dimensional compositions, prototypes and motion are authored there. Portable JSON/TypeScript contracts describe semantics and behavior; native platform adapters implement those contracts. [Open the Vectolith Library Figma workspace](https://www.figma.com/design/UJi92DooJ0sdaUgNwBtw0I). See [Figma-first workflow](docs/figma-first-workflow.md), [immersive and dimensional interaction model](docs/spatial-interaction-model.md), and [dimensional rendering adapters](docs/dimensional-rendering-adapters.md).
 
 See:
 - [Architecture](docs/architecture.md)
@@ -48,7 +48,7 @@ specs/schemas/              JSON Schemas for tokens and component contracts
 specs/tokens/               Canonical semantic token source
 specs/components/           Machine-readable component contracts
 specs/patterns/             Machine-readable experience-pattern contracts
-specs/spatial/              Optional dimensional scene and interaction contracts
+specs/spatial/              Optional dimensional scene, interaction and manipulation contracts
 packages/core-spec/         TypeScript types and structural validators
 packages/tokens/            CSS and native interchange token exporters
 packages/web-components/    Framework-neutral web reference adapter
@@ -63,8 +63,8 @@ Implemented:
 - Initial semantic token document (values remain provisional pending final brand-source reconciliation).
 - Button, Text Field, Checkbox, Switch, Dialog, Tabs, Tooltip, Radio Group, Select, Slider, Progress, Alert, Toast, Accordion, Breadcrumbs, Pagination, Badge, Card, Avatar and Separator contracts.
 - Application Shell, Command Palette and Data Table experience patterns.
-- Optional dimensional scene and interaction contracts with TypeScript validation.
-- Figma immersive interaction kit with ten reusable component sets (30 variants), native click-to-state prototypes, and an editable 3D perspective composition study.
+- Optional dimensional scene, interaction and manipulation contracts, with TypeScript validation for scene, interaction and manipulation semantics.
+- Figma immersive interaction kit with ten reusable interaction sets (30 variants), four dimensional component sets (12 variants), native click-to-state prototypes, and editable 3D composition studies.
 - TypeScript contract types and structural validation.
 - Token export to CSS custom properties and native interchange JSON.
 - Initial Web Component adapters for all 20 foundational component contracts; several are semantic shells and remain early-stage.
