@@ -54,7 +54,7 @@ packages/tokens/            CSS and native interchange token exporters
 packages/web-components/    Framework-neutral web reference adapter
 examples/web/               Runnable browser example
 tools/                      Specification validation tooling
-.github/workflows/          Automated validation
+docs/                       UX, accessibility, design, platform and governance guides
 ```
 
 ## Current implementation
@@ -66,11 +66,11 @@ Implemented:
 - Application Shell, Command Palette, and Data Table experience patterns.
 - TypeScript contract types and structural validation.
 - Token export to CSS custom properties and native interchange JSON.
-- Initial Web Component adapters for button, text field, checkbox, switch, tabs, dialog, and tooltip.
+- Initial Web Component adapters for all 20 foundational component contracts; several are semantic shells and remain early-stage.
 - Browser example and documented event conventions.
 - UX, accessibility, responsive, localization, component authoring, QA, motion, governance, platform coverage, and research artifact templates.
 - Dependency-free Python validation of JSON specifications and contracts.
-- GitHub Actions checks for the core spec package, token exporter, and web component package.
+- Dependency-free local specification validation and Node-based package tests.
 
 Not yet complete:
 - Complete runtime coverage for all specified components and experience patterns.
