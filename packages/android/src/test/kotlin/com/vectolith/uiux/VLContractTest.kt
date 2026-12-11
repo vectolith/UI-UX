@@ -38,6 +38,11 @@ class VLContractTest {
     }
 
     @Test
+    fun toastSeverityCoversFeedbackStates() {
+        assertEquals(setOf("Info", "Success", "Warning", "Error"), VLToastSeverity.entries.map { it.name }.toSet())
+    }
+
+    @Test
     fun cardMaterialsMatchSharedContract() {
         assertEquals(
             setOf("Solid", "Elevated", "Glass"),

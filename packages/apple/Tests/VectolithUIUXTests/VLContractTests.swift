@@ -1,4 +1,5 @@
 import XCTest
+import SwiftUI
 @testable import VectolithUIUX
 
 final class VLContractTests: XCTestCase {
@@ -20,6 +21,12 @@ final class VLContractTests: XCTestCase {
     func testChoiceAndSliderTypesAreAvailable() {
         let choice = VLChoiceOption(id: "a", title: "A", value: "a")
         XCTAssertEqual(choice.value, "a")
+    }
+
+    func testFeedbackAndNavigationComponentsAreConstructible() {
+        _ = VLToast("Saved", severity: .success, durationMilliseconds: 0, onDismiss: {})
+        _ = VLBreadcrumbItem(id: "home", title: "Home", isCurrent: true)
+        _ = VLPagination(page: .constant(1), pageCount: 3)
     }
 
     func testThemeDefaultsAreUsable() {

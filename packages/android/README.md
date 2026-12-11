@@ -22,6 +22,10 @@ The package implements shared component contracts with native Compose controls. 
 - `VLRadioGroup`: exactly-one selection with radio semantics.
 - `VLSelect`: Material exposed dropdown for finite option sets.
 - `VLSlider`: bounded numeric slider with visible value output.
+- `VLToast`: polite live-region feedback with focus/hover-aware dismissal.
+- `VLAccordion`: controlled single/multiple disclosure sections.
+- `VLBreadcrumbs`: hierarchical navigation trail.
+- `VLPagination`: boundary-safe page navigation.
 
 ## Platform
 

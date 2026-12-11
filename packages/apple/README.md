@@ -22,6 +22,10 @@ This SwiftUI package is an independent renderer for the shared component contrac
 - `VLRadioGroup`: native single-choice picker.
 - `VLSelect`: native menu-style finite selection.
 - `VLSlider`: bounded native numeric slider.
+- `VLToast`: non-blocking status feedback with hover-aware dismissal.
+- `VLAccordion`: native disclosure groups with single/multiple expansion.
+- `VLBreadcrumbs`: hierarchical navigation trail.
+- `VLPagination`: boundary-safe page navigation.
 
 ## Platforms
 

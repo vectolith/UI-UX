@@ -53,6 +53,21 @@ import androidx.compose.material3.Slider
 import androidx.compose.material3.TooltipBox
 import androidx.compose.material3.TooltipDefaults
 import androidx.compose.material3.rememberTooltipState
+import androidx.compose.foundation.focusable
+import androidx.compose.foundation.hoverable
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsFocusedAsState
+import androidx.compose.foundation.interaction.collectIsHoveredAsState
+import androidx.compose.material3.Snackbar
+import androidx.compose.material3.IconButton
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.semantics.expanded
+import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.LiveRegionMode
+import kotlinx.coroutines.delay
 import androidx.compose.ui.unit.dp
 
 public enum class VLButtonVariant {
@@ -659,5 +674,164 @@ public fun VLTooltip(
         modifier = modifier
     ) {
         Box { content() }
+    }
+}
+
+
+public enum class VLToastSeverity { Info, Success, Warning, Error }
+
+/** Non-blocking feedback surface. Hover and keyboard focus pause auto-dismiss. */
+@Composable
+public fun VLToast(
+    message: String,
+    onDismiss: () -> Unit,
+    modifier: Modifier = Modifier,
+    severity: VLToastSeverity = VLToastSeverity.Info,
+    durationMillis: Long = 5000L,
+    actionLabel: String? = null,
+    onAction: (() -> Unit)? = null
+) {
+    val interactionSource = androidx.compose.runtime.remember { MutableInteractionSource() }
+    val focused by interactionSource.collectIsFocusedAsState()
+    val hovered by interactionSource.collectIsHoveredAsState()
+    val tint = when (severity) {
+        VLToastSeverity.Info -> MaterialTheme.colorScheme.primary
+        VLToastSeverity.Success -> MaterialTheme.colorScheme.tertiary
+        VLToastSeverity.Warning -> MaterialTheme.colorScheme.tertiary
+        VLToastSeverity.Error -> MaterialTheme.colorScheme.error
+    }
+    LaunchedEffect(message, durationMillis, focused, hovered) {
+        if (durationMillis > 0 && !focused && !hovered) {
+            delay(durationMillis)
+            onDismiss()
+        }
+    }
+    Surface(
+        modifier = modifier
+            .hoverable(interactionSource)
+            .focusable(interactionSource = interactionSource)
+            .semantics { liveRegion = LiveRegionMode.Polite },
+        color = MaterialTheme.colorScheme.surfaceContainerHigh,
+        shape = RoundedCornerShape(14.dp),
+        tonalElevation = 4.dp
+    ) {
+        Row(Modifier.padding(horizontal = 14.dp, vertical = 12.dp), verticalAlignment = Alignment.CenterVertically) {
+            Box(Modifier.size(8.dp).background(tint, RoundedCornerShape(50)))
+            Text(message, modifier = Modifier.weight(1f).padding(horizontal = 10.dp), style = MaterialTheme.typography.bodyMedium)
+            if (actionLabel != null && onAction != null) {
+                TextButton(onClick = onAction) { Text(actionLabel) }
+            }
+            TextButton(onClick = onDismiss) { Text("Dismiss") }
+        }
+    }
+}
+
+public data class VLAccordionItem(
+    val id: String,
+    val title: String,
+    val enabled: Boolean = true,
+    val content: @Composable () -> Unit
+)
+
+/** Controlled disclosure collection with explicit single/multiple expansion behavior. */
+@Composable
+public fun VLAccordion(
+    items: List<VLAccordionItem>,
+    expandedIds: Set<String>,
+    onExpandedChange: (Set<String>) -> Unit,
+    modifier: Modifier = Modifier,
+    allowMultiple: Boolean = false,
+    collapsible: Boolean = true,
+    compact: Boolean = false
+) {
+    Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(if (compact) 4.dp else 10.dp)) {
+        items.forEach { item ->
+            val isExpanded = item.id in expandedIds
+            Column {
+                TextButton(
+                    onClick = {
+                        val next = when {
+                            isExpanded && collapsible -> expandedIds - item.id
+                            isExpanded -> expandedIds
+                            allowMultiple -> expandedIds + item.id
+                            else -> setOf(item.id)
+                        }
+                        onExpandedChange(next)
+                    },
+                    enabled = item.enabled,
+                    modifier = Modifier.fillMaxWidth().semantics { expanded = isExpanded }
+                ) {
+                    Text(item.title, modifier = Modifier.weight(1f))
+                    Text(if (isExpanded) "−" else "+")
+                }
+                if (isExpanded) {
+                    Box(Modifier.fillMaxWidth().padding(start = 12.dp, end = 12.dp, bottom = 10.dp)) {
+                        item.content()
+                    }
+                }
+            }
+        }
+    }
+}
+
+public data class VLBreadcrumbItem(
+    val id: String,
+    val title: String,
+    val current: Boolean = false,
+    val onClick: (() -> Unit)? = null
+)
+
+public enum class VLBreadcrumbSeparator { Slash, Chevron }
+
+/** Hierarchical navigation; current location is exposed as text, not an action. */
+@Composable
+public fun VLBreadcrumbs(
+    items: List<VLBreadcrumbItem>,
+    modifier: Modifier = Modifier,
+    separator: VLBreadcrumbSeparator = VLBreadcrumbSeparator.Chevron,
+    label: String = "Breadcrumb"
+) {
+    Row(
+        modifier = modifier.semantics { contentDescription = label },
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(6.dp)
+    ) {
+        items.forEachIndexed { index, item ->
+            if (index > 0) {
+                Text(if (separator == VLBreadcrumbSeparator.Slash) "/" else "›", color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
+            if (item.current || item.onClick == null) {
+                Text(item.title, style = MaterialTheme.typography.bodySmall)
+            } else {
+                TextButton(onClick = item.onClick) { Text(item.title) }
+            }
+        }
+    }
+}
+
+/** Boundary-safe page navigation with current-page semantics. */
+@Composable
+public fun VLPagination(
+    page: Int,
+    pageCount: Int,
+    onPageChange: (Int) -> Unit,
+    modifier: Modifier = Modifier,
+    visiblePageCount: Int = 5
+) {
+    val count = pageCount.coerceAtLeast(1)
+    val current = page.coerceIn(1, count)
+    val window = visiblePageCount.coerceAtLeast(3)
+    val start = maxOf(1, minOf(current - window / 2, count - window + 1))
+    val end = minOf(count, start + window - 1)
+    Row(modifier = modifier, verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(2.dp)) {
+        TextButton(onClick = { onPageChange((current - 1).coerceAtLeast(1)) }, enabled = current > 1) { Text("Previous") }
+        (start..end).forEach { number ->
+            TextButton(
+                onClick = { onPageChange(number) },
+                enabled = number != current,
+                modifier = Modifier.semantics { selected = number == current }
+            ) { Text(number.toString()) }
+        }
+        TextButton(onClick = { onPageChange((current + 1).coerceAtMost(count)) }, enabled = current < count) { Text("Next") }
     }
 }

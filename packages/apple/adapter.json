@@ -33,7 +33,7 @@
     "adaptiveLayout": true
   },
   "deviations": [
-    "Initial adapter includes Button, Card, Text Field, Toggle, Checkbox, Progress, Badge, Avatar, Separator, Alert, Dialog, Tabs, Tooltip, Radio Group, Select, and Slider; Toast, Accordion, Breadcrumbs, Pagination, and advanced overlays remain outstanding.",
+    "All 20 foundational contracts now have an initial SwiftUI component implementation. Native control behavior follows Apple platform conventions; Toast focus pausing, advanced overlays, and full navigation relationships still require conformance work.",
     "Card glass material uses the platform's ultra-thin material; appearance varies by OS and context."
   ],
   "verification": {
@@ -45,7 +45,8 @@
       "No UI automation yet",
       "VoiceOver and Switch Control review pending",
       "Dialog dismissal policy, navigation relationships, menus, and advanced controls need further conformance work",
-      "Tooltip placement follows platform conventions; manual focus, keyboard, and VoiceOver checks remain pending"
+      "Tooltip placement follows platform conventions; manual focus, keyboard, and VoiceOver checks remain pending",
+      "Toast pauses on pointer hover; keyboard-focus pause and VoiceOver announcement timing require UI verification"
     ]
   }
 }

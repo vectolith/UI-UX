@@ -31,7 +31,7 @@
   },
   "deviations": [
     "Glass is a tinted surface only; Compose adapter does not implement background blur.",
-    "Initial adapter includes Button, Card, Text Field, Toggle, Checkbox, Progress, Badge, Avatar, Separator, Alert, Dialog, Tabs, Tooltip, Radio Group, Select, and Slider; Toast, Accordion, Breadcrumbs, Pagination, and advanced overlays remain outstanding."
+    "All 20 foundational contracts now have an initial Compose component implementation. The adapter uses native Material 3 components and host-managed platform conventions; comprehensive conformance remains incomplete."
   ],
   "verification": {
     "automated": "Gradle unit tests",
@@ -45,7 +45,8 @@
       "No UI automation yet",
       "No platform reduced-transparency bridge yet",
       "Dialog focus restoration and tabs keyboard/assistive-technology relationships require UI-level verification",
-      "Tooltip, select, radio-group, and slider keyboard/assistive-technology behavior needs UI-level verification"
+      "Tooltip, select, radio-group, and slider keyboard/assistive-technology behavior needs UI-level verification",
+      "Toast timer pause/resume and live-region announcements require device-level accessibility verification"
     ]
   }
 }
