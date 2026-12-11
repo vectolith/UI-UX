@@ -46,7 +46,7 @@ docs/                       UX, accessibility, design, platform and governance g
 specs/schemas/              JSON Schemas for tokens and component contracts
 specs/tokens/               Canonical semantic token source
 specs/components/           Machine-readable component contracts
-specs/patterns/             Machine-readable experience-pattern contracts
+specs/patterns/             Machine-readable experience-pattern contracts\nspecs/spatial/              Spatial scene and interaction contracts
 packages/core-spec/         TypeScript types and structural validators
 packages/tokens/            CSS and native interchange token exporters
 packages/web-components/    Framework-neutral web reference adapter
