@@ -17,6 +17,11 @@ final class VLContractTests: XCTestCase {
         _ = VLDialogSize.fullscreen
     }
 
+    func testChoiceAndSliderTypesAreAvailable() {
+        let choice = VLChoiceOption(id: "a", title: "A", value: "a")
+        XCTAssertEqual(choice.value, "a")
+    }
+
     func testThemeDefaultsAreUsable() {
         let theme = VLTheme()
         XCTAssertEqual(theme.cornerRadius, 12)

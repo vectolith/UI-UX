@@ -18,6 +18,10 @@ The package implements shared component contracts with native Compose controls. 
 - `VLAlert`: persistent contextual message.
 - `VLDialog`: modal Compose dialog with size variants and explicit dismissal/confirmation actions.
 - `VLTabs`: horizontal or vertical tab navigation with selected-panel content.
+- `VLTooltip`: Material tooltip for supplementary help.
+- `VLRadioGroup`: exactly-one selection with radio semantics.
+- `VLSelect`: Material exposed dropdown for finite option sets.
+- `VLSlider`: bounded numeric slider with visible value output.
 
 ## Platform
 

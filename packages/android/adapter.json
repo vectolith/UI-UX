@@ -31,7 +31,7 @@
   },
   "deviations": [
     "Glass is a tinted surface only; Compose adapter does not implement background blur.",
-    "Initial adapter includes Button, Card, Text Field, Toggle, Checkbox, Progress, Badge, Avatar, Separator, Alert, Dialog, and Tabs; remaining advanced overlays and navigation components are outstanding."
+    "Initial adapter includes Button, Card, Text Field, Toggle, Checkbox, Progress, Badge, Avatar, Separator, Alert, Dialog, Tabs, Tooltip, Radio Group, Select, and Slider; Toast, Accordion, Breadcrumbs, Pagination, and advanced overlays remain outstanding."
   ],
   "verification": {
     "automated": "Gradle unit tests",
@@ -44,7 +44,8 @@
       "Keyboard and focus verification pending",
       "No UI automation yet",
       "No platform reduced-transparency bridge yet",
-      "Dialog focus restoration and tabs keyboard/assistive-technology relationships require UI-level verification"
+      "Dialog focus restoration and tabs keyboard/assistive-technology relationships require UI-level verification",
+      "Tooltip, select, radio-group, and slider keyboard/assistive-technology behavior needs UI-level verification"
     ]
   }
 }

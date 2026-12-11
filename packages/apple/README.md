@@ -18,6 +18,10 @@ This SwiftUI package is an independent renderer for the shared component contrac
 - `VLAlert`: persistent contextual message.
 - `VLDialog`: sheet-backed modal dialog using native presentation and focus behavior.
 - `VLTabs`: native tab container with selection-driven content.
+- `VLTooltip`: platform-native supplementary help.
+- `VLRadioGroup`: native single-choice picker.
+- `VLSelect`: native menu-style finite selection.
+- `VLSlider`: bounded native numeric slider.
 
 ## Platforms
 

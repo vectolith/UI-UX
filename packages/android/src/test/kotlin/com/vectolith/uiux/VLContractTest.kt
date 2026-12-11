@@ -31,6 +31,13 @@ class VLContractTest {
     }
 
     @Test
+    fun choiceOptionRetainsContractFields() {
+        val option = VLChoiceOption("a", "Alpha", "a", enabled = false)
+        assertEquals("Alpha", option.title)
+        assertEquals(false, option.enabled)
+    }
+
+    @Test
     fun cardMaterialsMatchSharedContract() {
         assertEquals(
             setOf("Solid", "Elevated", "Glass"),

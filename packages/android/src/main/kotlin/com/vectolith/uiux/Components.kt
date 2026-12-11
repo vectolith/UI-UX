@@ -40,6 +40,19 @@ import androidx.compose.material3.ScrollableTabRow
 import androidx.compose.material3.Tab
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
+import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.ExposedDropdownMenu
+import androidx.compose.material3.ExposedDropdownMenuBox
+import androidx.compose.material3.ExposedDropdownMenuDefaults
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.PlainTooltip
+import androidx.compose.material3.RadioButton
+import androidx.compose.material3.Slider
+import androidx.compose.material3.TooltipBox
+import androidx.compose.material3.TooltipDefaults
+import androidx.compose.material3.rememberTooltipState
 import androidx.compose.ui.unit.dp
 
 public enum class VLButtonVariant {
@@ -479,5 +492,172 @@ public fun VLTabs(
                 }
             }
         }
+    }
+}
+
+public data class VLChoiceOption(
+    val id: String,
+    val title: String,
+    val value: String,
+    val description: String? = null,
+    val enabled: Boolean = true
+)
+
+@Composable
+private fun VLRadioOptionRow(
+    option: VLChoiceOption,
+    selected: Boolean,
+    onSelected: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    Row(
+        modifier = modifier
+            .selectable(selected = selected, enabled = option.enabled, role = Role.RadioButton, onClick = onSelected)
+            .padding(vertical = 6.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        RadioButton(selected = selected, onClick = null, enabled = option.enabled)
+        Column(Modifier.padding(start = 8.dp)) {
+            Text(option.title, style = MaterialTheme.typography.bodyLarge)
+            if (!option.description.isNullOrBlank()) {
+                Text(option.description, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
+        }
+    }
+}
+
+/** Exactly-one selection group with native radio semantics. */
+@Composable
+public fun VLRadioGroup(
+    title: String,
+    options: List<VLChoiceOption>,
+    selected: String,
+    onSelectedChange: (String) -> Unit,
+    modifier: Modifier = Modifier,
+    description: String? = null,
+    horizontal: Boolean = false
+) {
+    Column(modifier = modifier.selectableGroup(), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        Text(title, style = MaterialTheme.typography.titleSmall)
+        if (!description.isNullOrBlank()) {
+            Text(description, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
+        if (horizontal) {
+            Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                options.forEach { option ->
+                    VLRadioOptionRow(option, selected == option.value, { onSelectedChange(option.value) })
+                }
+            }
+        } else {
+            options.forEach { option ->
+                VLRadioOptionRow(option, selected == option.value, { onSelectedChange(option.value) }, Modifier.fillMaxWidth())
+            }
+        }
+    }
+}
+
+/** Native exposed dropdown for finite option sets. Large lists should use a searchable picker flow. */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+public fun VLSelect(
+    title: String,
+    options: List<VLChoiceOption>,
+    selected: String,
+    onSelectedChange: (String) -> Unit,
+    modifier: Modifier = Modifier,
+    placeholder: String? = null,
+    description: String? = null,
+    errorMessage: String? = null,
+    enabled: Boolean = true,
+    required: Boolean = false
+) {
+    val expandedState = androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(false) }
+    val expanded = expandedState.value
+    val selectedLabel = options.firstOrNull { it.value == selected }?.title.orEmpty()
+    ExposedDropdownMenuBox(
+        expanded = expanded,
+        onExpandedChange = { if (enabled) expandedState.value = !expanded },
+        modifier = modifier.fillMaxWidth()
+    ) {
+        OutlinedTextField(
+            value = selectedLabel,
+            onValueChange = {},
+            readOnly = true,
+            enabled = enabled,
+            label = { Text(if (required) "$title *" else title) },
+            placeholder = { if (!placeholder.isNullOrBlank()) Text(placeholder) },
+            isError = !errorMessage.isNullOrBlank(),
+            supportingText = {
+                val supporting = errorMessage?.takeIf(String::isNotBlank)
+                    ?: description?.takeIf(String::isNotBlank)
+                if (supporting != null) Text(supporting)
+            },
+            trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = expanded) },
+            modifier = Modifier.menuAnchor().fillMaxWidth()
+        )
+        ExposedDropdownMenu(expanded = expanded, onDismissRequest = { expandedState.value = false }) {
+            options.forEach { option ->
+                DropdownMenuItem(
+                    text = { Text(option.title) },
+                    enabled = option.enabled,
+                    onClick = {
+                        onSelectedChange(option.value)
+                        expandedState.value = false
+                    }
+                )
+            }
+        }
+    }
+}
+
+/** Bounded slider with a visible value output and native keyboard/accessibility semantics. */
+@Composable
+public fun VLSlider(
+    title: String,
+    value: Float,
+    onValueChange: (Float) -> Unit,
+    minimum: Float,
+    maximum: Float,
+    modifier: Modifier = Modifier,
+    step: Float = 1f,
+    valueDescription: ((Float) -> String)? = null,
+    enabled: Boolean = true
+) {
+    val safeStep = step.takeIf { it > 0f } ?: 1f
+    val safeMaximum = maximum.takeIf { it > minimum } ?: (minimum + safeStep)
+    val boundedValue = value.coerceIn(minimum, safeMaximum)
+    val steps = (((safeMaximum - minimum) / safeStep).toInt() - 1).coerceAtLeast(0)
+    Column(modifier = modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Text(title, style = MaterialTheme.typography.labelLarge)
+            Spacer(Modifier.weight(1f))
+            Text(valueDescription?.invoke(boundedValue) ?: boundedValue.toString(), style = MaterialTheme.typography.labelMedium)
+        }
+        Slider(
+            value = boundedValue,
+            onValueChange = onValueChange,
+            valueRange = minimum..safeMaximum,
+            steps = steps,
+            enabled = enabled,
+            modifier = Modifier.semantics { contentDescription = title }
+        )
+    }
+}
+
+/** Native Material tooltip. Keep its text supplementary; essential instructions stay visible. */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+public fun VLTooltip(
+    message: String,
+    modifier: Modifier = Modifier,
+    content: @Composable () -> Unit
+) {
+    TooltipBox(
+        positionProvider = TooltipDefaults.rememberPlainTooltipPositionProvider(),
+        tooltip = { PlainTooltip { Text(message) } },
+        state = rememberTooltipState(),
+        modifier = modifier
+    ) {
+        Box { content() }
     }
 }

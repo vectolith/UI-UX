@@ -33,7 +33,7 @@
     "adaptiveLayout": true
   },
   "deviations": [
-    "Initial adapter includes Button, Card, Text Field, Toggle, Checkbox, Progress, Badge, Avatar, Separator, Alert, Dialog, and Tabs; remaining advanced overlays and navigation components are outstanding.",
+    "Initial adapter includes Button, Card, Text Field, Toggle, Checkbox, Progress, Badge, Avatar, Separator, Alert, Dialog, Tabs, Tooltip, Radio Group, Select, and Slider; Toast, Accordion, Breadcrumbs, Pagination, and advanced overlays remain outstanding.",
     "Card glass material uses the platform's ultra-thin material; appearance varies by OS and context."
   ],
   "verification": {
@@ -44,7 +44,8 @@
     "knownGaps": [
       "No UI automation yet",
       "VoiceOver and Switch Control review pending",
-      "Dialog dismissal policy, navigation relationships, menus, and advanced controls need further conformance work"
+      "Dialog dismissal policy, navigation relationships, menus, and advanced controls need further conformance work",
+      "Tooltip placement follows platform conventions; manual focus, keyboard, and VoiceOver checks remain pending"
     ]
   }
 }
