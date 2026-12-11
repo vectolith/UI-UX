@@ -11,6 +11,7 @@ File: [Vectolith Library](https://www.figma.com/design/UJi92DooJ0sdaUgNwBtw0I)
 | VECTOLITH LIBRARY | `0:1` | Shared foundations, components, patterns, graphics, tokens and documentation |
 | Immersive interaction kit | `55:179` | Reusable interaction primitives for dimensional and immersive experiences |
 | 3D interface composition | `62:3` | Native 3D perspective study with layered content, context and navigation planes |
+| 3D object study / isometric cube | `63:2` | Three-face isometric volumetric object with exact orthographic transforms |
 | Form controls / accessible states | `60:2` | Form-control specimens and accessible interaction states |
 
 There is no standalone spatial creation environment. Spatial techniques are part of the broader immersive design capability and are applied only when they serve the product and task.
@@ -38,7 +39,7 @@ Thirty native Figma interactions are attached across the 30 variants. Three-stat
 
 ## 3D study
 
-The 3D interface composition (`62:3`) contains a shared perspective scene (`62:5`) and three independently posed interface planes (`62:7`, `62:11`, `62:15`). The study demonstrates actual Figma 3D transforms and depth separation rather than a flat illustration. It is a visual composition study, not a production 3D runtime or a complete 3D component library.
+The 3D interface composition (`62:3`) contains a shared perspective scene (`62:5`) and three independently posed interface planes (`62:7`, `62:11`, `62:15`). The isometric object study (`63:2`) contains a three-face cube assembly (`63:5`) with independently transformed front, left and top faces (`63:6`–`63:8`). Both demonstrate native Figma 3D transforms rather than flat illustrations. They are visual studies, not a production 3D runtime or a complete 3D component library.
 
 ## Portable contract mapping
 
