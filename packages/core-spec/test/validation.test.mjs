@@ -148,3 +148,23 @@ test("rejects spatial interactions without a non-spatial alternative", async () 
   assert.equal(result.valid, false);
   assert.ok(result.errors.some((error) => error.includes("nonSpatialEquivalent")));
 });
+
+test("rejects cyclic spatial hierarchies and incomplete projection settings", async () => {
+  const { validateSpatialScene } = await import("../dist/index.js");
+  const vector = { x: 0, y: 0, z: 0 };
+  const entity = (id, parentId) => ({
+    id, parentId, role: "group",
+    transform: { position: vector, rotation: vector, scale: { x: 1, y: 1, z: 1 }, pivot: vector }
+  });
+  const result = validateSpatialScene({
+    schemaVersion: "1.0.0",
+    id: "cyclic",
+    coordinateSystem: "right-handed-y-up",
+    units: "unitless",
+    projection: { mode: "perspective" },
+    entities: [entity("a", "b"), entity("b", "a")]
+  });
+  assert.equal(result.valid, false);
+  assert.ok(result.errors.some((error) => error.includes("parent cycle")));
+  assert.ok(result.errors.some((error) => error.includes("fieldOfView")));
+});
