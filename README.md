@@ -17,7 +17,7 @@ It covers web, mobile, desktop, developer tools, AI and agent interfaces, cloud 
 
 ## Creation environment and architecture
 
-**Figma is the primary creation environment.** Visual systems, components, variants, variables, spatial compositions, prototypes, and motion are authored there. Portable JSON/TypeScript contracts describe semantics and behavior; native platform adapters implement those contracts. See [Figma-first workflow](docs/figma-first-workflow.md) and [spatial interaction model](docs/spatial-interaction-model.md).
+**Figma is the primary creation environment.** Visual systems, components, variants, variables, spatial compositions, prototypes, and motion are authored there. Portable JSON/TypeScript contracts describe semantics and behavior; native platform adapters implement those contracts. [Open the Vectolith Library Figma workspace](https://www.figma.com/design/UJi92DooJ0sdaUgNwBtw0I). See [Figma-first workflow](docs/figma-first-workflow.md) and [spatial interaction model](docs/spatial-interaction-model.md).
 
 See:
 - [Architecture](docs/architecture.md)
