@@ -43,8 +43,15 @@ const styles = `
   button[data-variant="danger"] { color: #fff; background: var(--vl-color-danger, #F06B72); border-color: transparent; }
   button[data-size="small"] { min-height: 2rem; padding: .375rem .75rem; }
   button[data-size="large"] { min-height: 3rem; padding: .75rem 1.25rem; }
+  button[data-loading="true"] { cursor: progress; }
+  button[data-loading="true"]::after { content: ""; display: inline-block; width: .85em; height: .85em; margin-inline-start: .65em; border: 2px solid currentColor; border-inline-end-color: transparent; border-radius: 50%; vertical-align: -.12em; animation: vl-spin .7s linear infinite; }
+  @keyframes vl-spin { to { transform: rotate(360deg); } }
   input { min-height: 2.5rem; max-width: 100%; padding: .5rem .75rem; color: inherit; background: var(--vl-color-surface, #141923); border: 1px solid var(--vl-color-border, #46546A); border-radius: var(--vl-radius-medium, 8px); }
   label { display: inline-flex; align-items: center; gap: .5rem; }
+  input[type="checkbox"], input[type="radio"], input[type="range"] { accent-color: var(--vl-color-accent, #8B7CFF); }
+  input[aria-invalid="true"] { border-color: var(--vl-color-danger, #D94B58); }
+  #error { color: var(--vl-color-danger, #D94B58); }
+  #description { color: var(--vl-color-text-muted, #A8B1C2); }
   @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; animation: none !important; } }
 `;
 
@@ -152,7 +159,7 @@ export class VlTextField extends HTMLElementBase {
   set value(value) { const next = String(value); if (this._input) this._input.value = next; this.setAttribute("value", next); }
   focus(options) { this._input?.focus(options); }
 }export class VlCheckbox extends HTMLElementBase {
-  static observedAttributes = ["checked", "disabled", "required", "name", "value", "indeterminate"];
+  static observedAttributes = ["checked", "disabled", "required", "name", "value", "indeterminate", "description"];
   connectedCallback() {
     if (!globalThis.document || this._input) return;
     const root = rootFor(this);
@@ -161,7 +168,11 @@ export class VlTextField extends HTMLElementBase {
     this._input.type = "checkbox";
     this._text = document.createElement("span");
     this._text.append(document.createElement("slot"));
+    this._description = document.createElement("span");
+    this._description.id = "description";
+    this._description.hidden = true;
     this._label.append(this._input, this._text);
+    root.append(this._label, this._description);
     this._input.addEventListener("change", () => {
       this.toggleAttribute("checked", this._input.checked);
       emit(this, "vl-change", { checked: this._input.checked });
@@ -179,6 +190,11 @@ export class VlTextField extends HTMLElementBase {
     this._input.name = this.getAttribute("name") || "";
     this._input.value = this.getAttribute("value") || "on";
     this._input.setAttribute("aria-checked", this._input.indeterminate ? "mixed" : String(this._input.checked));
+    const description = this.getAttribute("description") || "";
+    this._description.textContent = description;
+    this._description.hidden = !description;
+    if (description) this._input.setAttribute("aria-describedby", "description");
+    else this._input.removeAttribute("aria-describedby");
   }
   get checked() { return this._input?.checked ?? this.hasAttribute("checked"); }
   set checked(value) { this.toggleAttribute("checked", Boolean(value)); }
@@ -186,7 +202,7 @@ export class VlTextField extends HTMLElementBase {
   set indeterminate(value) { this.toggleAttribute("indeterminate", Boolean(value)); }
   focus(options) { this._input?.focus(options); }
 }export class VlSwitch extends HTMLElementBase {
-  static observedAttributes = ["checked", "disabled", "required", "name"];
+  static observedAttributes = ["checked", "disabled", "required", "name", "description"];
   connectedCallback() {
     if (!globalThis.document || this._input) return;
     const root = rootFor(this);
@@ -196,7 +212,11 @@ export class VlTextField extends HTMLElementBase {
     this._input.setAttribute("role", "switch");
     this._text = document.createElement("span");
     this._text.append(document.createElement("slot"));
+    this._description = document.createElement("span");
+    this._description.id = "description";
+    this._description.hidden = true;
     this._label.append(this._input, this._text);
+    root.append(this._label, this._description);
     this._input.addEventListener("change", () => {
       this.toggleAttribute("checked", this._input.checked);
       emit(this, "vl-change", { checked: this._input.checked });
@@ -211,6 +231,11 @@ export class VlTextField extends HTMLElementBase {
     this._input.disabled = this.hasAttribute("disabled");
     this._input.required = this.hasAttribute("required");
     this._input.name = this.getAttribute("name") || "";
+    const description = this.getAttribute("description") || "";
+    this._description.textContent = description;
+    this._description.hidden = !description;
+    if (description) this._input.setAttribute("aria-describedby", "description");
+    else this._input.removeAttribute("aria-describedby");
   }
   get checked() { return this._input?.checked ?? this.hasAttribute("checked"); }
   set checked(value) { this.toggleAttribute("checked", Boolean(value)); }
