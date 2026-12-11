@@ -25,11 +25,11 @@ This document records shipped repository artifacts separately from planned work.
 ## Known incomplete work
 
 - The Web Component adapter remains early-stage. Text field, checkbox, and switch declare form-associated custom element support with ElementInternals submission, reset, disabled, state-restore, and validity hooks. Static tests do not establish real browser form submission, constraint validation, autofill, or complete keyboard/assistive-technology behavior. Full component parity, browser compatibility, SSR/hydration, and comprehensive DOM/assistive-technology tests remain incomplete.
-- No React, Vue, Svelte, Angular, iOS, Android, desktop, game-engine, spatial-runtime, or embedded runtime adapters are implemented. The new Figma spatial studio is an editable design artifact, not a running 3D application.
+- React, Vue, Svelte, Angular, Android, Windows, Linux, game-engine, spatial-runtime, and embedded runtime adapters are not implemented. The Apple SwiftUI adapter is experimental and currently covers Button, Card, Text Field, and Toggle only. The Figma spatial studio is an editable design artifact, not a running 3D application.
 - No complete live documentation site or interactive playground is implemented.
 - Visual regression, cross-browser, manual screen-reader, and end-to-end usability verification are incomplete.
 - Token values are provisional pending authoritative brand-token reconciliation.
-- Generated Android and Swift JSON are interchange artifacts, not compiled native resource or Swift packages.
+- Generated Android and Swift JSON remain interchange artifacts; they are not automatically consumed by the experimental SwiftUI package.
 - Local tests and browser behavior still require execution in a real development environment; this session has not established a passing test result.
 
 ## Definition of done
@@ -45,3 +45,13 @@ A component or pattern is complete only when its contract, platform implementati
 - Dialog surfaces have a constrained responsive width, bounded height, visible boundary, and backdrop treatment.
 - Checkbox and switch initialize their live state from `default-checked` when no explicit `checked` attribute is present; form reset returns to that default.
 - Remaining web-runtime gaps include full submitter-specific button semantics, native browser integration coverage, and real-browser accessibility verification.
+
+
+## Experimental Apple adapter
+
+- Added a Swift Package supporting iOS 17+, iPadOS 17+, macOS 14+, and visionOS 1+.
+- Implemented native SwiftUI Button, Card, Text Field, and Toggle components.
+- Glass Card uses the host platform's ultra-thin material and falls back to an opaque surface when Reduce Transparency is enabled.
+- Button press animation respects Reduce Motion.
+- Added a machine-readable experimental adapter manifest and a macOS GitHub Actions test job.
+- The adapter is not production-ready: VoiceOver, Switch Control, Dynamic Type, keyboard/focus, localization, UI automation, and platform conformance verification remain outstanding.

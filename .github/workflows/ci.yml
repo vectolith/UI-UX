@@ -52,3 +52,15 @@ jobs:
       - name: Build token exports
         working-directory: packages/tokens
         run: npm run build
+
+
+  apple-swiftui:
+    name: Apple SwiftUI adapter
+    runs-on: macos-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Verify Swift toolchain
+        run: swift --version
+      - name: Run Apple adapter tests
+        run: swift test --package-path packages/apple

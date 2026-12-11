@@ -35,7 +35,11 @@ public struct VLCard<Content: View>: View {
                 case .elevated:
                     shape.fill(Color.primary.opacity(0.075))
                 case .glass:
-                    shape.fill(.ultraThinMaterial)
+                    if reduceTransparency {
+                        shape.fill(Color.primary.opacity(0.08))
+                    } else {
+                        shape.fill(.ultraThinMaterial)
+                    }
                 }
             }
             .overlay {

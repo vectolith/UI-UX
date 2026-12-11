@@ -11,6 +11,7 @@ public enum VLButtonVariant: String, CaseIterable, Identifiable {
 
 private struct VLButtonStyle: ButtonStyle {
     let variant: VLButtonVariant
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     func makeBody(configuration: Configuration) -> some View {
         let foreground: Color = {
@@ -39,8 +40,8 @@ private struct VLButtonStyle: ButtonStyle {
                 RoundedRectangle(cornerRadius: 10, style: .continuous)
                     .strokeBorder(border, lineWidth: 1)
             }
-            .scaleEffect(configuration.isPressed ? 0.985 : 1)
-            .animation(.easeOut(duration: 0.12), value: configuration.isPressed)
+            .scaleEffect(configuration.isPressed && !reduceMotion ? 0.985 : 1)
+            .animation(reduceMotion ? nil : .easeOut(duration: 0.12), value: configuration.isPressed)
             .contentShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
     }
 }
@@ -81,6 +82,5 @@ public struct VLButton<Label: View>: View {
         }
         .buttonStyle(VLButtonStyle(variant: variant))
         .disabled(isDisabled || isLoading)
-        .accessibilityAddTraits(isLoading ? .updatesFrequently : [])
     }
 }

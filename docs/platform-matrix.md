@@ -9,10 +9,10 @@ This matrix distinguishes current implementation from intended adapter scope. A 
 | Vue | Not implemented | Vue wrapper and reactivity integration |
 | Svelte | Not implemented | Svelte wrapper and event/action integration |
 | Angular | Not implemented | Angular package, forms and change detection |
-| iOS / iPadOS | Not implemented | SwiftUI/UIKit, VoiceOver, Dynamic Type |
+| iOS / iPadOS | Experimental SwiftUI adapter in `packages/apple` | SwiftUI, VoiceOver, Dynamic Type; partial component coverage |
 | Android | Not implemented | Compose/View, TalkBack, font scaling |
 | Windows | Not implemented | WinUI/native controls, UI Automation |
-| macOS | Not implemented | AppKit/SwiftUI, VoiceOver |
+| macOS | Experimental SwiftUI adapter in `packages/apple` | SwiftUI/AppKit integration, VoiceOver; partial component coverage |
 | Linux | Not implemented | GTK/Qt accessibility and desktop conventions |
 | Game engines | Not implemented | Engine-native input, focus, controller and rendering |
 | Spatial / 3D | Figma spatial authoring studies and reusable interaction primitives; runtime adapter not implemented | Spatial accessibility, depth, motion, camera controls, and comfort settings |
@@ -22,3 +22,6 @@ Each adapter must document tested versions, supported input modalities, accessib
 
 
 Material support is a semantic capability, not a promise of pixel-identical rendering. Each adapter documents which native material APIs it uses, its opaque fallback, and how it honors reduced transparency, forced colors, and high-contrast settings. Web glass treatment is optional and progressively enhanced.
+
+
+The Apple adapter currently implements an initial SwiftUI slice (Button, Card, Text Field, and Toggle) for iOS/iPadOS, macOS, and visionOS. Its manifest is `packages/apple/adapter.json`; status remains experimental until the platform-specific conformance gates pass.

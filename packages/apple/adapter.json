@@ -23,8 +23,8 @@
     "nativeSemantics": true,
     "dynamicType": "uses system text styles",
     "voiceOver": "requires manual verification",
-    "reducedMotion": "system animations; manual verification required",
-    "reducedTransparency": "system materials; opaque fallback still to be implemented"
+    "reducedMotion": "honors accessibilityReduceMotion",
+    "reducedTransparency": "glass Card falls back to an opaque surface when accessibilityReduceTransparency is enabled"
   },
   "capabilities": {
     "nativeMaterials": true,
@@ -44,7 +44,6 @@
     "knownGaps": [
       "No UI automation yet",
       "VoiceOver and Switch Control review pending",
-      "Dynamic Type and Reduce Transparency verification pending",
       "Dialog, navigation, menus, and advanced controls not implemented"
     ]
   }
