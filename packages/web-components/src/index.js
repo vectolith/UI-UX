@@ -519,19 +519,32 @@ export class VlSelect extends VlSimpleElement {
   render() {
     if (!globalThis.document) return;
     const root = rootFor(this);
-    if (this._select) return;
+    if (this._select) {
+      this._select.disabled = this.hasAttribute("disabled");
+      this._labelText.textContent = this.getAttribute("label") || "";
+      return;
+    }
     this._label = document.createElement("label");
-    const text = document.createElement("span");
-    text.textContent = this.getAttribute("label") || "";
+    this._labelText = document.createElement("span");
+    this._labelText.textContent = this.getAttribute("label") || "";
     this._select = document.createElement("select");
     this._select.disabled = this.hasAttribute("disabled");
-    this._select.append(document.createElement("slot"));
-    this._label.append(text, this._select);
+    this._select.setAttribute("part", "select");
+    // Clone option groups into the native select: a slot is not valid select content.
+    for (const child of [...this.children]) {
+      if (["OPTION", "OPTGROUP", "HR"].includes(child.tagName)) this._select.append(child.cloneNode(true));
+    }
     this._select.addEventListener("change", () => emit(this, "vl-change", { value: this._select.value }));
+    this._label.append(this._labelText, this._select);
     root.append(this._label);
+    if (this.hasAttribute("value")) this._select.value = this.getAttribute("value");
   }
-  get value() { return this._select?.value ?? ""; }
-  set value(value) { if (this._select) this._select.value = String(value); }
+  get value() { return this._select?.value ?? this.getAttribute("value") ?? ""; }
+  set value(value) {
+    const next = String(value);
+    this.setAttribute("value", next);
+    if (this._select) this._select.value = next;
+  }
 }
 
 export class VlSlider extends VlSimpleElement {
