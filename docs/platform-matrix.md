@@ -15,7 +15,7 @@ This matrix distinguishes current implementation from intended adapter scope. A 
 | macOS | Not implemented | AppKit/SwiftUI, VoiceOver |
 | Linux | Not implemented | GTK/Qt accessibility and desktop conventions |
 | Game engines | Not implemented | Engine-native input, focus, controller and rendering |
-| Spatial / 3D | Design studies only | Spatial accessibility, depth, motion and comfort controls |
+| Spatial / 3D | Figma spatial authoring studies and reusable interaction primitives; runtime adapter not implemented | Spatial accessibility, depth, motion, camera controls, and comfort settings |
 | Embedded | Not implemented | Constrained rendering, input and memory budgets |
 
 Each adapter must document tested versions, supported input modalities, accessibility coverage, known deviations, performance budgets, and conformance results before being advertised as supported.
