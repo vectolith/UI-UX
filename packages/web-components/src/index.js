@@ -64,7 +64,7 @@ function emit(element, name, detail) {
 }
 
 export class VlButton extends HTMLElementBase {
-  static observedAttributes = ["disabled", "variant", "size", "type"];
+  static observedAttributes = ["disabled", "loading", "variant", "size", "type"];
   connectedCallback() {
     if (!globalThis.document || this._button) return;
     const root = rootFor(this);
@@ -79,10 +79,13 @@ export class VlButton extends HTMLElementBase {
   attributeChangedCallback() { this._sync(); }
   _sync() {
     if (!this._button) return;
-    this._button.disabled = this.hasAttribute("disabled");
-    this._button.type = this.getAttribute("type") || "button";
-    this._button.dataset.variant = this.getAttribute("variant") || "secondary";
-    this._button.dataset.size = this.getAttribute("size") || "medium";
+    const loading = this.hasAttribute("loading");
+    this._button.disabled = this.hasAttribute("disabled") || loading;
+    this._button.type = ["button", "submit", "reset"].includes(this.getAttribute("type")) ? this.getAttribute("type") : "button";
+    this._button.setAttribute("aria-busy", String(loading));
+    this._button.dataset.loading = String(loading);
+    this._button.dataset.variant = ["primary", "secondary", "tertiary", "danger"].includes(this.getAttribute("variant")) ? this.getAttribute("variant") : "secondary";
+    this._button.dataset.size = ["small", "medium", "large"].includes(this.getAttribute("size")) ? this.getAttribute("size") : "medium";
     this._button.setAttribute("part", "button");
   }
   focus(options) { this._button?.focus(options); }
@@ -96,7 +99,7 @@ class VlSimpleElement extends HTMLElementBase {
 }
 
 export class VlTextField extends HTMLElementBase {
-  static observedAttributes = ["disabled", "required", "readonly", "type", "value", "placeholder", "name", "label", "description", "invalid", "error-message", "inputmode"];
+  static observedAttributes = ["disabled", "required", "readonly", "type", "value", "placeholder", "name", "label", "description", "invalid", "error-message", "inputmode", "autocomplete", "pattern", "min", "max", "minlength", "maxlength"];
   connectedCallback() {
     if (!globalThis.document || this._input) return;
     const root = rootFor(this);
@@ -124,6 +127,11 @@ export class VlTextField extends HTMLElementBase {
     this._input.placeholder = this.getAttribute("placeholder") || "";
     this._input.name = this.getAttribute("name") || "";
     this._input.inputMode = this.getAttribute("inputmode") || "";
+    this._input.autocomplete = this.getAttribute("autocomplete") || "off";
+    for (const attribute of ["pattern", "min", "max", "minlength", "maxlength"]) {
+      if (this.hasAttribute(attribute)) this._input.setAttribute(attribute, this.getAttribute(attribute));
+      else this._input.removeAttribute(attribute);
+    }
     if (this.hasAttribute("value") && this._input.value !== this.getAttribute("value")) this._input.value = this.getAttribute("value");
     this._label.textContent = this.getAttribute("label") || "";
     this._label.hidden = !this._label.textContent;
@@ -135,6 +143,7 @@ export class VlTextField extends HTMLElementBase {
     this._error.hidden = !error;
     const invalid = this.hasAttribute("invalid") || Boolean(error);
     this._input.setAttribute("aria-invalid", String(invalid));
+    this._input.setAttribute("aria-required", String(this.hasAttribute("required")));
     const describedBy = [description && "description", error && "error"].filter(Boolean).join(" ");
     if (describedBy) this._input.setAttribute("aria-describedby", describedBy);
     else this._input.removeAttribute("aria-describedby");
