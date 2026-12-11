@@ -137,18 +137,73 @@ def validate_spatial():
                         ERRORS.append(f"{path.relative_to(ROOT)}: accessibility.{field} is required")
 
 
+def validate_manipulation_example():
+    path = ROOT / "examples/spatial/manipulation.json"
+    item = load(path)
+    if not isinstance(item, dict):
+        ERRORS.append("examples/spatial/manipulation.json: expected object")
+        return
+    require_fields(item, ("id", "selection", "transform", "camera", "history", "accessibility"), path)
+    selection = item.get("selection")
+    if not isinstance(selection, dict):
+        ERRORS.append(f"{path.relative_to(ROOT)}: selection must be an object")
+    else:
+        if selection.get("mode") not in {"single", "multiple", "hierarchical"}:
+            ERRORS.append(f"{path.relative_to(ROOT)}: unsupported selection mode")
+        if not isinstance(selection.get("multiple"), bool):
+            ERRORS.append(f"{path.relative_to(ROOT)}: selection.multiple must be boolean")
+        if selection.get("bounds") not in {"none", "outline", "handles", "outline-and-handles"}:
+            ERRORS.append(f"{path.relative_to(ROOT)}: unsupported selection bounds mode")
+    transform = item.get("transform")
+    if not isinstance(transform, dict):
+        ERRORS.append(f"{path.relative_to(ROOT)}: transform must be an object")
+    else:
+        if not isinstance(transform.get("modes"), list) or not transform["modes"] or not set(transform["modes"]).issubset({"translate", "rotate", "scale"}):
+            ERRORS.append(f"{path.relative_to(ROOT)}: transform.modes must contain supported modes")
+        if transform.get("space") not in {"local", "world", "view"}:
+            ERRORS.append(f"{path.relative_to(ROOT)}: unsupported transform space")
+        if transform.get("pivot") not in {"object-origin", "selection-center", "custom"}:
+            ERRORS.append(f"{path.relative_to(ROOT)}: unsupported transform pivot")
+        snapping = transform.get("snapping", {})
+        if not isinstance(snapping, dict):
+            ERRORS.append(f"{path.relative_to(ROOT)}: transform.snapping must be an object")
+        else:
+            for field in ("translationStep", "rotationStepDegrees", "scaleStep"):
+                value = snapping.get(field)
+                if value is not None and (not isinstance(value, (int, float)) or value <= 0):
+                    ERRORS.append(f"{path.relative_to(ROOT)}: transform.snapping.{field} must be positive")
+    camera = item.get("camera")
+    if not isinstance(camera, dict) or not isinstance(camera.get("controls"), list) or not camera["controls"]:
+        ERRORS.append(f"{path.relative_to(ROOT)}: camera.controls must be a non-empty array")
+    elif not set(camera["controls"]).issubset({"orbit", "pan", "zoom", "dolly", "focus-selection", "reset-view"}):
+        ERRORS.append(f"{path.relative_to(ROOT)}: camera.controls contains an unsupported control")
+    history = item.get("history")
+    if not isinstance(history, dict) or not all(isinstance(history.get(field), bool) for field in ("undo", "redo")):
+        ERRORS.append(f"{path.relative_to(ROOT)}: history.undo and history.redo must be booleans")
+    accessibility = item.get("accessibility")
+    if not isinstance(accessibility, dict):
+        ERRORS.append(f"{path.relative_to(ROOT)}: accessibility must be an object")
+    else:
+        for field in ("keyboardEquivalent", "planarAlternative", "reducedMotion"):
+            if not isinstance(accessibility.get(field), str) or not accessibility[field].strip():
+                ERRORS.append(f"{path.relative_to(ROOT)}: accessibility.{field} is required")
+        if accessibility.get("focusPolicy") not in {"stable", "follow-selection", "explicit-focus"}:
+            ERRORS.append(f"{path.relative_to(ROOT)}: accessibility.focusPolicy is invalid")
+
+
 def main():
     validate_all_json()
     validate_components()
     validate_patterns()
     validate_tokens()
     validate_spatial()
+    validate_manipulation_example()
     if ERRORS:
         print("\n".join(f"ERROR: {error}" for error in ERRORS), file=sys.stderr)
         return 1
     components = len(list((ROOT / "specs/components").glob("*.component.json")))
     patterns = len(list((ROOT / "specs/patterns").glob("*.pattern.json")))
-    print(f"Validated JSON documents, {components} component contracts, {patterns} experience patterns, spatial examples, and canonical tokens.")
+    print(f"Validated JSON documents, {components} component contracts, {patterns} experience patterns, spatial examples, dimensional manipulation example, and canonical tokens.")
     return 0
 
 
