@@ -57,7 +57,7 @@ export class VlButton extends HTMLElementBase {
 }
 
 export class VlTextField extends HTMLElementBase {
-  static observedAttributes = ["disabled", "required", "readonly", "type", "value", "placeholder", "name", "label"];
+  static observedAttributes = ["disabled", "required", "readonly", "type", "value", "placeholder", "name", "label", "description", "invalid", "error-message", "inputmode"];
   connectedCallback() {
     if (!globalThis.document || this._input) return;
     const root = rootFor(this);
@@ -66,13 +66,13 @@ export class VlTextField extends HTMLElementBase {
     this._input = document.createElement("input");
     this._input.id = "control";
     this._label.htmlFor = this._input.id;
-    this._input.addEventListener("input", () => {
-      emit(this, "vl-input", { value: this._input.value });
-    });
-    this._input.addEventListener("change", () => {
-      emit(this, "vl-change", { value: this._input.value });
-    });
-    root.append(this._label, this._input);
+    this._description = document.createElement("div");
+    this._description.id = "description";
+    this._error = document.createElement("div");
+    this._error.id = "error";
+    this._input.addEventListener("input", () => emit(this, "vl-input", { value: this._input.value }));
+    this._input.addEventListener("change", () => emit(this, "vl-change", { value: this._input.value }));
+    root.append(this._label, this._input, this._description, this._error);
     this._sync();
   }
   attributeChangedCallback() { this._sync(); }
@@ -84,17 +84,27 @@ export class VlTextField extends HTMLElementBase {
     this._input.readOnly = this.hasAttribute("readonly");
     this._input.placeholder = this.getAttribute("placeholder") || "";
     this._input.name = this.getAttribute("name") || "";
+    this._input.inputMode = this.getAttribute("inputmode") || "";
     if (this.hasAttribute("value") && this._input.value !== this.getAttribute("value")) this._input.value = this.getAttribute("value");
     this._label.textContent = this.getAttribute("label") || "";
     this._label.hidden = !this._label.textContent;
+    const description = this.getAttribute("description") || "";
+    const error = this.getAttribute("error-message") || "";
+    this._description.textContent = description;
+    this._description.hidden = !description;
+    this._error.textContent = error;
+    this._error.hidden = !error;
+    const invalid = this.hasAttribute("invalid") || Boolean(error);
+    this._input.setAttribute("aria-invalid", String(invalid));
+    const describedBy = [description && "description", error && "error"].filter(Boolean).join(" ");
+    if (describedBy) this._input.setAttribute("aria-describedby", describedBy);
+    else this._input.removeAttribute("aria-describedby");
   }
   get value() { return this._input?.value ?? this.getAttribute("value") ?? ""; }
-  set value(value) { if (this._input) this._input.value = String(value); this.setAttribute("value", String(value)); }
+  set value(value) { const next = String(value); if (this._input) this._input.value = next; this.setAttribute("value", next); }
   focus(options) { this._input?.focus(options); }
-}
-
-export class VlCheckbox extends HTMLElementBase {
-  static observedAttributes = ["checked", "disabled", "required", "name", "value"];
+}export class VlCheckbox extends HTMLElementBase {
+  static observedAttributes = ["checked", "disabled", "required", "name", "value", "indeterminate"];
   connectedCallback() {
     if (!globalThis.document || this._input) return;
     const root = rootFor(this);
@@ -115,17 +125,19 @@ export class VlCheckbox extends HTMLElementBase {
   _sync() {
     if (!this._input) return;
     this._input.checked = this.hasAttribute("checked");
+    this._input.indeterminate = this.hasAttribute("indeterminate");
     this._input.disabled = this.hasAttribute("disabled");
     this._input.required = this.hasAttribute("required");
     this._input.name = this.getAttribute("name") || "";
     this._input.value = this.getAttribute("value") || "on";
+    this._input.setAttribute("aria-checked", this._input.indeterminate ? "mixed" : String(this._input.checked));
   }
   get checked() { return this._input?.checked ?? this.hasAttribute("checked"); }
   set checked(value) { this.toggleAttribute("checked", Boolean(value)); }
+  get indeterminate() { return this._input?.indeterminate ?? this.hasAttribute("indeterminate"); }
+  set indeterminate(value) { this.toggleAttribute("indeterminate", Boolean(value)); }
   focus(options) { this._input?.focus(options); }
-}
-
-export class VlSwitch extends HTMLElementBase {
+}export class VlSwitch extends HTMLElementBase {
   static observedAttributes = ["checked", "disabled", "required", "name"];
   connectedCallback() {
     if (!globalThis.document || this._input) return;
@@ -582,29 +594,68 @@ export class VlSeparator extends VlSimpleElement {
 }
 
 export class VlRadioGroup extends VlSimpleElement {
+  static observedAttributes = [...VlSimpleElement.observedAttributes, "orientation", "name"];
   render() {
     if (!globalThis.document) return;
     const root = rootFor(this);
     if (this._fieldset) {
       this._legend.textContent = this.getAttribute("label") || "Choose an option";
+      this._fieldset.disabled = this.hasAttribute("disabled");
+      this._syncRadios();
       return;
     }
     this._fieldset = document.createElement("fieldset");
+    this._fieldset.setAttribute("part", "group");
+    this._fieldset.setAttribute("role", "radiogroup");
     const legend = document.createElement("legend");
     legend.textContent = this.getAttribute("label") || "Choose an option";
     this._legend = legend;
     this._fieldset.append(legend);
     this._slot = document.createElement("slot");
+    this._slot.addEventListener("slotchange", () => this._syncRadios());
     this._fieldset.append(this._slot);
     root.append(this._fieldset);
     this.addEventListener("change", (event) => {
       const target = event.target;
-      if (target instanceof HTMLInputElement && target.type === "radio") emit(this, "vl-change", { value: target.value });
+      if (target?.type === "radio" && target.checked) {
+        this.setAttribute("value", target.value);
+        emit(this, "vl-change", { value: target.value });
+      }
     });
+    this.addEventListener("keydown", (event) => this._handleRadioKey(event));
+    this._syncRadios();
   }
-}
-
-export class VlSelect extends VlSimpleElement {
+  _radios() {
+    return [...this.querySelectorAll('input[type="radio"]')];
+  }
+  _syncRadios() {
+    if (!this._fieldset) return;
+    this._fieldset.disabled = this.hasAttribute("disabled");
+    const name = this.getAttribute("name") || this.id || "vl-radio-group";
+    const value = this.getAttribute("value");
+    for (const radio of this._radios()) {
+      radio.name = name;
+      radio.disabled = this.hasAttribute("disabled") || radio.hasAttribute("disabled");
+      if (value !== null) radio.checked = radio.value === value;
+    }
+  }
+  _handleRadioKey(event) {
+    const keys = ["ArrowRight", "ArrowDown", "ArrowLeft", "ArrowUp", "Home", "End"];
+    if (!keys.includes(event.key)) return;
+    const enabled = this._radios().filter(radio => !radio.disabled);
+    if (!enabled.length) return;
+    const current = enabled.indexOf(event.target);
+    let next = current;
+    if (event.key === "Home") next = 0;
+    else if (event.key === "End") next = enabled.length - 1;
+    else if (event.key === "ArrowRight" || event.key === "ArrowDown") next = (Math.max(0, current) + 1) % enabled.length;
+    else next = (Math.max(0, current - 1) + enabled.length) % enabled.length;
+    event.preventDefault();
+    enabled[next].checked = true;
+    enabled[next].focus();
+    enabled[next].dispatchEvent(new Event("change", { bubbles: true }));
+  }
+}export class VlSelect extends VlSimpleElement {
   render() {
     if (!globalThis.document) return;
     const root = rootFor(this);
