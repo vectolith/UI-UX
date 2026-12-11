@@ -7,6 +7,12 @@ const styles = `
   :focus-visible { outline: 2px solid var(--vl-color-focus, #8FB0FF); outline-offset: 2px; }
   button { min-height: 2.5rem; padding: .625rem 1rem; border: 1px solid var(--vl-color-border, #46546A); border-radius: var(--vl-radius-medium, 8px); color: inherit; background: var(--vl-color-surface, #141923); cursor: pointer; }
   button:disabled, input:disabled { opacity: .55; cursor: not-allowed; }
+  button[data-variant="primary"] { color: #fff; background: var(--vl-color-accent-strong, #0033CC); border-color: transparent; }
+  button[data-variant="danger"] { color: #fff; background: var(--vl-color-danger, #F06B72); border-color: transparent; }
+  button[data-size="small"] { min-height: 2rem; padding: .375rem .75rem; }
+  button[data-size="large"] { min-height: 3rem; padding: .75rem 1.25rem; }
+  input { min-height: 2.5rem; max-width: 100%; padding: .5rem .75rem; color: inherit; background: var(--vl-color-surface, #141923); border: 1px solid var(--vl-color-border, #46546A); border-radius: var(--vl-radius-medium, 8px); }
+  label { display: inline-flex; align-items: center; gap: .5rem; }
   @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; animation: none !important; } }
 `;
 
@@ -230,6 +236,7 @@ export class VlDialog extends HTMLElementBase {
     });
     this._dialog.addEventListener("close", () => {
       this.removeAttribute("open");
+      this._previousFocus?.focus?.();
       emit(this, "vl-close", {});
     });
     root.append(this._dialog);
