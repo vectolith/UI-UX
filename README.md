@@ -64,7 +64,7 @@ Implemented:
 - Button, Text Field, Checkbox, Switch, Dialog, Tabs, Tooltip, Radio Group, Select, Slider, Progress, Alert, Toast, Accordion, Breadcrumbs, Pagination, Badge, Card, Avatar, and Separator contracts.
 - Application Shell, Command Palette, and Data Table experience patterns.
 - Spatial scene and interaction contracts with TypeScript validation.
-- Figma spatial studio and ten reusable spatial component sets (30 variants), including scene-tree rows and a camera view gizmo; editable perspective scenes and authored 3D motion.
+- Figma spatial studio and ten reusable spatial component sets (30 variants), including scene-tree rows and a camera view gizmo; all 30 variants have native click-to-state prototypes, alongside editable perspective scenes and authored 3D motion.
 - TypeScript contract types and structural validation.
 - Token export to CSS custom properties and native interchange JSON.
 - Initial Web Component adapters for all 20 foundational component contracts; several are semantic shells and remain early-stage.
