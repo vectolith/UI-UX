@@ -1,0 +1,21 @@
+# Platform coverage matrix
+
+This matrix distinguishes current implementation from intended adapter scope. A platform is not supported merely because the shared specification is portable.
+
+| Platform | Adapter status | Required native integration |
+|---|---|---|
+| Web | Early reference adapter | Semantic HTML, Web Components, browser accessibility APIs |
+| React | Not implemented | React wrapper and controlled-state integration |
+| Vue | Not implemented | Vue wrapper and reactivity integration |
+| Svelte | Not implemented | Svelte wrapper and event/action integration |
+| Angular | Not implemented | Angular package, forms and change detection |
+| iOS / iPadOS | Not implemented | SwiftUI/UIKit, VoiceOver, Dynamic Type |
+| Android | Not implemented | Compose/View, TalkBack, font scaling |
+| Windows | Not implemented | WinUI/native controls, UI Automation |
+| macOS | Not implemented | AppKit/SwiftUI, VoiceOver |
+| Linux | Not implemented | GTK/Qt accessibility and desktop conventions |
+| Game engines | Not implemented | Engine-native input, focus, controller and rendering |
+| Spatial / 3D | Design studies only | Spatial accessibility, depth, motion and comfort controls |
+| Embedded | Not implemented | Constrained rendering, input and memory budgets |
+
+Each adapter must document tested versions, supported input modalities, accessibility coverage, known deviations, performance budgets, and conformance results before being advertised as supported.
