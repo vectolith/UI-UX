@@ -11,6 +11,7 @@ public enum VLCardMaterial: String, CaseIterable, Identifiable {
 /// A content container with semantic surface treatments.
 /// Glass uses the host platform's material and remains an optional visual treatment.
 public struct VLCard<Content: View>: View {
+    @Environment(\.accessibilityReduceTransparency) private var reduceTransparency
     private let material: VLCardMaterial
     private let content: () -> Content
 
