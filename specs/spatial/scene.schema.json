@@ -14,7 +14,7 @@
       "required": ["mode"],
       "properties": {
         "mode": { "type": "string", "enum": ["perspective", "orthographic"] },
-        "fieldOfView": { "type": "number", "exclusiveMinimum": 0, "maximum": 180 },
+        "fieldOfView": { "type": "number", "exclusiveMinimum": 0, "exclusiveMaximum": 180 },
         "orthographicScale": { "type": "number", "exclusiveMinimum": 0 },
         "near": { "type": "number", "minimum": 0 },
         "far": { "type": "number", "exclusiveMinimum": 0 }
@@ -25,7 +25,7 @@
       "type": "array",
       "items": {
         "type": "object",
-        "required": ["id", "role", "transform"],
+        "required": ["id", "parentId", "role", "transform"],
         "properties": {
           "id": { "type": "string", "minLength": 1 },
           "parentId": { "type": ["string", "null"] },
