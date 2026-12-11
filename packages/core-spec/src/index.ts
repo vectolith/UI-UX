@@ -240,14 +240,14 @@ export function validateSpatialScene(input: unknown): ValidationResult {
       errors.push("projection.mode must be perspective or orthographic.");
     }
     if (input.projection.mode === "perspective" &&
-        typeof input.projection.fieldOfView === "number" &&
-        (input.projection.fieldOfView <= 0 || input.projection.fieldOfView >= 180)) {
-      errors.push("projection.fieldOfView must be greater than 0 and less than 180.");
+        (typeof input.projection.fieldOfView !== "number" ||
+         input.projection.fieldOfView <= 0 || input.projection.fieldOfView >= 180)) {
+      errors.push("perspective projection requires fieldOfView greater than 0 and less than 180.");
     }
     if (input.projection.mode === "orthographic" &&
-        typeof input.projection.orthographicScale === "number" &&
-        input.projection.orthographicScale <= 0) {
-      errors.push("projection.orthographicScale must be positive.");
+        (typeof input.projection.orthographicScale !== "number" ||
+         input.projection.orthographicScale <= 0)) {
+      errors.push("orthographic projection requires a positive orthographicScale.");
     }
     if (typeof input.projection.near === "number" &&
         typeof input.projection.far === "number" &&
@@ -280,12 +280,23 @@ export function validateSpatialScene(input: unknown): ValidationResult {
         }
       }
     });
+    const parentById = new Map(parents.map((entity) => [entity.id, entity.parentId]));
     for (const entity of parents) {
       if (entity.parentId !== null && entity.parentId !== undefined &&
           (typeof entity.parentId !== "string" || !ids.has(entity.parentId))) {
         errors.push(`entities[${entity.id}].parentId must reference an entity in the scene or be null.`);
       }
       if (entity.parentId === entity.id) errors.push(`entities[${entity.id}] cannot parent itself.`);
+      const visited = new Set<string>();
+      let cursor: unknown = entity.id;
+      while (typeof cursor === "string" && parentById.has(cursor)) {
+        if (visited.has(cursor)) {
+          errors.push(`entities[${entity.id}] participates in a parent cycle.`);
+          break;
+        }
+        visited.add(cursor);
+        cursor = parentById.get(cursor);
+      }
     }
   }
   return errors.length === 0 ? { valid: true, errors: [] } : { valid: false, errors };
