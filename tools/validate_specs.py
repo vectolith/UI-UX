@@ -76,17 +76,65 @@ def validate_all_json():
         load(path)
 
 
+
+def validate_spatial():
+    scene_dir = ROOT / "specs/spatial"
+    for path in sorted((scene_dir / "examples").glob("*.json")):
+        item = load(path)
+        if not isinstance(item, dict):
+            ERRORS.append(f"{path.relative_to(ROOT)}: expected object")
+            continue
+        if path.name.endswith("scene.json"):
+            require_fields(item, ("schemaVersion", "id", "coordinateSystem", "units", "projection", "entities"), path)
+            projection = item.get("projection")
+            if not isinstance(projection, dict) or projection.get("mode") not in {"perspective", "orthographic"}:
+                ERRORS.append(f"{path.relative_to(ROOT)}: invalid projection")
+            entities = item.get("entities")
+            if not isinstance(entities, list) or not entities:
+                ERRORS.append(f"{path.relative_to(ROOT)}: entities must be a non-empty array")
+                continue
+            ids = {entity.get("id") for entity in entities if isinstance(entity, dict)}
+            if len(ids) != len(entities):
+                ERRORS.append(f"{path.relative_to(ROOT)}: entity IDs must be present and unique")
+            for entity in entities:
+                if not isinstance(entity, dict):
+                    ERRORS.append(f"{path.relative_to(ROOT)}: entity must be an object")
+                    continue
+                if entity.get("parentId") is not None and entity.get("parentId") not in ids:
+                    ERRORS.append(f"{path.relative_to(ROOT)}: entity parentId must reference an entity in this scene")
+                transform = entity.get("transform")
+                if not isinstance(transform, dict):
+                    ERRORS.append(f"{path.relative_to(ROOT)}: entity transform must be an object")
+                    continue
+                for field in ("position", "rotation", "scale", "pivot"):
+                    vector = transform.get(field)
+                    if not isinstance(vector, dict) or any(
+                        not isinstance(vector.get(axis), (int, float)) for axis in ("x", "y", "z")
+                    ):
+                        ERRORS.append(f"{path.relative_to(ROOT)}: transform.{field} must be a 3D numeric vector")
+        else:
+            require_fields(item, ("id", "trigger", "action", "feedback", "alternatives", "accessibility"), path)
+            accessibility = item.get("accessibility")
+            if not isinstance(accessibility, dict):
+                ERRORS.append(f"{path.relative_to(ROOT)}: accessibility must be an object")
+            else:
+                for field in ("keyboardEquivalent", "nonSpatialEquivalent", "reducedMotion"):
+                    if not isinstance(accessibility.get(field), str) or not accessibility[field].strip():
+                        ERRORS.append(f"{path.relative_to(ROOT)}: accessibility.{field} is required")
+
+
 def main():
     validate_all_json()
     validate_components()
     validate_patterns()
     validate_tokens()
+    validate_spatial()
     if ERRORS:
         print("\n".join(f"ERROR: {error}" for error in ERRORS), file=sys.stderr)
         return 1
     components = len(list((ROOT / "specs/components").glob("*.component.json")))
     patterns = len(list((ROOT / "specs/patterns").glob("*.pattern.json")))
-    print(f"Validated JSON documents, {components} component contracts, {patterns} experience patterns, and canonical tokens.")
+    print(f"Validated JSON documents, {components} component contracts, {patterns} experience patterns, spatial examples, and canonical tokens.")
     return 0
 
 
