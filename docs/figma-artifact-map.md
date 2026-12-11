@@ -26,7 +26,7 @@ File: [Vectolith Library](https://www.figma.com/design/UJi92DooJ0sdaUgNwBtw0I)
 | Scene Tree Row | `57:16` | Default, Selected, Hidden |
 | View Gizmo | `57:32` | Perspective, Top, Side |
 
-The last two families bind their color fills to the existing Vectolith semantic variables. They provide reusable hierarchy and camera-orientation controls.\n\n## Prototype wiring\n\nSix native Figma interactions are attached to the new component variants: scene-tree rows toggle Default ↔ Selected and Hidden → Default; the view gizmo cycles Perspective → Top → Side → Perspective. Each transition uses Smart Animate with a 180 ms ease-out. The interactions are verified on the source variants.
+The last two families bind their color fills to the existing Vectolith semantic variables. They provide reusable hierarchy and camera-orientation controls.\n\n## Prototype wiring\n\nThirty native Figma interactions are attached across all 30 component variants. Each three-state family cycles through its defined states on click; scene-tree rows toggle Default → Selected → Hidden → Default, and the view gizmo cycles Perspective → Top → Side → Perspective. Each transition uses Smart Animate with a 180 ms ease-out. All 30 source variants were read back and verified with one interaction each.
 
 ## Portable contract mapping
 
