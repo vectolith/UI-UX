@@ -1,0 +1,16 @@
+{
+  "$schema": "../schemas/pattern.schema.json",
+  "id": "application-shell",
+  "name": "Application Shell",
+  "version": "0.1.0",
+  "problem": "Provide a stable navigational and operational frame for multi-section applications.",
+  "whenToUse": ["Products with multiple durable destinations.", "Applications that need persistent navigation, account context, or global actions."],
+  "whenNotToUse": ["Single-purpose pages with no persistent navigation."],
+  "anatomy": ["skip-link", "global-header", "primary-navigation", "main-content", "contextual-navigation", "status-region", "global-overlays"],
+  "behavior": ["Preserve navigation state across route changes where appropriate.", "Provide a clear current-location indicator.", "Keep global actions discoverable without obscuring primary work.", "On narrow layouts, provide a predictable navigation disclosure and return focus after dismissal.", "Support deep links and browser back/forward navigation."],
+  "accessibility": ["Use landmarks and a skip link.", "Expose current page in navigation.", "Maintain logical focus order.", "Announce route changes when client-side navigation does not naturally do so.", "Do not trap focus in non-modal navigation."],
+  "responsive": ["Allow navigation to collapse without losing destinations.", "Preserve main content priority at narrow widths.", "Support resizable desktop windows and text scaling."],
+  "failureModes": ["Navigation item points to unavailable destination.", "Session expires during navigation.", "Deep link opens without required context.", "Network failure prevents route content from loading."],
+  "acceptanceCriteria": ["Every primary destination is reachable by keyboard.", "Current location is programmatically exposed.", "Back and forward navigation work.", "Focus remains predictable after navigation.", "Navigation remains usable at supported narrow widths."],
+  "analytics": ["navigation_started", "navigation_completed", "navigation_failed"]
+}
