@@ -87,7 +87,7 @@ Validate specifications:
 python3 tools/validate_specs.py
 ```
 
-To preview the browser example, build tokens first, then serve the repository root over HTTP and open `examples/web/basic.html`.
+To preview the browser examples, build tokens first, then serve the repository root over HTTP. Open `examples/web/showcase.html` for the full 20-component visual showcase (light/dark theme and interactive examples), or `examples/web/basic.html` for the compact lab.
 
 ## Status
 
