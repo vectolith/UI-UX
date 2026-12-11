@@ -344,3 +344,132 @@ export function validateSpatialInteraction(input: unknown): ValidationResult {
   }
   return errors.length === 0 ? { valid: true, errors: [] } : { valid: false, errors };
 }
+
+
+export interface DimensionalManipulationContract {
+  id: string;
+  selection: {
+    mode: "single" | "multiple" | "hierarchical";
+    multiple: boolean;
+    bounds: "none" | "outline" | "handles" | "outline-and-handles";
+    hitTest?: "geometry" | "bounds" | "hierarchy" | "hybrid";
+    lockedBehavior?: "exclude" | "select-without-manipulation" | "select-and-explain";
+  };
+  transform: {
+    modes: Array<"translate" | "rotate" | "scale">;
+    space: "local" | "world" | "view";
+    pivot: "object-origin" | "selection-center" | "custom";
+    axisConstraints?: Array<"x" | "y" | "z" | "xy" | "xz" | "yz" | "screen">;
+    snapping?: {
+      enabled?: boolean;
+      translationStep?: number;
+      rotationStepDegrees?: number;
+      scaleStep?: number;
+    };
+  };
+  camera: {
+    controls: Array<"orbit" | "pan" | "zoom" | "dolly" | "focus-selection" | "reset-view">;
+    orbitTarget?: "scene-origin" | "selection" | "pointer" | "explicit-target";
+    zoomMode?: "dolly" | "field-of-view" | "orthographic-scale";
+    cameraMotion?: "instant" | "animated" | "user-controlled";
+  };
+  history: {
+    undo: boolean;
+    redo: boolean;
+    transactionalGestures?: boolean;
+    coalesceContinuousInput?: boolean;
+  };
+  accessibility: {
+    keyboardEquivalent: string;
+    planarAlternative: string;
+    reducedMotion: string;
+    focusPolicy: "stable" | "follow-selection" | "explicit-focus";
+    announcements?: string;
+  };
+  metadata?: Record<string, unknown>;
+}
+
+const DIMENSIONAL_TRANSFORM_MODES = ["translate", "rotate", "scale"];
+const DIMENSIONAL_CAMERA_CONTROLS = ["orbit", "pan", "zoom", "dolly", "focus-selection", "reset-view"];
+
+export function validateDimensionalManipulation(input: unknown): ValidationResult {
+  const errors: string[] = [];
+  if (!isRecord(input)) return { valid: false, errors: ["Dimensional manipulation contract must be an object."] };
+  if (!isNonEmptyString(input.id)) errors.push("id must be a non-empty string.");
+
+  const selection = input.selection;
+  if (!isRecord(selection)) {
+    errors.push("selection must be an object.");
+  } else {
+    if (!["single", "multiple", "hierarchical"].includes(String(selection.mode))) errors.push("selection.mode is invalid.");
+    if (typeof selection.multiple !== "boolean") errors.push("selection.multiple must be a boolean.");
+    if (!["none", "outline", "handles", "outline-and-handles"].includes(String(selection.bounds))) errors.push("selection.bounds is invalid.");
+    if (selection.hitTest !== undefined && !["geometry", "bounds", "hierarchy", "hybrid"].includes(String(selection.hitTest))) errors.push("selection.hitTest is invalid.");
+    if (selection.lockedBehavior !== undefined && !["exclude", "select-without-manipulation", "select-and-explain"].includes(String(selection.lockedBehavior))) errors.push("selection.lockedBehavior is invalid.");
+  }
+
+  const transform = input.transform;
+  if (!isRecord(transform)) {
+    errors.push("transform must be an object.");
+  } else {
+    if (!Array.isArray(transform.modes) || transform.modes.length === 0 ||
+        !transform.modes.every((v) => typeof v === "string" && DIMENSIONAL_TRANSFORM_MODES.includes(v))) {
+      errors.push("transform.modes must contain supported transform modes.");
+    }
+    if (!["local", "world", "view"].includes(String(transform.space))) errors.push("transform.space is invalid.");
+    if (!["object-origin", "selection-center", "custom"].includes(String(transform.pivot))) errors.push("transform.pivot is invalid.");
+    if (transform.axisConstraints !== undefined &&
+        (!Array.isArray(transform.axisConstraints) ||
+         !transform.axisConstraints.every((v) => ["x", "y", "z", "xy", "xz", "yz", "screen"].includes(String(v))))) {
+      errors.push("transform.axisConstraints contains an unsupported constraint.");
+    }
+    if (transform.snapping !== undefined) {
+      if (!isRecord(transform.snapping)) errors.push("transform.snapping must be an object.");
+      else for (const key of ["translationStep", "rotationStepDegrees", "scaleStep"] as const) {
+        const value = transform.snapping[key];
+        if (value !== undefined && (typeof value !== "number" || !Number.isFinite(value) || value <= 0)) {
+          errors.push(`transform.snapping.${key} must be a finite positive number.`);
+        }
+      }
+      if (isRecord(transform.snapping) && transform.snapping.enabled !== undefined &&
+          typeof transform.snapping.enabled !== "boolean") errors.push("transform.snapping.enabled must be a boolean.");
+    }
+  }
+
+  const camera = input.camera;
+  if (!isRecord(camera)) {
+    errors.push("camera must be an object.");
+  } else if (!Array.isArray(camera.controls) || camera.controls.length === 0 ||
+      !camera.controls.every((v) => typeof v === "string" && DIMENSIONAL_CAMERA_CONTROLS.includes(v))) {
+    errors.push("camera.controls must contain supported camera controls.");
+  }
+
+  const history = input.history;
+  if (!isRecord(history)) {
+    errors.push("history must be an object.");
+  } else {
+    for (const key of ["undo", "redo"] as const) {
+      if (typeof history[key] !== "boolean") errors.push(`history.${key} must be a boolean.`);
+    }
+    for (const key of ["transactionalGestures", "coalesceContinuousInput"] as const) {
+      if (history[key] !== undefined && typeof history[key] !== "boolean") errors.push(`history.${key} must be a boolean.`);
+    }
+  }
+
+  const accessibility = input.accessibility;
+  if (!isRecord(accessibility)) {
+    errors.push("accessibility must be an object.");
+  } else {
+    for (const key of ["keyboardEquivalent", "planarAlternative", "reducedMotion"] as const) {
+      if (!isNonEmptyString(accessibility[key])) errors.push(`accessibility.${key} must be a non-empty string.`);
+    }
+    if (!["stable", "follow-selection", "explicit-focus"].includes(String(accessibility.focusPolicy))) {
+      errors.push("accessibility.focusPolicy is invalid.");
+    }
+    if (accessibility.announcements !== undefined && typeof accessibility.announcements !== "string") {
+      errors.push("accessibility.announcements must be a string.");
+    }
+  }
+
+  return errors.length === 0 ? { valid: true, errors: [] } : { valid: false, errors };
+}
