@@ -18,8 +18,7 @@ This document records shipped repository artifacts separately from planned work.
 - Spatial scene and interaction JSON Schemas with example scene and orbit interaction contracts.
 - TypeScript spatial scene and interaction types and structural validators.
 - Figma spatial authoring environment with editable 3D scene, perspective viewport, transform inspector, scene timeline, and restrained 6-second 3D idle motion.
-- Figma spatial interaction kit with eight component sets and 24 variants across object states, depth markers, viewport tools, transform axes, scene entities, camera controls, timeline keyframes, and spatial anchors.
-- Figma spatial interaction kit with three reusable component sets and nine state variants, bound to existing semantic variables.
+- Figma spatial interaction kit with ten component sets and 30 variants across object states, depth markers, viewport tools, transform axes, scene entities, camera controls, timeline keyframes, spatial anchors, scene-tree rows, and camera view presets. The scene-tree and view-gizmo families bind to existing semantic color variables.
 
 ## Known incomplete work
 
