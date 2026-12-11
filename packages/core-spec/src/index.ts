@@ -246,12 +246,12 @@ export function validateSpatialScene(input: unknown): ValidationResult {
       errors.push("projection.mode must be perspective or orthographic.");
     }
     if (input.projection.mode === "perspective" &&
-        (typeof input.projection.fieldOfView !== "number" ||
+        (typeof input.projection.fieldOfView !== "number" || !Number.isFinite(input.projection.fieldOfView) ||
          input.projection.fieldOfView <= 0 || input.projection.fieldOfView >= 180)) {
       errors.push("perspective projection requires fieldOfView greater than 0 and less than 180.");
     }
     if (input.projection.mode === "orthographic" &&
-        (typeof input.projection.orthographicScale !== "number" ||
+        (typeof input.projection.orthographicScale !== "number" || !Number.isFinite(input.projection.orthographicScale) ||
          input.projection.orthographicScale <= 0)) {
       errors.push("orthographic projection requires a positive orthographicScale.");
     }
