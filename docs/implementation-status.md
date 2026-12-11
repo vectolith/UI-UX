@@ -13,7 +13,7 @@ This document records shipped repository artifacts separately from planned work.
 - Initial Web Component adapters registered for all 20 foundational contracts. Several are semantic/native shells and are not yet contract-complete.
 - Python structural validation script for JSON specifications.
 - UX methodology, accessibility, responsive, localization, governance, platform, component-authoring, and QA documentation.
-- Research plan, journey map, and usability test templates.
+- Research plan, journey map, and usability test templates.\n- Figma-first creation workflow and spatial interaction model.\n- Spatial scene and interaction JSON Schemas with example scene and orbit interaction contracts.\n- TypeScript spatial scene and interaction types and structural validators.\n- Figma spatial authoring environment with editable 3D scene, perspective viewport, transform inspector, scene timeline, and restrained 3D idle motion.\n- Figma spatial interaction kit with three reusable component sets and nine state variants, bound to existing semantic variables.
 
 ## Known incomplete work
 
