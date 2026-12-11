@@ -656,11 +656,14 @@ export class VlRadioGroup extends VlSimpleElement {
     enabled[next].dispatchEvent(new Event("change", { bubbles: true }));
   }
 }export class VlSelect extends VlSimpleElement {
+  static observedAttributes = [...VlSimpleElement.observedAttributes, "required", "name", "placeholder"];
   render() {
     if (!globalThis.document) return;
     const root = rootFor(this);
     if (this._select) {
       this._select.disabled = this.hasAttribute("disabled");
+      this._select.required = this.hasAttribute("required");
+      this._select.name = this.getAttribute("name") || "";
       this._labelText.textContent = this.getAttribute("label") || "";
       if (this.hasAttribute("value") && this._select.value !== this.getAttribute("value")) {
         this._select.value = this.getAttribute("value");
@@ -672,12 +675,26 @@ export class VlRadioGroup extends VlSimpleElement {
     this._labelText.textContent = this.getAttribute("label") || "";
     this._select = document.createElement("select");
     this._select.disabled = this.hasAttribute("disabled");
+    this._select.required = this.hasAttribute("required");
+    this._select.name = this.getAttribute("name") || "";
     this._select.setAttribute("part", "select");
+    const placeholder = this.getAttribute("placeholder");
+    if (placeholder) {
+      const option = document.createElement("option");
+      option.value = "";
+      option.textContent = placeholder;
+      option.disabled = true;
+      option.selected = !this.hasAttribute("value");
+      this._select.append(option);
+    }
     // Clone option groups into the native select: a slot is not valid select content.
     for (const child of [...this.children]) {
       if (["OPTION", "OPTGROUP", "HR"].includes(child.tagName)) this._select.append(child.cloneNode(true));
     }
-    this._select.addEventListener("change", () => emit(this, "vl-change", { value: this._select.value }));
+    this._select.addEventListener("change", () => {
+      this.setAttribute("value", this._select.value);
+      emit(this, "vl-change", { value: this._select.value });
+    });
     this._label.append(this._labelText, this._select);
     root.append(this._label);
     if (this.hasAttribute("value")) this._select.value = this.getAttribute("value");
@@ -688,9 +705,8 @@ export class VlRadioGroup extends VlSimpleElement {
     this.setAttribute("value", next);
     if (this._select) this._select.value = next;
   }
-}
-
-export class VlSlider extends VlSimpleElement {
+}export class VlSlider extends VlSimpleElement {
+  static observedAttributes = [...VlSimpleElement.observedAttributes, "step"];
   render() {
     if (!globalThis.document) return;
     const root = rootFor(this);
@@ -705,17 +721,30 @@ export class VlSlider extends VlSimpleElement {
     this._input = document.createElement("input");
     this._input.type = "range";
     this._input.addEventListener("input", () => emit(this, "vl-input", { value: Number(this._input.value) }));
-    this._input.addEventListener("change", () => emit(this, "vl-change", { value: Number(this._input.value) }));
+    this._input.addEventListener("change", () => {
+      this.setAttribute("value", this._input.value);
+      emit(this, "vl-change", { value: Number(this._input.value) });
+    });
     this._label.append(text, this._input);
     root.append(this._label);
     this._sync();
   }
   _sync() {
+    const minValue = Number(this.getAttribute("min") ?? 0);
+    const maxValue = Number(this.getAttribute("max") ?? 100);
+    const min = Number.isFinite(minValue) ? minValue : 0;
+    const max = Number.isFinite(maxValue) ? Math.max(min, maxValue) : Math.max(min, 100);
+    const stepValue = Number(this.getAttribute("step") ?? 1);
+    const step = Number.isFinite(stepValue) && stepValue > 0 ? stepValue : 1;
+    const rawValue = Number(this.getAttribute("value") ?? min);
+    const value = Math.min(max, Math.max(min, Number.isFinite(rawValue) ? rawValue : min));
     this._labelText.textContent = this.getAttribute("label") || "Value";
-    this._input.min = this.getAttribute("min") || "0";
-    this._input.max = this.getAttribute("max") || "100";
-    this._input.value = this.getAttribute("value") || this._input.min;
+    this._input.min = String(min);
+    this._input.max = String(max);
+    this._input.step = String(step);
+    this._input.value = String(value);
     this._input.disabled = this.hasAttribute("disabled");
+    this._input.setAttribute("aria-valuetext", String(value));
   }
   get value() { return Number(this._input?.value ?? this.getAttribute("value") ?? 0); }
   set value(value) { this.setAttribute("value", String(value)); }
