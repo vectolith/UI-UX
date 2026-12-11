@@ -57,7 +57,7 @@ export class VlButton extends HTMLElementBase {
 }
 
 export class VlTextField extends HTMLElementBase {
-  static observedAttributes = ["disabled", "required", "readonly", "type", "value", "placeholder", "name"];
+  static observedAttributes = ["disabled", "required", "readonly", "type", "value", "placeholder", "name", "label"];
   connectedCallback() {
     if (!globalThis.document || this._input) return;
     const root = rootFor(this);
@@ -246,9 +246,12 @@ export class VlDialog extends HTMLElementBase {
     if (this.hasAttribute("open")) this.show();
   }
   attributeChangedCallback(name) {
-    if (!this._dialog || name !== "open") return;
-    if (this.hasAttribute("open")) this.show();
-    else if (this._dialog.open) this._dialog.close();
+    if (!this._dialog) return;
+    if (name === "label") this._dialog.setAttribute("aria-label", this.getAttribute("label") || "Dialog");
+    if (name === "open") {
+      if (this.hasAttribute("open")) this.show();
+      else if (this._dialog.open) this._dialog.close();
+    }
   }
   show() {
     if (!this._dialog || this._dialog.open) return;
@@ -339,7 +342,10 @@ export class VlBadge extends VlSimpleElement {
   render() {
     if (!globalThis.document) return;
     const root = rootFor(this);
-    if (this._node) return;
+    if (this._node) {
+      this._node.dataset.variant = this.getAttribute("variant") || "neutral";
+      return;
+    }
     this._node = document.createElement("span");
     this._node.setAttribute("part", "badge");
     this._node.dataset.variant = this.getAttribute("variant") || "neutral";
