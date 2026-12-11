@@ -13,7 +13,8 @@ It covers web, mobile, desktop, developer tools, AI and agent interfaces, cloud 
 - **Component and experience-pattern contracts:** machine-readable definitions for anatomy, properties, variants, states, accessibility, motion, failure modes, and acceptance criteria.
 - **Platform guidance:** responsive/adaptive behavior, localization, web implementation, and native platform adapter requirements.
 - **Reference implementation:** framework-neutral Web Components as the first web adapter.
-- **Spatial system:** editable Figma spatial studio, reusable spatial interaction primitives, portable scene and interaction schemas, and TypeScript validators.\n- **Tooling:** TypeScript contract validation and canonical token exporters.
+- **Spatial system:** editable Figma spatial studio, reusable spatial interaction primitives, portable scene and interaction schemas, and TypeScript validators.
+- **Tooling:** TypeScript contract validation and canonical token exporters.
 
 ## Creation environment and architecture
 
@@ -46,7 +47,8 @@ docs/                       UX, accessibility, design, platform and governance g
 specs/schemas/              JSON Schemas for tokens and component contracts
 specs/tokens/               Canonical semantic token source
 specs/components/           Machine-readable component contracts
-specs/patterns/             Machine-readable experience-pattern contracts\nspecs/spatial/              Spatial scene and interaction contracts
+specs/patterns/             Machine-readable experience-pattern contracts
+specs/spatial/              Spatial scene and interaction contracts
 packages/core-spec/         TypeScript types and structural validators
 packages/tokens/            CSS and native interchange token exporters
 packages/web-components/    Framework-neutral web reference adapter
@@ -60,7 +62,9 @@ Implemented:
 - Token and component JSON Schemas.
 - Initial semantic token document (values remain provisional pending final brand-source reconciliation).
 - Button, Text Field, Checkbox, Switch, Dialog, Tabs, Tooltip, Radio Group, Select, Slider, Progress, Alert, Toast, Accordion, Breadcrumbs, Pagination, Badge, Card, Avatar, and Separator contracts.
-- Application Shell, Command Palette, and Data Table experience patterns.\n- Spatial scene and interaction contracts with TypeScript validation.\n- Figma spatial studio and ten reusable spatial component sets (30 variants), including scene-tree rows and a camera view gizmo; editable perspective scenes and authored 3D motion.
+- Application Shell, Command Palette, and Data Table experience patterns.
+- Spatial scene and interaction contracts with TypeScript validation.
+- Figma spatial studio and ten reusable spatial component sets (30 variants), including scene-tree rows and a camera view gizmo; editable perspective scenes and authored 3D motion.
 - TypeScript contract types and structural validation.
 - Token export to CSS custom properties and native interchange JSON.
 - Initial Web Component adapters for all 20 foundational component contracts; several are semantic shells and remain early-stage.
