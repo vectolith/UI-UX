@@ -1,0 +1,16 @@
+{
+  "$schema": "../interaction.schema.json",
+  "id": "viewport-orbit",
+  "trigger": ["pointer", "touch", "keyboard", "controller"],
+  "action": "orbit",
+  "feedback": ["Camera orientation updates around the active orbit target.", "Current projection and camera orientation remain inspectable."],
+  "alternatives": ["Use the viewport navigation controls.", "Enter numeric camera orientation values.", "Use keyboard orbit increments and reset."],
+  "accessibility": {
+    "keyboardEquivalent": "Arrow keys orbit in fixed increments while the viewport has navigation focus; provide a reset command.",
+    "nonSpatialEquivalent": "Expose camera position and orientation as editable numeric fields and provide a scene hierarchy view.",
+    "reducedMotion": "Disable inertia and animated camera easing; apply each requested increment immediately.",
+    "focusBehavior": "Keep focus on the viewport navigation control and announce the resulting orientation.",
+    "announcement": "Announce camera orientation after discrete keyboard or controller actions, not on every animation frame."
+  },
+  "constraints": ["Never move the camera without user input.", "Clamp rotation to configured navigation limits.", "Preserve a stable orbit target."]
+}
