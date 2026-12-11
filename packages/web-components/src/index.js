@@ -56,6 +56,13 @@ export class VlButton extends HTMLElementBase {
   focus(options) { this._button?.focus(options); }
 }
 
+class VlSimpleElement extends HTMLElementBase {
+  static observedAttributes = ["variant", "label", "value", "max", "min", "disabled", "open", "current", "total", "src", "alt", "orientation"];
+  connectedCallback() { this.render(); }
+  attributeChangedCallback() { if (this.isConnected) this.render(); }
+  render() {}
+}
+
 export class VlTextField extends HTMLElementBase {
   static observedAttributes = ["disabled", "required", "readonly", "type", "value", "placeholder", "name", "label", "description", "invalid", "error-message", "inputmode"];
   connectedCallback() {
@@ -343,13 +350,6 @@ export function defineVectolithElements(registry = globalThis.customElements) {
 }
 
 /* Remaining foundational contracts: native semantic elements are preferred where possible. */
-class VlSimpleElement extends HTMLElementBase {
-  static observedAttributes = ["variant", "label", "value", "max", "min", "disabled", "open", "current", "total", "src", "alt", "orientation"];
-  connectedCallback() { this.render(); }
-  attributeChangedCallback() { if (this.isConnected) this.render(); }
-  render() {}
-}
-
 export class VlBadge extends VlSimpleElement {
   render() {
     if (!globalThis.document) return;
@@ -653,7 +653,8 @@ export class VlRadioGroup extends VlSimpleElement {
     event.preventDefault();
     enabled[next].checked = true;
     enabled[next].focus();
-    enabled[next].dispatchEvent(new Event("change", { bubbles: true }));
+    const EventCtor = this.ownerDocument?.defaultView?.Event;
+    if (EventCtor) enabled[next].dispatchEvent(new EventCtor("change", { bubbles: true }));
   }
 }export class VlSelect extends VlSimpleElement {
   static observedAttributes = [...VlSimpleElement.observedAttributes, "required", "name", "placeholder"];
