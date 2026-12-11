@@ -36,3 +36,8 @@ test("registration is idempotent and registers all twenty foundational elements"
 test("registration safely no-ops without a custom element registry", () => {
   assert.equal(elements.defineVectolithElements(undefined), undefined);
 });
+
+
+test("card adapter observes the opt-in material attribute", () => {
+  assert.ok(elements.VlCard.observedAttributes.includes("material"));
+});

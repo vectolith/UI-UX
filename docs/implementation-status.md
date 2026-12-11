@@ -10,7 +10,9 @@ This document records shipped repository artifacts separately from planned work.
 - Experience patterns for application shell, command palette, and data table.
 - TypeScript structural validators and type definitions.
 - CSS and native interchange token export.
-- Web Component adapters registered for all 20 foundational contracts. The package now registers the full set, with a Node test covering exports, registration completeness, idempotency, and registry absence. Several elements remain semantic/native shells and are not yet contract-complete.
+- Web Component adapters registered for all 20 foundational contracts. The package now registers the full set, with a Node test covering exports, registration completeness, idempotency, registry absence, and the Card material attribute contract. Several elements remain semantic/native shells and are not yet contract-complete.
+- Opt-in Card material variants (solid, elevated, glass) backed by semantic tokens, with opaque, reduced-transparency, and forced-colors fallbacks.
+- Platform adapter contract documenting independent native implementations, capability manifests, conformance evidence, and release status vocabulary.
 - Python structural validation script for JSON specifications.
 - UX methodology, accessibility, responsive, localization, governance, platform, component-authoring, and QA documentation.
 - Research plan, journey map, and usability test templates.

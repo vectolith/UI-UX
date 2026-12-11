@@ -68,6 +68,8 @@ Implemented:
 - TypeScript contract types and structural validation.
 - Token export to CSS custom properties and native interchange JSON.
 - Initial Web Component adapters for all 20 foundational component contracts; several are semantic shells and remain early-stage.
+- Opt-in Card surface materials (solid, elevated, glass) with semantic tokens, opaque fallback, reduced-transparency handling, and forced-colors handling.
+- Platform adapter conformance contract defining independent native implementations, capability manifests, and release gates.
 - Browser example and documented event conventions.
 - UX, accessibility, responsive, localization, component authoring, QA, motion, governance, platform coverage and research artifact templates.
 - Dependency-free Python validation of JSON specifications and contracts.

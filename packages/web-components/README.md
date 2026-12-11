@@ -20,7 +20,7 @@ Framework-neutral Web Component reference adapter for Vectolith Library. All 20 
 | `vl-accordion` | Disclosure content |
 | `vl-breadcrumbs` | Hierarchical location |
 | `vl-pagination` | Page navigation |
-| `vl-card` | Content grouping surface |
+| `vl-card` | Content grouping surface with solid, elevated, and optional glass materials |
 | `vl-avatar` | Person or entity representation |
 | `vl-separator` | Thematic divider |
 | `vl-radio-group` | Single-choice group wrapper |
@@ -36,6 +36,7 @@ Framework-neutral Web Component reference adapter for Vectolith Library. All 20 
 <vl-checkbox>Enable notifications</vl-checkbox>
 <vl-switch checked>Automatic updates</vl-switch>
 <vl-alert variant="info">Changes saved.</vl-alert>
+<vl-card material="glass">Optional translucent surface with an opaque accessibility fallback.</vl-card>
 <vl-progress value="60" max="100" label="Upload progress"></vl-progress>
 ```
 
@@ -72,3 +73,8 @@ python3 tools/validate_specs.py
 This is an early reference adapter, not a production-complete design system. Several elements currently provide semantic shells around native controls rather than full parity with every contract. Form association, robust controlled-state synchronization, complete keyboard behavior, browser compatibility policy, SSR/hydration, and exhaustive DOM and assistive-technology tests remain incomplete.
 
 Use native HTML form controls where native form submission, constraint validation, autofill, reset, and accessibility behavior are required. Do not assume an element is production-ready solely because it registers successfully. Provide accessible names and descriptions, and do not communicate status through color alone.
+
+
+## Surface materials
+
+`vl-card` accepts `material="solid"` (default), `material="elevated"`, or `material="glass"`. Glass is opt-in progressive enhancement: it uses generated semantic tokens, falls back to an opaque surface when backdrop filtering is unavailable, and disables blur for reduced-transparency and forced-colors modes. Import the generated token stylesheet when using token-based styling. Native adapters should use platform materials rather than copying this CSS treatment.
