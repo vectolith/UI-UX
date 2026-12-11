@@ -1,12 +1,22 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { VlButton, defineVectolithElements } from "./index.js";
+import {
+  VlButton, VlTextField, VlCheckbox, VlSwitch, VlTabs, VlDialog, VlTooltip,
+  defineVectolithElements
+} from "./index.js";
 
-test("exports a custom element constructor without requiring a DOM at import time", () => {
-  assert.equal(typeof VlButton, "function");
+test("exports all initial adapter constructors without requiring a DOM at import time", () => {
+  for (const Constructor of [VlButton, VlTextField, VlCheckbox, VlSwitch, VlTabs, VlDialog, VlTooltip]) {
+    assert.equal(typeof Constructor, "function");
+  }
 });
 
-test("registration is idempotent and supports an injected registry", () => {
+test("custom element constructors are unique", () => {
+  const constructors = new Set([VlButton, VlTextField, VlCheckbox, VlSwitch, VlTabs, VlDialog, VlTooltip]);
+  assert.equal(constructors.size, 7);
+});
+
+test("registration is idempotent and registers every initial element", () => {
   const registered = new Map();
   const registry = {
     get: (name) => registered.get(name),
@@ -14,6 +24,7 @@ test("registration is idempotent and supports an injected registry", () => {
   };
   defineVectolithElements(registry);
   defineVectolithElements(registry);
-  assert.equal(registered.get("vl-button"), VlButton);
-  assert.equal(registered.size, 1);
+  assert.deepEqual([...registered.keys()], [
+    "vl-button", "vl-text-field", "vl-checkbox", "vl-switch", "vl-tabs", "vl-dialog", "vl-tooltip"
+  ]);
 });
