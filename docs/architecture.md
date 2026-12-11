@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Define a stable, framework-independent contract for Vectolith UI/UX and allow each target platform to implement that contract using native conventions.
+Define a stable, framework-independent contract for Vectolith UI/UX and allow each target platform to implement that contract using native conventions. **Figma is the primary creation environment** for visual design, design-system assets, component composition, prototypes, and motion. Portable specifications and runtime adapters are synchronized from that authored design system; they do not displace Figma as the creation surface.
 
 ## System layers
 
