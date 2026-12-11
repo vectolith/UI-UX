@@ -377,7 +377,12 @@ export class VlAlert extends VlSimpleElement {
   render() {
     if (!globalThis.document) return;
     const root = rootFor(this);
-    if (this._node) return;
+    if (this._node) {
+      const variant = this.getAttribute("variant") || "info";
+      this._node.setAttribute("role", variant === "error" ? "alert" : "status");
+      this._node.dataset.variant = variant;
+      return;
+    }
     this._node = document.createElement("div");
     this._node.setAttribute("part", "alert");
     this._node.setAttribute("role", this.getAttribute("variant") === "error" ? "alert" : "status");
@@ -391,7 +396,12 @@ export class VlToast extends VlSimpleElement {
   render() {
     if (!globalThis.document) return;
     const root = rootFor(this);
-    if (this._node) return;
+    if (this._node) {
+      const error = this.getAttribute("variant") === "error";
+      this._node.setAttribute("role", error ? "alert" : "status");
+      this._node.setAttribute("aria-live", error ? "assertive" : "polite");
+      return;
+    }
     this._node = document.createElement("div");
     this._node.setAttribute("part", "toast");
     this._node.setAttribute("role", this.getAttribute("variant") === "error" ? "alert" : "status");
