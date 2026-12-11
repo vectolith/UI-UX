@@ -310,13 +310,13 @@ export class VlTabs extends HTMLElementBase {
 }
 
 export class VlDialog extends HTMLElementBase {
-  static observedAttributes = ["open", "label"];
+  static observedAttributes = ["open", "label", "modal", "non-modal", "labelledby", "describedby", "prevent-dismiss"];
   connectedCallback() {
     if (!globalThis.document || this._dialog) return;
     const root = rootFor(this);
     this._dialog = document.createElement("dialog");
     this._dialog.setAttribute("part", "dialog");
-    this._dialog.setAttribute("aria-label", this.getAttribute("label") || "Dialog");
+    this._syncDialogAttributes();
     const content = document.createElement("slot");
     this._dialog.append(content);
     this._dialog.addEventListener("cancel", (event) => {
@@ -332,16 +332,29 @@ export class VlDialog extends HTMLElementBase {
   }
   attributeChangedCallback(name) {
     if (!this._dialog) return;
-    if (name === "label") this._dialog.setAttribute("aria-label", this.getAttribute("label") || "Dialog");
+    this._syncDialogAttributes();
     if (name === "open") {
       if (this.hasAttribute("open")) this.show();
       else if (this._dialog.open) this._dialog.close();
     }
   }
+  _syncDialogAttributes() {
+    if (!this._dialog) return;
+    const label = this.getAttribute("label");
+    const labelledBy = this.getAttribute("labelledby");
+    const describedBy = this.getAttribute("describedby");
+    if (labelledBy) this._dialog.setAttribute("aria-labelledby", labelledBy);
+    else this._dialog.removeAttribute("aria-labelledby");
+    if (describedBy) this._dialog.setAttribute("aria-describedby", describedBy);
+    else this._dialog.removeAttribute("aria-describedby");
+    if (label && !labelledBy) this._dialog.setAttribute("aria-label", label);
+    else this._dialog.removeAttribute("aria-label");
+  }
   show() {
     if (!this._dialog || this._dialog.open) return;
-    this._previousFocus = document.activeElement;
-    if (this.hasAttribute("modal") && this._dialog.showModal) this._dialog.showModal();
+    this._previousFocus = this.ownerDocument?.activeElement;
+    const modal = this.getAttribute("modal") !== "false" && !this.hasAttribute("non-modal");
+    if (modal && this._dialog.showModal) this._dialog.showModal();
     else this._dialog.show();
     this._dialog.querySelector("button, input, [tabindex]:not([tabindex='-1'])")?.focus();
     emit(this, "vl-open", {});
@@ -349,7 +362,6 @@ export class VlDialog extends HTMLElementBase {
   close() {
     if (!this._dialog?.open) return;
     this._dialog.close();
-    this._previousFocus?.focus?.();
   }
 }
 
