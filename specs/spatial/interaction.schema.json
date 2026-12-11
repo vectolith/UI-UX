@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://vectolith.dev/schemas/spatial-interaction.schema.json",
+  "title": "Vectolith Spatial Interaction Contract",
+  "type": "object",
+  "required": ["id", "trigger", "action", "feedback", "alternatives", "accessibility"],
+  "properties": {
+    "id": { "type": "string", "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$" },
+    "trigger": { "type": "array", "minItems": 1, "items": { "type": "string", "enum": ["pointer", "touch", "keyboard", "controller", "gaze", "voice", "hand-tracking", "switch"] } },
+    "action": { "type": "string", "enum": ["select", "move", "rotate", "scale", "orbit", "pan", "dolly", "focus", "snap", "group", "ungroup", "scrub", "play", "pause", "reset"] },
+    "feedback": { "type": "array", "items": { "type": "string" } },
+    "alternatives": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+    "accessibility": {
+      "type": "object",
+      "required": ["keyboardEquivalent", "nonSpatialEquivalent", "reducedMotion"],
+      "properties": {
+        "keyboardEquivalent": { "type": "string" },
+        "nonSpatialEquivalent": { "type": "string" },
+        "reducedMotion": { "type": "string" },
+        "focusBehavior": { "type": "string" },
+        "announcement": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "constraints": { "type": "array", "items": { "type": "string" } },
+    "motion": { "type": "object" }
+  },
+  "additionalProperties": false
+}
