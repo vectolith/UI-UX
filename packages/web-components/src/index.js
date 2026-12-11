@@ -220,7 +220,6 @@ export class VlTextField extends HTMLElementBase {
       this.toggleAttribute("checked", this._input.checked);
       emit(this, "vl-change", { checked: this._input.checked });
     });
-    root.append(this._label);
     this._sync();
   }
   attributeChangedCallback() { this._sync(); }
