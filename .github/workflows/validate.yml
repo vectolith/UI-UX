@@ -1,15 +1,15 @@
-name: UI/UX foundation checks
+name: UI/UX validation
 
 on:
   push:
     branches: [main]
     paths:
-      - "packages/core-spec/**"
+      - "packages/**"
       - "specs/**"
       - ".github/workflows/validate.yml"
   pull_request:
     paths:
-      - "packages/core-spec/**"
+      - "packages/**"
       - "specs/**"
       - ".github/workflows/validate.yml"
 
@@ -27,8 +27,31 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-          cache: npm
-          cache-dependency-path: packages/core-spec/package.json
       - run: npm install --ignore-scripts
       - run: npm run typecheck
+      - run: npm test
+
+  token-export:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: packages/tokens
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm run build
+      - run: npm test
+
+  web-components:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: packages/web-components
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
       - run: npm test
