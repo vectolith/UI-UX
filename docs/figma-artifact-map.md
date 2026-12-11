@@ -1,32 +1,44 @@
 # Figma artifact map
 
-Figma is the primary visual creation environment for Vectolith Library. This map connects the authored Figma assets to their portable repository contracts. Node IDs refer to the current Figma file and must be rechecked if assets are moved or recreated.
+Figma is the primary visual creation environment for Vectolith Library. This map connects authored Figma assets to portable repository contracts. Node IDs refer to the current Figma file and must be rechecked if assets are moved or recreated.
 
 File: [Vectolith Library](https://www.figma.com/design/UJi92DooJ0sdaUgNwBtw0I)
 
-## Creation environment
+## Current pages and studies
 
 | Artifact | Figma node | Purpose |
 |---|---:|---|
-| Spatial authoring environment | `55:3` | Main spatial workspace composition: creation rail, perspective viewport, inspector, scene graph and motion timeline |
-| Spatial interaction kit page | `55:179` | Reusable spatial interaction component families |
+| VECTOLITH LIBRARY | `0:1` | Shared foundations, components, patterns, graphics, tokens and documentation |
+| Immersive interaction kit | `55:179` | Reusable interaction primitives for dimensional and immersive experiences |
+| 3D interface composition | `62:3` | Native 3D perspective study with layered content, context and navigation planes |
+| Form controls / accessible states | `60:2` | Form-control specimens and accessible interaction states |
 
-## Spatial interaction component sets
+There is no standalone spatial creation environment. Spatial techniques are part of the broader immersive design capability and are applied only when they serve the product and task.
+
+## Immersive interaction component sets
 
 | Family | Figma node | Variants |
 |---|---:|---|
-| Spatial Node | `55:189` | Default, Selected, Locked |
+| Immersive Node | `55:189` | Default, Selected, Locked |
 | Depth Marker | `55:196` | Default, Mid, Far |
 | Viewport Tool | `55:203` | Default, Active, Disabled |
 | Transform Axis | `56:15` | Default, Active, Disabled |
 | Scene Entity | `56:23` | Default, Selected, Locked |
 | Camera Control | `56:31` | Default, Active, Disabled |
 | Timeline Keyframe | `56:39` | Default, Selected, Muted |
-| Spatial Anchor | `56:47` | Default, Active, Resolved |
+| Immersive Anchor | `56:47` | Default, Active, Resolved |
 | Scene Tree Row | `57:16` | Default, Selected, Hidden |
 | View Gizmo | `57:32` | Perspective, Top, Side |
 
-The last two families bind their color fills to the existing Vectolith semantic variables. They provide reusable hierarchy and camera-orientation controls.\n\n## Prototype wiring\n\nThirty native Figma interactions are attached across all 30 component variants. Each three-state family cycles through its defined states on click; scene-tree rows toggle Default → Selected → Hidden → Default, and the view gizmo cycles Perspective → Top → Side → Perspective. Each transition uses Smart Animate with a 180 ms ease-out. All 30 source variants were read back and verified with one interaction each.
+The Scene Tree Row and View Gizmo families bind their color fills to existing Vectolith semantic variables. They provide reusable hierarchy and camera-orientation controls.
+
+## Prototype wiring
+
+Thirty native Figma interactions are attached across the 30 variants. Three-state families cycle through their defined states; Scene Tree Row cycles Default → Selected → Hidden → Default, and View Gizmo cycles Perspective → Top → Side → Perspective. Transitions use Smart Animate with a 180 ms ease-out. The source variants were read back and verified with one interaction each.
+
+## 3D study
+
+The 3D interface composition (`62:3`) contains a shared perspective scene (`62:5`) and three independently posed interface planes (`62:7`, `62:11`, `62:15`). The study demonstrates actual Figma 3D transforms and depth separation rather than a flat illustration. It is a visual composition study, not a production 3D runtime or a complete 3D component library.
 
 ## Portable contract mapping
 
@@ -36,8 +48,10 @@ The last two families bind their color fills to the existing Vectolith semantic 
 | Local position, rotation, scale and pivot | `SpatialTransform` in `packages/core-spec/src/index.ts` |
 | Camera projection | Scene `projection` contract |
 | Orbit, pan, dolly, focus, selection and manipulation | `specs/spatial/interaction.schema.json` |
-| Keyboard, non-spatial and reduced-motion alternatives | Interaction `accessibility` contract |
+| Keyboard, planar and reduced-motion alternatives | Interaction `accessibility` contract |
 | Motion tracks and keyframes | `docs/interaction-and-motion.md` and `docs/spatial-interaction-model.md` |
+
+These contracts describe optional dimensional capabilities within a cross-platform UI/UX system. They do not require every product or screen to use 3D.
 
 ## Maintenance rules
 
