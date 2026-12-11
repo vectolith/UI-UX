@@ -1,0 +1,22 @@
+package com.vectolith.uiux
+
+import org.junit.Assert.assertEquals
+import org.junit.Test
+
+class VLContractTest {
+    @Test
+    fun buttonVariantsMatchSharedContract() {
+        assertEquals(
+            setOf("Primary", "Secondary", "Tertiary", "Destructive"),
+            VLButtonVariant.entries.map { it.name }.toSet()
+        )
+    }
+
+    @Test
+    fun cardMaterialsMatchSharedContract() {
+        assertEquals(
+            setOf("Solid", "Elevated", "Glass"),
+            VLCardMaterial.entries.map { it.name }.toSet()
+        )
+    }
+}

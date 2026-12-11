@@ -1,0 +1,49 @@
+{
+  "id": "android-compose",
+  "platform": [
+    "Android API 26+"
+  ],
+  "contractVersion": "0.1.0",
+  "implementation": {
+    "language": "Kotlin",
+    "framework": "Jetpack Compose Material 3",
+    "packagePath": "packages/android"
+  },
+  "status": "experimental",
+  "inputModalities": [
+    "touch",
+    "keyboard",
+    "switch_access",
+    "talkback"
+  ],
+  "accessibility": {
+    "nativeSemantics": true,
+    "talkBack": "requires manual verification",
+    "fontScaling": "uses Material 3 text styles; manual verification required",
+    "switchAccess": "requires manual verification",
+    "reducedTransparency": "host must pass reduceTransparency=true when requested"
+  },
+  "capabilities": {
+    "nativeMaterials": false,
+    "formAssociation": false,
+    "serverRendering": false,
+    "adaptiveLayout": true
+  },
+  "deviations": [
+    "Glass is a tinted surface only; Compose adapter does not implement background blur.",
+    "Initial adapter includes Button, Card, Text Field, and Toggle only."
+  ],
+  "verification": {
+    "automated": "Gradle unit tests",
+    "testedOSVersions": [],
+    "conformanceSuite": "partial",
+    "lastVerified": null,
+    "knownGaps": [
+      "TalkBack and Switch Access review pending",
+      "Large font and display scaling verification pending",
+      "Keyboard and focus verification pending",
+      "No UI automation yet",
+      "No platform reduced-transparency bridge yet"
+    ]
+  }
+}
