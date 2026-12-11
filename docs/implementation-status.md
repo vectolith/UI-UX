@@ -11,7 +11,7 @@ This document records shipped repository artifacts separately from planned work.
 - TypeScript structural validators and type definitions.
 - CSS and native interchange token export.
 - Web Component adapters registered for all 20 foundational contracts. The package now registers the full set, with a Node test covering exports, registration completeness, idempotency, registry absence, and the Card material attribute contract. Several elements remain semantic/native shells and are not yet contract-complete.
-- Opt-in Card material variants (solid, elevated, glass) backed by semantic tokens, with opaque, reduced-transparency, and forced-colors fallbacks.
+- Opt-in Card material variants (solid, elevated, glass) backed by semantic tokens, with opaque, reduced-transparency, and forced-colors fallbacks.\n- Web adapter improvements: button loading/disabled/busy semantics, text-field native constraint and autocomplete attributes, checkbox/switch description association, and dialog modal-by-default behavior with accessible naming references.
 - Platform adapter contract documenting independent native implementations, capability manifests, conformance evidence, and release status vocabulary.
 - Python structural validation script for JSON specifications.
 - UX methodology, accessibility, responsive, localization, governance, platform, component-authoring, and QA documentation.
@@ -24,7 +24,7 @@ This document records shipped repository artifacts separately from planned work.
 
 ## Known incomplete work
 
-- The Web Component adapter remains early-stage. Registration coverage does not establish browser rendering, native form association, or complete keyboard/assistive-technology behavior. Form association, robust state synchronization, full component parity, browser compatibility, SSR/hydration, and comprehensive DOM/assistive-technology tests are not complete. Registration tests do not verify rendered browser behavior.
+- The Web Component adapter remains early-stage. Recent improvements add loading and native input semantics, but registration and static contract tests do not establish rendered browser behavior, native form association, or complete keyboard/assistive-technology behavior. Form association, robust state synchronization, full component parity, browser compatibility, SSR/hydration, and comprehensive DOM/assistive-technology tests are not complete.
 - No React, Vue, Svelte, Angular, iOS, Android, desktop, game-engine, spatial-runtime, or embedded runtime adapters are implemented. The new Figma spatial studio is an editable design artifact, not a running 3D application.
 - No complete live documentation site or interactive playground is implemented.
 - Visual regression, cross-browser, manual screen-reader, and end-to-end usability verification are incomplete.

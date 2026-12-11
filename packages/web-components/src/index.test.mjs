@@ -41,3 +41,24 @@ test("registration safely no-ops without a custom element registry", () => {
 test("card adapter observes the opt-in material attribute", () => {
   assert.ok(elements.VlCard.observedAttributes.includes("material"));
 });
+
+test("button contract exposes loading as a native busy and disabled state", () => {
+  assert.ok(elements.VlButton.observedAttributes.includes("loading"));
+});
+
+test("text field observes native constraint and input assistance attributes", () => {
+  for (const name of ["autocomplete", "pattern", "min", "max", "minlength", "maxlength"]) {
+    assert.ok(elements.VlTextField.observedAttributes.includes(name), name);
+  }
+});
+
+test("checkbox and switch expose optional descriptions", () => {
+  assert.ok(elements.VlCheckbox.observedAttributes.includes("description"));
+  assert.ok(elements.VlSwitch.observedAttributes.includes("description"));
+});
+
+test("dialog observes modality and accessible naming contracts", () => {
+  for (const name of ["modal", "non-modal", "labelledby", "describedby", "prevent-dismiss"]) {
+    assert.ok(elements.VlDialog.observedAttributes.includes(name), name);
+  }
+});
