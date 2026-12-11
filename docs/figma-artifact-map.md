@@ -37,6 +37,19 @@ The Scene Tree Row and View Gizmo families bind their color fills to existing Ve
 
 Thirty native Figma interactions are attached across the 30 variants. Three-state families cycle through their defined states; Scene Tree Row cycles Default → Selected → Hidden → Default, and View Gizmo cycles Perspective → Top → Side → Perspective. Transitions use Smart Animate with a 180 ms ease-out. The source variants were read back and verified with one interaction each.
 
+## Dimensional interaction component library
+
+The dimensional interaction board is authored on the existing Immersive interaction kit page. It contains four reusable Figma component sets, each with three state variants:
+
+| Family | Figma node | Variants |
+|---|---:|---|
+| 3D Object | `65:19` | Idle, Selected, Locked |
+| Transform Handle | `65:44` | Idle, Active, Disabled |
+| Camera Control | `65:64` | Idle, Active, Disabled |
+| Selection Bounds | `65:96` | Idle, Selected, Locked |
+
+The board is `65:2`. These are reusable visual state components, not a renderer or working 3D manipulation engine. The components define visual feedback; product runtime state and actual hit-testing/manipulation remain the responsibility of platform adapters.
+
 ## 3D study
 
 The 3D interface composition (`62:3`) contains a shared perspective scene (`62:5`) and three independently posed interface planes (`62:7`, `62:11`, `62:15`). The isometric object study (`63:2`) contains a three-face cube assembly (`63:5`) with independently transformed front, left and top faces (`63:6`–`63:8`). Both demonstrate native Figma 3D transforms rather than flat illustrations. They are visual studies, not a production 3D runtime or a complete 3D component library.
@@ -48,7 +61,8 @@ The 3D interface composition (`62:3`) contains a shared perspective scene (`62:5
 | Scene graph and object hierarchy | `specs/spatial/scene.schema.json` |
 | Local position, rotation, scale and pivot | `SpatialTransform` in `packages/core-spec/src/index.ts` |
 | Camera projection | Scene `projection` contract |
-| Orbit, pan, dolly, focus, selection and manipulation | `specs/spatial/interaction.schema.json` |
+| Orbit, pan, dolly, focus, selection and manipulation | `specs/spatial/interaction.schema.json` and `specs/spatial/manipulation.schema.json` |
+| Selection bounds, transform handles, camera controls and undo/redo behavior | `specs/spatial/manipulation.schema.json` and `docs/dimensional-rendering-adapters.md` |
 | Keyboard, planar and reduced-motion alternatives | Interaction `accessibility` contract |
 | Motion tracks and keyframes | `docs/interaction-and-motion.md` and `docs/spatial-interaction-model.md` |
 
