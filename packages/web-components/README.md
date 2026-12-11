@@ -4,13 +4,28 @@ Framework-neutral Web Component reference adapter for Vectolith Library.
 
 ## Elements
 
-- vl-button
-- vl-text-field
-- vl-checkbox
-- vl-switch
-- vl-tabs
-- vl-dialog
-- vl-tooltip
+| Element | Purpose |
+|---|---|
+| `vl-button` | Action trigger |
+| `vl-text-field` | Text and typed input |
+| `vl-checkbox` | Boolean selection |
+| `vl-switch` | Immediate on/off setting |
+| `vl-tabs` | In-page tab navigation |
+| `vl-dialog` | Modal or non-modal dialog |
+| `vl-tooltip` | Supplemental hover/focus description |
+| `vl-badge` | Compact status or category label |
+| `vl-progress` | Native progress indicator |
+| `vl-alert` | Persistent inline message |
+| `vl-toast` | Short-lived status message surface |
+| `vl-accordion` | Disclosure content |
+| `vl-breadcrumbs` | Hierarchical location |
+| `vl-pagination` | Page navigation |
+| `vl-card` | Content grouping surface |
+| `vl-avatar` | Person or entity representation |
+| `vl-separator` | Thematic divider |
+| `vl-radio-group` | Single-choice group wrapper |
+| `vl-select` | Select control |
+| `vl-slider` | Numeric range control |
 
 ## Usage
 
@@ -20,12 +35,40 @@ Framework-neutral Web Component reference adapter for Vectolith Library.
 <vl-text-field label="Project name" name="project" required></vl-text-field>
 <vl-checkbox>Enable notifications</vl-checkbox>
 <vl-switch checked>Automatic updates</vl-switch>
+<vl-alert variant="info">Changes saved.</vl-alert>
+<vl-progress value="60" max="100" label="Upload progress"></vl-progress>
 ```
 
-Events are composed custom events prefixed with vl-. Inputs emit vl-input and vl-change; checkbox and switch emit vl-change with a checked property; tabs emit vl-change with selectedIndex.
+## Events
 
-## Contract and limitations
+Events are composed custom events prefixed with `vl-`. The initial event surface includes:
 
-This is an early reference adapter, not a production-complete design system. The controls do not yet implement full form association, every ARIA pattern nuance, server rendering/hydration, browser support policy, or exhaustive assistive-technology testing. Prefer native HTML controls for forms until form association and integration tests are complete.
+- `vl-activate`: button, with `originalEvent`.
+- `vl-input` and `vl-change`: text field, with `value`.
+- `vl-change`: checkbox and switch, with `checked`.
+- `vl-change`: tabs, with `selectedIndex`.
+- `vl-open` and `vl-close`: dialog.
+- `vl-toggle`: accordion, with `open`.
+- `vl-page-change`: pagination, with `page`.
+- `vl-change`: radio group and select, with `value`.
+- `vl-input` and `vl-change`: slider, with numeric `value`.
 
-Consumers should provide labels and descriptions. Do not depend on visual styling alone for status or validation.
+## Local development
+
+Run the dependency-free constructor and registration tests:
+
+```sh
+npm test
+```
+
+The repository-level specification check is:
+
+```sh
+python3 tools/validate_specs.py
+```
+
+## Maturity and limitations
+
+This is an early reference adapter, not a production-complete design system. Several elements currently provide semantic shells around native controls rather than full parity with every contract. Form association, robust controlled-state synchronization, complete keyboard behavior, browser compatibility policy, SSR/hydration, and exhaustive DOM and assistive-technology tests remain incomplete.
+
+Use native HTML form controls where native form submission, constraint validation, autofill, reset, and accessibility behavior are required. Do not assume an element is production-ready solely because it registers successfully. Provide accessible names and descriptions, and do not communicate status through color alone.
