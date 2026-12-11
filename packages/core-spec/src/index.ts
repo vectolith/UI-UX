@@ -159,3 +159,160 @@ export function validateComponentContract(input: unknown): ValidationResult {
 export function parseJsonDocument(source: string): unknown {
   return JSON.parse(source) as unknown;
 }
+
+
+export interface SpatialVector3 {
+  x: number;
+  y: number;
+  z: number;
+}
+
+export interface SpatialTransform {
+  position: SpatialVector3;
+  rotation: SpatialVector3;
+  scale: SpatialVector3;
+  pivot: SpatialVector3;
+}
+
+export interface SpatialEntity {
+  id: string;
+  parentId: string | null;
+  role: "object" | "group" | "anchor" | "camera" | "light" | "annotation" | "interaction";
+  transform: SpatialTransform;
+  geometry?: string | null;
+  material?: string | null;
+  constraints?: string[];
+  accessibleName?: string;
+  description?: string;
+}
+
+export interface SpatialSceneContract {
+  schemaVersion: "1.0.0";
+  id: string;
+  coordinateSystem: "right-handed-y-up" | "right-handed-z-up" | "left-handed-y-up" | "left-handed-z-up";
+  units: "px" | "mm" | "cm" | "m" | "unitless";
+  projection: {
+    mode: "perspective" | "orthographic";
+    fieldOfView?: number;
+    orthographicScale?: number;
+    near?: number;
+    far?: number;
+  };
+  entities: SpatialEntity[];
+  metadata?: Record<string, unknown>;
+}
+
+export interface SpatialInteractionContract {
+  id: string;
+  trigger: Array<"pointer" | "touch" | "keyboard" | "controller" | "gaze" | "voice" | "hand-tracking" | "switch">;
+  action: "select" | "move" | "rotate" | "scale" | "orbit" | "pan" | "dolly" | "focus" | "snap" | "group" | "ungroup" | "scrub" | "play" | "pause" | "reset";
+  feedback: string[];
+  alternatives: string[];
+  accessibility: {
+    keyboardEquivalent: string;
+    nonSpatialEquivalent: string;
+    reducedMotion: string;
+    focusBehavior?: string;
+    announcement?: string;
+  };
+  constraints?: string[];
+  motion?: Record<string, unknown>;
+}
+
+function validVector3(value: unknown): value is SpatialVector3 {
+  return isRecord(value) &&
+    typeof value.x === "number" && Number.isFinite(value.x) &&
+    typeof value.y === "number" && Number.isFinite(value.y) &&
+    typeof value.z === "number" && Number.isFinite(value.z);
+}
+
+export function validateSpatialScene(input: unknown): ValidationResult {
+  const errors: string[] = [];
+  if (!isRecord(input)) return { valid: false, errors: ["Spatial scene must be an object."] };
+  for (const key of ["id", "coordinateSystem", "units"] as const) {
+    if (!isNonEmptyString(input[key])) errors.push(`${key} must be a non-empty string.`);
+  }
+  if (input.schemaVersion !== "1.0.0") errors.push("schemaVersion must be 1.0.0.");
+  if (!isRecord(input.projection)) {
+    errors.push("projection must be an object.");
+  } else {
+    if (!["perspective", "orthographic"].includes(String(input.projection.mode))) {
+      errors.push("projection.mode must be perspective or orthographic.");
+    }
+    if (input.projection.mode === "perspective" &&
+        typeof input.projection.fieldOfView === "number" &&
+        (input.projection.fieldOfView <= 0 || input.projection.fieldOfView >= 180)) {
+      errors.push("projection.fieldOfView must be greater than 0 and less than 180.");
+    }
+    if (input.projection.mode === "orthographic" &&
+        typeof input.projection.orthographicScale === "number" &&
+        input.projection.orthographicScale <= 0) {
+      errors.push("projection.orthographicScale must be positive.");
+    }
+    if (typeof input.projection.near === "number" &&
+        typeof input.projection.far === "number" &&
+        input.projection.far <= input.projection.near) {
+      errors.push("projection.far must be greater than projection.near.");
+    }
+  }
+  if (!Array.isArray(input.entities) || input.entities.length === 0) {
+    errors.push("entities must be a non-empty array.");
+  } else {
+    const ids = new Set<string>();
+    const parents: Array<{ id: string; parentId: unknown }> = [];
+    input.entities.forEach((raw, index) => {
+      if (!isRecord(raw)) {
+        errors.push(`entities[${index}] must be an object.`);
+        return;
+      }
+      if (!isNonEmptyString(raw.id)) errors.push(`entities[${index}].id must be non-empty.`);
+      else if (ids.has(raw.id)) errors.push(`entities[${index}].id must be unique.`);
+      else ids.add(raw.id);
+      if (!["object", "group", "anchor", "camera", "light", "annotation", "interaction"].includes(String(raw.role))) {
+        errors.push(`entities[${index}].role is invalid.`);
+      }
+      parents.push({ id: String(raw.id ?? ""), parentId: raw.parentId });
+      if (!isRecord(raw.transform)) {
+        errors.push(`entities[${index}].transform must be an object.`);
+      } else {
+        for (const field of ["position", "rotation", "scale", "pivot"] as const) {
+          if (!validVector3(raw.transform[field])) errors.push(`entities[${index}].transform.${field} must be a finite 3D vector.`);
+        }
+      }
+    });
+    for (const entity of parents) {
+      if (entity.parentId !== null && entity.parentId !== undefined &&
+          (typeof entity.parentId !== "string" || !ids.has(entity.parentId))) {
+        errors.push(`entities[${entity.id}].parentId must reference an entity in the scene or be null.`);
+      }
+      if (entity.parentId === entity.id) errors.push(`entities[${entity.id}] cannot parent itself.`);
+    }
+  }
+  return errors.length === 0 ? { valid: true, errors: [] } : { valid: false, errors };
+}
+
+export function validateSpatialInteraction(input: unknown): ValidationResult {
+  const errors: string[] = [];
+  if (!isRecord(input)) return { valid: false, errors: ["Spatial interaction must be an object."] };
+  if (!isNonEmptyString(input.id)) errors.push("id must be a non-empty string.");
+  const triggers = ["pointer", "touch", "keyboard", "controller", "gaze", "voice", "hand-tracking", "switch"];
+  if (!Array.isArray(input.trigger) || input.trigger.length === 0 ||
+      !input.trigger.every((value) => typeof value === "string" && triggers.includes(value))) {
+    errors.push("trigger must contain one or more supported input modalities.");
+  }
+  const actions = ["select", "move", "rotate", "scale", "orbit", "pan", "dolly", "focus", "snap", "group", "ungroup", "scrub", "play", "pause", "reset"];
+  if (typeof input.action !== "string" || !actions.includes(input.action)) errors.push("action is not supported.");
+  for (const key of ["feedback", "alternatives"] as const) {
+    if (!Array.isArray(input[key]) || input[key].length === 0 || !input[key].every(isNonEmptyString)) {
+      errors.push(`${key} must be a non-empty array of strings.`);
+    }
+  }
+  if (!isRecord(input.accessibility)) {
+    errors.push("accessibility must be an object.");
+  } else {
+    for (const key of ["keyboardEquivalent", "nonSpatialEquivalent", "reducedMotion"] as const) {
+      if (!isNonEmptyString(input.accessibility[key])) errors.push(`accessibility.${key} must be a non-empty string.`);
+    }
+  }
+  return errors.length === 0 ? { valid: true, errors: [] } : { valid: false, errors };
+}
