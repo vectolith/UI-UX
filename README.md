@@ -45,7 +45,8 @@ tools/                       Local specification validation
 - TypeScript contract types and structural validators.
 - Initial Web Component adapters for all twenty contracts.
 - Optional Card materials (solid, elevated, glass) with semantic tokens and opaque, reduced-transparency, and forced-colors fallbacks.
-- Independent native adapter requirements and conformance/release gates.\n- Experimental SwiftUI adapter with native Button, Card, Text Field, and Toggle components for Apple platforms.
+- Independent native adapter requirements and conformance/release gates.
+- Experimental SwiftUI adapter with native Button, Card, Text Field, and Toggle components for Apple platforms.
 - Button loading/disabled states and associated-form submit/reset behavior.
 - ElementInternals-based form participation hooks for Text Field, Checkbox, and Switch where supported.
 - A browser component lab covering actions, forms, materials, tabs, feedback, progress, and dialogs.
