@@ -1,0 +1,24 @@
+{
+  "$schema": "../schemas/component.schema.json",
+  "id": "tabs",
+  "name": "Tabs",
+  "version": "0.1.0",
+  "purpose": "Switch between peer content sections within the same context.",
+  "anatomy": ["tab-list", "tab", "tab-panel"],
+  "properties": [
+    { "name": "selected", "type": "string", "required": true, "description": "ID of the selected tab." },
+    { "name": "activation", "type": "enum", "default": "automatic", "description": "Whether focus or explicit activation selects a tab." },
+    { "name": "orientation", "type": "enum", "default": "horizontal", "description": "Tab-list orientation." }
+  ],
+  "variants": [{ "name": "orientation", "values": ["horizontal", "vertical"] }],
+  "states": ["selected", "unselected", "focused", "disabled"],
+  "behavior": ["Arrow keys move focus among enabled tabs.", "Home and End move to first and last enabled tabs.", "Automatic activation is appropriate only when panels appear without noticeable latency.", "Manual activation uses Enter or Space to select."],
+  "accessibility": {
+    "role": "tablist",
+    "keyboard": ["Arrow keys move between tabs.", "Home and End move to boundaries.", "Enter or Space activates in manual mode."],
+    "nameAndDescription": "Tab list has an accessible label; tabs and panels have reciprocal relationships.",
+    "stateAnnouncement": "Expose selected state and tab-panel relationships."
+  },
+  "motion": ["Panel changes must not delay access to content.", "Honor reduced motion."],
+  "tests": ["Arrow navigation skips disabled tabs.", "Selection and focus are distinct in manual mode.", "Tab and panel relationships are valid.", "Only selected panel is exposed."]
+}
