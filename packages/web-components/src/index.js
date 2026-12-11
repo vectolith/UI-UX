@@ -200,7 +200,10 @@ export class VlTabs extends HTMLElementBase {
     tabs.forEach((tab, i) => {
       tab.setAttribute("aria-selected", String(i === next));
       tab.tabIndex = i === next ? 0 : -1;
-      if (this._panels[i]) {\n        this._panels[i].setAttribute("aria-hidden", String(i !== next));\n        this._panels[i].hidden = i !== next;\n      }
+      if (this._panels[i]) {
+        this._panels[i].setAttribute("aria-hidden", String(i !== next));
+        this._panels[i].hidden = i !== next;
+      }
     });
     this.setAttribute("selected", String(next));
     emit(this, "vl-change", { selectedIndex: next });
@@ -304,15 +307,25 @@ export function defineVectolithElements(registry = globalThis.customElements) {
     ["vl-switch", VlSwitch],
     ["vl-tabs", VlTabs],
     ["vl-dialog", VlDialog],
-    ["vl-tooltip", VlTooltip]
+    ["vl-tooltip", VlTooltip],
+    ["vl-badge", VlBadge],
+    ["vl-progress", VlProgress],
+    ["vl-alert", VlAlert],
+    ["vl-toast", VlToast],
+    ["vl-accordion", VlAccordion],
+    ["vl-breadcrumbs", VlBreadcrumbs],
+    ["vl-pagination", VlPagination],
+    ["vl-card", VlCard],
+    ["vl-avatar", VlAvatar],
+    ["vl-separator", VlSeparator],
+    ["vl-radio-group", VlRadioGroup],
+    ["vl-select", VlSelect],
+    ["vl-slider", VlSlider]
   ];
   for (const [name, constructor] of elements) {
     if (!registry.get(name)) registry.define(name, constructor);
   }
 }
-
-if (globalThis.customElements) defineVectolithElements();
-
 
 /* Remaining foundational contracts: native semantic elements are preferred where possible. */
 class VlSimpleElement extends HTMLElementBase {
@@ -575,3 +588,6 @@ export class VlSlider extends VlSimpleElement {
   get value() { return Number(this._input?.value ?? this.getAttribute("value") ?? 0); }
   set value(value) { this.setAttribute("value", String(value)); }
 }
+
+
+if (globalThis.customElements) defineVectolithElements();
