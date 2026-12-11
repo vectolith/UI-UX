@@ -139,7 +139,7 @@ public struct VLBreadcrumbItem: Identifiable {
     }
 }
 
-public enum VLBreadcrumbSeparator { case slash, chevron }
+public enum VLBreadcrumbSeparator: Equatable { case slash, chevron }
 
 /// Hierarchical navigation trail; the current page is text, not a link.
 public struct VLBreadcrumbs: View {
