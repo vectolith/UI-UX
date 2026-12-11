@@ -9,7 +9,7 @@ This SwiftUI package is an independent renderer for the shared component contrac
 - `VLButton`: primary, secondary, tertiary, and destructive actions; loading and disabled states.
 - `VLCard`: solid, elevated, and optional system-material glass surfaces.
 - `VLTextField`: persistent label, description, and validation feedback.
-- `VLToggle`: native switch control with a bound Boolean state.
+- `VLToggle`: native switch control with a bound Boolean state.\n- `VLCheckbox`: native checkbox-style selection control with mixed-state presentation.\n- `VLProgress`: determinate and indeterminate progress.\n- `VLBadge`: compact semantic status label.\n- `VLAvatar`: initials fallback avatar; host supplies any loaded image.\n- `VLSeparator`: decorative or semantic divider.\n- `VLAlert`: persistent contextual message.
 
 ## Platforms
 

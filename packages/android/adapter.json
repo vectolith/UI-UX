@@ -31,7 +31,7 @@
   },
   "deviations": [
     "Glass is a tinted surface only; Compose adapter does not implement background blur.",
-    "Initial adapter includes Button, Card, Text Field, and Toggle only."
+    "Initial adapter includes Button, Card, Text Field, Toggle, Checkbox, Progress, Badge, Avatar, Separator, and Alert; advanced overlays and navigation controls remain outstanding."
   ],
   "verification": {
     "automated": "Gradle unit tests",

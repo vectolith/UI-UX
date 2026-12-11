@@ -9,7 +9,7 @@ The package implements shared component contracts with native Compose controls. 
 - `VLButton`: primary, secondary, tertiary, and destructive variants; disabled and loading states.
 - `VLCard`: solid, elevated, and optional tinted-glass surfaces.
 - `VLTextField`: controlled value, persistent label, supporting description, and validation feedback.
-- `VLToggle`: native switch with a merged row-level switch semantic.
+- `VLToggle`: native switch with a merged row-level switch semantic.\n- `VLCheckbox`: row-level checkbox semantics, optional mixed state, and supporting description.\n- `VLProgress`: bounded determinate and indeterminate progress.\n- `VLBadge`: compact semantic status label.\n- `VLAvatar`: initials fallback avatar; host supplies any loaded image.\n- `VLSeparator`: decorative or semantic divider.\n- `VLAlert`: persistent contextual message.
 
 ## Platform
 

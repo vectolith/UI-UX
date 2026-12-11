@@ -13,6 +13,14 @@ class VLContractTest {
     }
 
     @Test
+    fun badgeTonesCoverSharedContract() {
+        assertEquals(
+            setOf("Neutral", "Info", "Success", "Warning", "Danger"),
+            VLBadgeTone.entries.map { it.name }.toSet()
+        )
+    }
+
+    @Test
     fun cardMaterialsMatchSharedContract() {
         assertEquals(
             setOf("Solid", "Elevated", "Glass"),

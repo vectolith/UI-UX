@@ -26,7 +26,7 @@ This document records shipped repository artifacts separately from planned work.
 ## Known incomplete work
 
 - The Web Component adapter remains early-stage. Text field, checkbox, and switch declare form-associated custom element support with ElementInternals submission, reset, disabled, state-restore, and validity hooks. Static tests do not establish real browser form submission, constraint validation, autofill, or complete keyboard/assistive-technology behavior. Full component parity, browser compatibility, SSR/hydration, and comprehensive DOM/assistive-technology tests remain incomplete.
-- React, Vue, Svelte, Angular, Windows, Linux, game-engine, spatial-runtime, and embedded runtime adapters are not implemented. The Apple SwiftUI and Android Compose adapters are experimental and currently cover Button, Card, Text Field, and Toggle only. The Figma spatial studio is an editable design artifact, not a running 3D application.
+- React, Vue, Svelte, Angular, Windows, Linux, game-engine, spatial-runtime, and embedded runtime adapters are not implemented. The Apple SwiftUI and Android Compose adapters are experimental. Both currently implement Button, Card, Text Field, Toggle, Checkbox, Progress, Badge, Avatar, Separator, and Alert; advanced overlays and navigation components remain outstanding. The Figma spatial studio is an editable design artifact, not a running 3D application.
 - No complete live documentation site or interactive playground is implemented.
 - Visual regression, cross-browser, manual screen-reader, and end-to-end usability verification are incomplete.
 - Token values are provisional pending authoritative brand-token reconciliation.
@@ -51,7 +51,7 @@ A component or pattern is complete only when its contract, platform implementati
 ## Experimental Apple adapter
 
 - Added a Swift Package supporting iOS 17+, iPadOS 17+, macOS 14+, and visionOS 1+.
-- Implemented native SwiftUI Button, Card, Text Field, and Toggle components.
+- Implemented native SwiftUI Button, Card, Text Field, Toggle, Checkbox, Progress, Badge, Avatar, Separator, and Alert components.
 - Glass Card uses the host platform's ultra-thin material and falls back to an opaque surface when Reduce Transparency is enabled.
 - Button press animation respects Reduce Motion.
 - Added a machine-readable experimental adapter manifest and a macOS GitHub Actions test job.
@@ -61,7 +61,7 @@ A component or pattern is complete only when its contract, platform implementati
 ## Experimental Android adapter
 
 - Added an Android library package using Kotlin 2.1.20, Jetpack Compose, and Material 3.
-- Implemented native Compose Button, Card, Text Field, and Toggle components.
+- Implemented native Compose Button, Card, Text Field, Toggle, Checkbox, Progress, Badge, Avatar, Separator, and Alert components.
 - Button variants include primary, secondary, tertiary, and destructive treatments; loading suppresses repeated activation.
 - Card materials use semantic solid/elevated/glass roles. Glass is a restrained tint, not a claim of background blur, and accepts an explicit opaque reduced-transparency fallback.
 - Toggle exposes a row-level switch semantic and clears duplicate semantics from the nested visual Switch.
