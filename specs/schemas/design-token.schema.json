@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://vectolith.dev/schemas/design-token.schema.json",
+  "title": "Vectolith Design Token",
+  "type": "object",
+  "required": ["$schema", "name", "version", "tokens"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "name": { "const": "Vectolith" },
+    "version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$" },
+    "description": { "type": "string" },
+    "tokens": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "type": "object",
+        "required": ["type", "value"],
+        "properties": {
+          "type": { "enum": ["color", "dimension", "fontFamily", "fontWeight", "duration", "cubicBezier", "number", "shadow", "strokeStyle", "typography", "border"] },
+          "value": {},
+          "description": { "type": "string" },
+          "deprecated": { "type": "boolean" },
+          "deprecatedSince": { "type": "string" }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}
