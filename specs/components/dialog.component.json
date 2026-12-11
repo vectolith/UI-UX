@@ -1,0 +1,26 @@
+{
+  "$schema": "../schemas/component.schema.json",
+  "id": "dialog",
+  "name": "Dialog",
+  "version": "0.1.0",
+  "purpose": "Present a focused task or decision that requires attention without navigating away.",
+  "anatomy": ["overlay", "dialog", "header", "title", "description", "content", "actions", "close-control"],
+  "properties": [
+    { "name": "open", "type": "boolean", "required": true, "default": false, "description": "Whether the dialog is visible." },
+    { "name": "modal", "type": "boolean", "default": true, "description": "Whether background interaction is blocked." },
+    { "name": "labelledBy", "type": "string", "description": "ID of the visible dialog title." },
+    { "name": "describedBy", "type": "string", "description": "ID of the dialog description." }
+  ],
+  "variants": [{ "name": "size", "values": ["small", "medium", "large", "fullscreen"] }],
+  "states": ["closed", "opening", "open", "closing", "busy"],
+  "behavior": ["Move focus into the dialog when opened.", "Keep keyboard focus within a modal dialog.", "Escape closes only when dismissal is safe and permitted.", "Restore focus to the invoking control when closed.", "Do not discard unsaved work without an explicit safeguard."],
+  "accessibility": {
+    "role": "dialog",
+    "keyboard": ["Tab and Shift+Tab navigate within a modal dialog.", "Escape dismisses when dismissal is allowed.", "Focus returns to the invoking element."],
+    "nameAndDescription": "Reference a visible title and optional description.",
+    "stateAnnouncement": "Announce dialog entry and ensure background content is unavailable for modal dialogs.",
+    "notes": ["Use alertdialog only for time-sensitive interruptions requiring immediate attention."]
+  },
+  "motion": ["Use short opacity and transform transitions.", "Honor reduced motion."],
+  "tests": ["Focus enters on open.", "Focus is contained for modal dialogs.", "Focus returns on close.", "Accessible title is exposed.", "Background cannot be interacted with when modal."]
+}
