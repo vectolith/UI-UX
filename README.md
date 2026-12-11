@@ -60,7 +60,7 @@ Implemented:
 - Token and component JSON Schemas.
 - Initial semantic token document (values remain provisional pending final brand-source reconciliation).
 - Button, Text Field, Checkbox, Switch, Dialog, Tabs, Tooltip, Radio Group, Select, Slider, Progress, Alert, Toast, Accordion, Breadcrumbs, Pagination, Badge, Card, Avatar, and Separator contracts.
-- Application Shell, Command Palette, and Data Table experience patterns.
+- Application Shell, Command Palette, and Data Table experience patterns.\n- Spatial scene and interaction contracts with TypeScript validation.
 - TypeScript contract types and structural validation.
 - Token export to CSS custom properties and native interchange JSON.
 - Initial Web Component adapters for all 20 foundational component contracts; several are semantic shells and remain early-stage.
