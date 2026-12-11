@@ -5,6 +5,38 @@ const styles = `
   *, *::before, *::after { box-sizing: border-box; }
   button, input { font: inherit; }
   :focus-visible { outline: 2px solid var(--vl-color-focus, #8FB0FF); outline-offset: 2px; }
+  :host([material="elevated"]) article {
+    background: var(--vl-color-surface-elevated, #1B2330);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, .18);
+  }
+  :host([material="glass"]) article {
+    background: var(--vl-color-surface-glass, rgba(24, 32, 48, .92));
+    border: 1px solid var(--vl-color-border-glass, rgba(255, 255, 255, .18));
+    box-shadow: var(--vl-shadow-material-glass, 0 16px 48px rgba(0, 0, 0, .24));
+  }
+  @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    :host([material="glass"]) article {
+      -webkit-backdrop-filter: blur(var(--vl-dimension-material-blur, 18px)) saturate(140%);
+      backdrop-filter: blur(var(--vl-dimension-material-blur, 18px)) saturate(140%);
+    }
+  }
+  @media (prefers-reduced-transparency: reduce) {
+    :host([material="glass"]) article {
+      background: var(--vl-color-surface-elevated, #1B2330);
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+    }
+  }
+  @media (forced-colors: active) {
+    :host([material="glass"]) article {
+      background: Canvas;
+      color: CanvasText;
+      border: 1px solid CanvasText;
+      box-shadow: none;
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+    }
+  }
   button { min-height: 2.5rem; padding: .625rem 1rem; border: 1px solid var(--vl-color-border, #46546A); border-radius: var(--vl-radius-medium, 8px); color: inherit; background: var(--vl-color-surface, #141923); cursor: pointer; }
   button:disabled, input:disabled { opacity: .55; cursor: not-allowed; }
   button[data-variant="primary"] { color: #fff; background: var(--vl-color-accent-strong, #0033CC); border-color: transparent; }
@@ -525,12 +557,20 @@ export class VlPagination extends VlSimpleElement {
 }
 
 export class VlCard extends VlSimpleElement {
+  static observedAttributes = [...VlSimpleElement.observedAttributes, "material"];
   render() {
     if (!globalThis.document) return;
     const root = rootFor(this);
-    if (this._article) return;
+    const material = ["solid", "elevated", "glass"].includes(this.getAttribute("material"))
+      ? this.getAttribute("material")
+      : "solid";
+    if (this._article) {
+      this._article.dataset.material = material;
+      return;
+    }
     this._article = document.createElement("article");
     this._article.setAttribute("part", "card");
+    this._article.dataset.material = material;
     this._article.append(document.createElement("slot"));
     root.append(this._article);
   }

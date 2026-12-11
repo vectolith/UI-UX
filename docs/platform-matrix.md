@@ -19,3 +19,6 @@ This matrix distinguishes current implementation from intended adapter scope. A 
 | Embedded | Not implemented | Constrained rendering, input and memory budgets |
 
 Each adapter must document tested versions, supported input modalities, accessibility coverage, known deviations, performance budgets, and conformance results before being advertised as supported.
+
+
+Material support is a semantic capability, not a promise of pixel-identical rendering. Each adapter documents which native material APIs it uses, its opaque fallback, and how it honors reduced transparency, forced colors, and high-contrast settings. Web glass treatment is optional and progressively enhanced.

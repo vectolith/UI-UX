@@ -54,3 +54,18 @@ Research claims, usability findings, and design decisions should record evidence
 - Avoid gratuitous gradients, glass effects, glow, noise, and animation.
 - Preserve readable density for professional and technical workflows.
 - Keep the Vectolith identity consistent across products; product-specific content may vary without fragmenting the core design language.
+
+
+## Native material language
+
+Materials may communicate grouping, elevation, focus, and spatial context. They are optional treatments, not component semantics.
+
+- Prefer opaque surfaces by default. Use translucency only when it improves hierarchy or context.
+- Keep text, controls, focus indicators, and status content readable over every permitted background.
+- Provide an opaque fallback for unsupported browsers, reduced-transparency preferences, and constrained devices.
+- Respect system accessibility settings, including forced colors, increased contrast, and reduced motion.
+- Use platform-native material APIs in native adapters rather than attempting to reproduce browser blur pixel-for-pixel.
+- Treat blur, tint, vibrancy, and depth as implementation details behind semantic surface roles.
+- Never make glass, blur, parallax, or animation a prerequisite for understanding or completing a task.
+
+The system may learn from the clarity, hierarchy, and material restraint found in Apple platform design, while retaining its own visual identity, component contracts, and platform-neutral semantics.
