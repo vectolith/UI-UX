@@ -168,3 +168,28 @@ test("rejects cyclic spatial hierarchies and incomplete projection settings", as
   assert.ok(result.errors.some((error) => error.includes("parent cycle")));
   assert.ok(result.errors.some((error) => error.includes("fieldOfView")));
 });
+
+
+test("rejects unsupported coordinate systems, units, and clipping planes", async () => {
+  const { validateSpatialScene } = await import("../dist/index.js");
+  const vector = { x: 0, y: 0, z: 0 };
+  const result = validateSpatialScene({
+    schemaVersion: "1.0.0",
+    id: "invalid-scene",
+    coordinateSystem: "screen-ish",
+    units: "furlongs",
+    projection: { mode: "perspective", fieldOfView: 180, near: -1, far: 0 },
+    entities: [{
+      id: "root",
+      parentId: null,
+      role: "group",
+      transform: { position: vector, rotation: vector, scale: { x: 1, y: 1, z: 1 }, pivot: vector }
+    }]
+  });
+  assert.equal(result.valid, false);
+  assert.ok(result.errors.some((error) => error.includes("coordinateSystem")));
+  assert.ok(result.errors.some((error) => error.includes("units")));
+  assert.ok(result.errors.some((error) => error.includes("fieldOfView")));
+  assert.ok(result.errors.some((error) => error.includes("projection.near")));
+  assert.ok(result.errors.some((error) => error.includes("projection.far")));
+});
