@@ -1,108 +1,91 @@
-# Vectolith UI/UX
+# UI-UX
 
-A cross-platform UI/UX engineering system by Vectolith Labs.
+A standalone, component-only UI/UX framework by Vectolith Labs.
 
-Vectolith Library is the shared design language, UX methodology, machine-readable interface specification, reusable pattern system, and native implementation ecosystem for Vectolith products.
+UI-UX defines reusable interface components, design tokens, interaction contracts, accessibility behavior, and platform adapters. It is an independent framework—not an application, dashboard, product-specific interface, or shared runtime dependency of another Vectolith project. It can be adopted by any product or used on its own.
 
-It covers web, mobile, desktop, developer tools, AI and agent interfaces, cloud infrastructure, games, 3D and immersive experiences, and embedded interfaces. It is not React-only and does not prescribe a single language or rendering engine.
+The framework uses a web-native component foundation and independent native adapters. Components share semantic contracts and design foundations while each platform uses its own rendering, input, lifecycle, and accessibility APIs.
 
-## What is in this repository
+## Scope
 
-- **UX methodology:** discovery, research operations, information architecture, journeys, task flows, interaction design, evaluation and handoff.
-- **Design foundations:** semantic tokens, typography, color, spacing, shape, density and motion.
-- **Component and experience-pattern contracts:** machine-readable definitions for anatomy, properties, variants, states, accessibility, motion, failure modes and acceptance criteria.
-- **Platform guidance:** responsive/adaptive behavior, localization, web implementation and native platform adapter requirements.
-- **Reference implementation:** framework-neutral Web Components as the first web adapter.
-- **Dimensional and immersive capabilities:** optional 2.5D/3D scene and interaction contracts, Figma interaction primitives, perspective studies and TypeScript validators. 2D, 3D and hybrid representations are all supported; no product is required to use 3D.
-- **Tooling:** TypeScript contract validation and canonical token exporters.
+- **Component foundations:** semantic tokens for typography, color, spacing, shape, density, elevation, materials, and motion.
+- **Component contracts:** anatomy, properties, variants, states, events, accessibility, responsive behavior, motion, and acceptance tests.
+- **Web implementation:** framework-neutral Web Components as the first reference adapter.
+- **Native adapters:** independent implementations for Apple platforms, Android, Windows, macOS, Linux, and other targets.
+- **Component compositions:** optional recipes such as tabs, command palettes, and data tables. These are component compositions, not shipped applications or product-specific workflows.
+- **Design and verification:** Figma-authored visual assets, portable JSON/TypeScript contracts, automated tests, accessibility checks, and conformance evidence.
 
-## Creation environment and architecture
+## Architecture
 
-**Figma is the primary creation environment.** Visual systems, components, variants, variables, dimensional compositions, prototypes and motion are authored there. Portable JSON/TypeScript contracts describe semantics and behavior; native platform adapters implement those contracts. [Open the Vectolith Library Figma workspace](https://www.figma.com/design/UJi92DooJ0sdaUgNwBtw0I). See [Figma-first workflow](docs/figma-first-workflow.md), [immersive and dimensional interaction model](docs/spatial-interaction-model.md), and [dimensional rendering adapters](docs/dimensional-rendering-adapters.md).
+**Web components are the foundation, not the universal runtime.** The web adapter uses browser-native semantics. Desktop and mobile adapters implement the same contracts with platform-native technologies; they do not embed or depend on the web runtime.
 
-See:
-- [Architecture](docs/architecture.md)
-- [UX methodology](docs/ux-methodology.md)
-- [Design principles](docs/design-principles.md)
-- [Component authoring](docs/component-authoring.md)
-- [Accessibility](docs/accessibility.md)
-- [Responsive and adaptive design](docs/responsive-and-adaptive-design.md)
-- [Localization and content](docs/localization-and-content.md)
-- [Design QA](docs/design-qa.md)
-- [Governance](docs/governance.md)
-- [Platform coverage matrix](docs/platform-matrix.md)
-- [API and event contract](docs/api-contract.md)
-- [Implementation status](docs/implementation-status.md)
-- [Pattern library](docs/pattern-library.md)
-- [Research plan template](docs/ux-artifacts/research-plan.template.md)
-- [Journey map template](docs/ux-artifacts/journey-map.template.md)
-- [Usability test template](docs/ux-artifacts/usability-test.template.md)
-- [Interaction and motion](docs/interaction-and-motion.md)
-- [Contributing](CONTRIBUTING.md)
+Figma is the primary visual authoring environment. Portable specifications describe component semantics and behavior, while platform adapters implement them. See [Architecture](docs/architecture.md), [Figma-first workflow](docs/figma-first-workflow.md), and [Platform adapter contract](docs/platform-adapter-contract.md).
 
 ## Repository map
 
 ```text
-docs/                       UX, accessibility, design, platform and governance guides
+docs/                       Component, accessibility, design and platform guidance
 specs/schemas/              JSON Schemas for tokens and component contracts
 specs/tokens/               Canonical semantic token source
 specs/components/           Machine-readable component contracts
-specs/patterns/             Machine-readable experience-pattern contracts
-specs/spatial/              Optional dimensional scene, interaction and manipulation contracts
+specs/patterns/             Optional reusable component compositions
+specs/spatial/              Optional dimensional interaction contracts
 packages/core-spec/         TypeScript types and structural validators
 packages/tokens/            CSS and native interchange token exporters
 packages/web-components/    Framework-neutral web reference adapter
-examples/web/               Runnable browser example
+examples/web/               Runnable component lab
 tools/                       Local specification validation
 ```
 
-## Current implementation
+## Implemented
 
-Implemented:
-- Token and component JSON Schemas.
-- Initial semantic token document (values remain provisional pending final brand-source reconciliation).
-- Button, Text Field, Checkbox, Switch, Dialog, Tabs, Tooltip, Radio Group, Select, Slider, Progress, Alert, Toast, Accordion, Breadcrumbs, Pagination, Badge, Card, Avatar and Separator contracts.
-- Application Shell, Command Palette and Data Table experience patterns.
-- Optional dimensional scene, interaction and manipulation contracts, with TypeScript validation for scene, interaction and manipulation semantics.
-- Figma immersive interaction kit with ten reusable interaction sets (30 variants), four dimensional component sets (12 variants), native click-to-state prototypes, and editable 3D composition studies.
-- TypeScript contract types and structural validation.
-- Token export to CSS custom properties and native interchange JSON.
-- Initial Web Component adapters for all 20 foundational component contracts; several are semantic shells and remain early-stage.
-- Opt-in Card surface materials (solid, elevated, glass) with semantic tokens, opaque fallback, reduced-transparency handling, and forced-colors handling.
-- Platform adapter conformance contract defining independent native implementations, capability manifests, and release gates.
-- Browser example and documented event conventions.
-- UX, accessibility, responsive, localization, component authoring, QA, motion, governance, platform coverage and research artifact templates.
-- Dependency-free Python validation of JSON specifications and contracts.
-- Dependency-free local specification validation and Node-based package tests.
+- Canonical semantic token source, token schema, and CSS/native interchange exporters.
+- Twenty foundational component contracts: Button, Text Field, Checkbox, Switch, Dialog, Tabs, Tooltip, Radio Group, Select, Slider, Progress, Alert, Toast, Accordion, Breadcrumbs, Pagination, Badge, Card, Avatar, and Separator.
+- TypeScript contract types and structural validators.
+- Initial Web Component adapters for all twenty contracts.
+- Optional Card materials (solid, elevated, glass) with semantic tokens and opaque, reduced-transparency, and forced-colors fallbacks.
+- Independent native adapter requirements and conformance/release gates.
+- Button loading/disabled states and associated-form submit/reset behavior.
+- ElementInternals-based form participation hooks for Text Field, Checkbox, and Switch where supported.
+- A browser component lab covering actions, forms, materials, tabs, feedback, progress, and dialogs.
+- Figma component assets and optional dimensional interaction studies.
+- Component authoring, accessibility, localization, responsive behavior, motion, and QA guidance.
 
-Not yet complete:
-- Complete runtime coverage for all specified components and experience patterns.
-- Native iOS, Android, Windows, macOS, Linux, game-engine, 3D and embedded adapters.
-- Production-ready form-associated controls, full dialog/tab implementations, SSR/hydration strategy and browser compatibility matrix.
-- Automated visual regression, full accessibility automation and manual assistive-technology verification.
-- Package release/publishing, compatibility policy and finalized brand tokens.
-- Production-grade 3D rendering, scene editing and interaction runtime; Figma studies and portable contracts do not provide that runtime.
+## Not yet complete
 
-Figma is the creation environment and visual source of truth. Figma 3D studies and components are editable design assets, not proof that corresponding runtime adapters exist. A passing build does not establish WCAG conformance or usability.
+- Full browser-level verification of form submission, reset, validation, autofill, and fallback behavior.
+- Complete runtime parity and interaction coverage across all twenty web components.
+- Native SwiftUI/UIKit, Android Compose, Windows, macOS, Linux, and other platform adapters.
+- Visual regression, cross-browser, screen-reader, and end-to-end usability verification.
+- SSR/hydration strategy, package release/publishing, compatibility policy, and finalized token values.
 
-The initial experience-pattern schema and contracts define application shell, command palette and data table patterns. Research-plan, journey-map and usability-test templates provide repeatable UX artifacts.
+A component is not considered production-ready because its contract or custom element exists. Its runtime behavior, tests, accessibility, responsive behavior, examples, and documentation must agree.
 
 ## Development
 
-Each package contains its own scripts and local instructions. Run all configured local checks from the repository root (after installing TypeScript in the core package):
+Build canonical token exports:
 
 ```sh
-cd packages/core-spec && npm install
-cd ../..
-sh tools/verify-local.sh
+cd packages/tokens
+npm test
+npm run build
 ```
 
-For only the dependency-free contract check:
+Run Web Component contract tests:
+
+```sh
+cd packages/web-components
+npm test
+```
+
+Validate specifications:
 
 ```sh
 python3 tools/validate_specs.py
 ```
 
+To preview the browser example, build tokens first, then serve the repository root over HTTP and open `examples/web/basic.html`.
+
 ## Status
 
-Active implementation. Contracts and packages are versioned independently while the system is pre-1.0. Breaking contract changes must be documented and tested.
+Active development. UI-UX is standalone and component-first. Contracts and adapters are versioned independently while the framework is pre-1.0.
