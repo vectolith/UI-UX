@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vectolith Library — Web adapter example</title>
+  <link rel="stylesheet" href="../../packages/tokens/dist/tokens.css">
+  <script type="module" src="../../packages/web-components/src/index.js"></script>
+  <style>
+    body { margin: 0; padding: 2rem; color: var(--vl-color-text, #F2F5FA); background: var(--vl-color-canvas, #0B0D12); font: 1rem/1.5 Inter, system-ui, sans-serif; }
+    main { max-width: 48rem; margin: auto; display: grid; gap: 1.25rem; }
+    section { padding: 1.25rem; border: 1px solid var(--vl-color-border, #2B3545); border-radius: 12px; background: var(--vl-color-surface, #141923); }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Vectolith web adapter</h1>
+    <section>
+      <h2>Actions</h2>
+      <vl-button variant="primary">Save changes</vl-button>
+      <vl-button variant="danger">Delete draft</vl-button>
+    </section>
+    <section>
+      <h2>Form controls</h2>
+      <vl-text-field label="Project name" name="project" placeholder="Enter a project name" required></vl-text-field>
+      <p><vl-checkbox checked>Enable notifications</vl-checkbox></p>
+      <p><vl-switch>Automatic updates</vl-switch></p>
+    </section>
+    <section>
+      <h2>Tabs</h2>
+      <vl-tabs label="Project sections" selected="0">
+        <span data-tab>Overview</span>
+        <span data-tab>Activity</span>
+        <article data-panel><h3>Overview</h3><p>Project summary content.</p></article>
+        <article data-panel><h3>Activity</h3><p>Recent activity content.</p></article>
+      </vl-tabs>
+    </section>
+    <section>
+      <h2>Dialog</h2>
+      <vl-button id="open-dialog">Open dialog</vl-button>
+      <vl-dialog id="example-dialog" label="Example dialog" modal>
+        <h3>Confirm action</h3>
+        <p>This is a native dialog hosted by a Vectolith element.</p>
+        <vl-button id="close-dialog">Close</vl-button>
+      </vl-dialog>
+    </section>
+  </main>
+  <script type="module">
+    const dialog = document.querySelector("#example-dialog");
+    document.querySelector("#open-dialog").addEventListener("vl-activate", () => dialog.show());
+    document.querySelector("#close-dialog").addEventListener("vl-activate", () => dialog.close());
+  </script>
+</body>
+</html>
