@@ -35,7 +35,7 @@ packages/tokens/            CSS and native interchange token exporters
 packages/web-components/    Framework-neutral web reference adapter
 packages/apple/             Experimental native SwiftUI adapter (iOS/iPadOS/macOS/visionOS)
 packages/android/           Experimental Android Jetpack Compose adapter
-examples/web/               Runnable component lab
+examples/web/               Runnable component lab and visual showcase
 tools/                       Local specification validation
 ```
 
@@ -47,10 +47,10 @@ tools/                       Local specification validation
 - Initial Web Component adapters for all twenty contracts.
 - Optional Card materials (solid, elevated, glass) with semantic tokens and opaque, reduced-transparency, and forced-colors fallbacks.
 - Independent native adapter requirements and conformance/release gates.
-- Experimental SwiftUI and Android Compose adapters with native Button, Card, Text Field, and Toggle components.
+- Experimental SwiftUI and Android Compose adapters with initial implementations for all twenty foundational component contracts. Both adapters are incomplete and have not yet passed full platform conformance.
 - Button loading/disabled states and associated-form submit/reset behavior.
 - ElementInternals-based form participation hooks for Text Field, Checkbox, and Switch where supported.
-- A browser component lab covering actions, forms, materials, tabs, feedback, progress, and dialogs.
+- A browser component lab and a responsive visual showcase covering the foundational components, themes, materials, and interactive examples.
 - Figma component assets and optional dimensional interaction studies.
 - Component authoring, accessibility, localization, responsive behavior, motion, and QA guidance.
 
@@ -58,7 +58,7 @@ tools/                       Local specification validation
 
 - Full browser-level verification of form submission, reset, validation, autofill, and fallback behavior.
 - Complete runtime parity and interaction coverage across all twenty web components.
-- Complete Apple and Android platform coverage beyond their experimental component slices, plus Windows, Linux, and other platform adapters.
+- Native platform compilation and full Apple/Android conformance verification. Windows, Linux, and other platform adapters are not implemented.
 - Visual regression, cross-browser, screen-reader, and end-to-end usability verification.
 - SSR/hydration strategy, package release/publishing, compatibility policy, and finalized token values.
 
@@ -91,4 +91,4 @@ To preview the browser examples, build tokens first, then serve the repository r
 
 ## Status
 
-Active development. UI-UX is standalone and component-first. Contracts and adapters are versioned independently while the framework is pre-1.0.
+Active development. UI-UX is standalone and component-first. Contracts and adapters are versioned independently while the framework is pre-1.0. The native adapters are experimental; their presence does not imply verified compilation or production readiness.
