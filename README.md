@@ -82,7 +82,15 @@ The initial experience-pattern schema and contracts define application shell, co
 
 ## Development
 
-Each package contains its own scripts and local instructions. Run the dependency-free contract check from the repository root:
+Each package contains its own scripts and local instructions. Run all configured local checks from the repository root (after installing TypeScript in the core package):
+
+```sh
+cd packages/core-spec && npm install
+cd ../..
+sh tools/verify-local.sh
+```
+
+For only the dependency-free contract check:
 
 ```sh
 python3 tools/validate_specs.py
