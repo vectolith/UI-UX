@@ -89,6 +89,18 @@ def validate_spatial():
             projection = item.get("projection")
             if not isinstance(projection, dict) or projection.get("mode") not in {"perspective", "orthographic"}:
                 ERRORS.append(f"{path.relative_to(ROOT)}: invalid projection")
+            elif projection.get("mode") == "perspective":
+                fov = projection.get("fieldOfView")
+                if not isinstance(fov, (int, float)) or not 0 < fov < 180:
+                    ERRORS.append(f"{path.relative_to(ROOT)}: perspective fieldOfView must be between 0 and 180")
+            elif projection.get("mode") == "orthographic":
+                scale = projection.get("orthographicScale")
+                if not isinstance(scale, (int, float)) or scale <= 0:
+                    ERRORS.append(f"{path.relative_to(ROOT)}: orthographicScale must be positive")
+            if item.get("coordinateSystem") not in {"right-handed-y-up", "right-handed-z-up", "left-handed-y-up", "left-handed-z-up"}:
+                ERRORS.append(f"{path.relative_to(ROOT)}: unsupported coordinateSystem")
+            if item.get("units") not in {"px", "mm", "cm", "m", "unitless"}:
+                ERRORS.append(f"{path.relative_to(ROOT)}: unsupported units")
             entities = item.get("entities")
             if not isinstance(entities, list) or not entities:
                 ERRORS.append(f"{path.relative_to(ROOT)}: entities must be a non-empty array")
@@ -100,7 +112,9 @@ def validate_spatial():
                 if not isinstance(entity, dict):
                     ERRORS.append(f"{path.relative_to(ROOT)}: entity must be an object")
                     continue
-                if entity.get("parentId") is not None and entity.get("parentId") not in ids:
+                if "parentId" not in entity:
+                    ERRORS.append(f"{path.relative_to(ROOT)}: entity parentId is required (use null for a root)")
+                elif entity.get("parentId") is not None and entity.get("parentId") not in ids:
                     ERRORS.append(f"{path.relative_to(ROOT)}: entity parentId must reference an entity in this scene")
                 transform = entity.get("transform")
                 if not isinstance(transform, dict):
