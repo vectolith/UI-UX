@@ -312,3 +312,253 @@ export function defineVectolithElements(registry = globalThis.customElements) {
 }
 
 if (globalThis.customElements) defineVectolithElements();
+
+
+/* Remaining foundational contracts: native semantic elements are preferred where possible. */
+class VlSimpleElement extends HTMLElementBase {
+  static observedAttributes = ["variant", "label", "value", "max", "min", "disabled", "open", "current", "total", "src", "alt", "orientation"];
+  connectedCallback() { this.render(); }
+  attributeChangedCallback() { if (this.isConnected) this.render(); }
+  render() {}
+}
+
+export class VlBadge extends VlSimpleElement {
+  render() {
+    if (!globalThis.document) return;
+    const root = rootFor(this);
+    if (this._node) return;
+    this._node = document.createElement("span");
+    this._node.setAttribute("part", "badge");
+    this._node.dataset.variant = this.getAttribute("variant") || "neutral";
+    this._node.append(document.createElement("slot"));
+    root.append(this._node);
+  }
+}
+
+export class VlProgress extends VlSimpleElement {
+  render() {
+    if (!globalThis.document) return;
+    const root = rootFor(this);
+    if (this._node) {
+      this._node.max = Number(this.getAttribute("max") || 100);
+      this._node.value = this.hasAttribute("value") ? Number(this.getAttribute("value")) : null;
+      return;
+    }
+    this._node = document.createElement("progress");
+    this._node.setAttribute("part", "progress");
+    this._node.setAttribute("aria-label", this.getAttribute("label") || "Progress");
+    root.append(this._node);
+    this.render();
+  }
+}
+
+export class VlAlert extends VlSimpleElement {
+  render() {
+    if (!globalThis.document) return;
+    const root = rootFor(this);
+    if (this._node) return;
+    this._node = document.createElement("div");
+    this._node.setAttribute("part", "alert");
+    this._node.setAttribute("role", this.getAttribute("variant") === "error" ? "alert" : "status");
+    this._node.dataset.variant = this.getAttribute("variant") || "info";
+    this._node.append(document.createElement("slot"));
+    root.append(this._node);
+  }
+}
+
+export class VlToast extends VlSimpleElement {
+  render() {
+    if (!globalThis.document) return;
+    const root = rootFor(this);
+    if (this._node) return;
+    this._node = document.createElement("div");
+    this._node.setAttribute("part", "toast");
+    this._node.setAttribute("role", this.getAttribute("variant") === "error" ? "alert" : "status");
+    this._node.setAttribute("aria-live", this.getAttribute("variant") === "error" ? "assertive" : "polite");
+    this._node.append(document.createElement("slot"));
+    root.append(this._node);
+  }
+}
+
+export class VlAccordion extends VlSimpleElement {
+  render() {
+    if (!globalThis.document) return;
+    const root = rootFor(this);
+    if (this._details) return;
+    this._details = document.createElement("details");
+    this._details.open = this.hasAttribute("open");
+    const summary = document.createElement("summary");
+    summary.textContent = this.getAttribute("label") || "Details";
+    const content = document.createElement("div");
+    content.append(document.createElement("slot"));
+    this._details.append(summary, content);
+    this._details.addEventListener("toggle", () => {
+      this.toggleAttribute("open", this._details.open);
+      emit(this, "vl-toggle", { open: this._details.open });
+    });
+    root.append(this._details);
+  }
+}
+
+export class VlBreadcrumbs extends VlSimpleElement {
+  render() {
+    if (!globalThis.document) return;
+    const root = rootFor(this);
+    if (this._nav) return;
+    this._nav = document.createElement("nav");
+    this._nav.setAttribute("aria-label", this.getAttribute("label") || "Breadcrumb");
+    const list = document.createElement("ol");
+    list.append(document.createElement("slot"));
+    this._nav.append(list);
+    root.append(this._nav);
+  }
+}
+
+export class VlPagination extends VlSimpleElement {
+  render() {
+    if (!globalThis.document) return;
+    const root = rootFor(this);
+    if (this._nav) {
+      this._update();
+      return;
+    }
+    this._nav = document.createElement("nav");
+    this._nav.setAttribute("aria-label", this.getAttribute("label") || "Pagination");
+    this._list = document.createElement("div");
+    this._nav.append(this._list);
+    root.append(this._nav);
+    this._update();
+  }
+  _update() {
+    const total = Math.max(1, Number(this.getAttribute("total") || 1));
+    const current = Math.min(total, Math.max(1, Number(this.getAttribute("current") || 1)));
+    this._list.replaceChildren();
+    const add = (label, page, disabled, currentPage = false) => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.textContent = label;
+      button.disabled = disabled;
+      if (currentPage) button.setAttribute("aria-current", "page");
+      button.addEventListener("click", () => {
+        this.setAttribute("current", String(page));
+        emit(this, "vl-page-change", { page });
+      });
+      this._list.append(button);
+    };
+    add("Previous", current - 1, current === 1);
+    for (let page = 1; page <= total; page += 1) add(String(page), page, false, page === current);
+    add("Next", current + 1, current === total);
+  }
+}
+
+export class VlCard extends VlSimpleElement {
+  render() {
+    if (!globalThis.document) return;
+    const root = rootFor(this);
+    if (this._article) return;
+    this._article = document.createElement("article");
+    this._article.setAttribute("part", "card");
+    this._article.append(document.createElement("slot"));
+    root.append(this._article);
+  }
+}
+
+export class VlAvatar extends VlSimpleElement {
+  render() {
+    if (!globalThis.document) return;
+    const root = rootFor(this);
+    if (this._node) return;
+    this._node = document.createElement("span");
+    this._node.setAttribute("part", "avatar");
+    const src = this.getAttribute("src");
+    if (src) {
+      const img = document.createElement("img");
+      img.src = src;
+      img.alt = this.getAttribute("alt") || "";
+      this._node.append(img);
+    } else {
+      this._node.append(document.createElement("slot"));
+      this._node.setAttribute("aria-label", this.getAttribute("label") || "Avatar");
+    }
+    root.append(this._node);
+  }
+}
+
+export class VlSeparator extends VlSimpleElement {
+  render() {
+    if (!globalThis.document) return;
+    const root = rootFor(this);
+    if (this._node) return;
+    this._node = document.createElement("hr");
+    this._node.setAttribute("part", "separator");
+    this._node.setAttribute("aria-orientation", this.getAttribute("orientation") || "horizontal");
+    root.append(this._node);
+  }
+}
+
+export class VlRadioGroup extends VlSimpleElement {
+  render() {
+    if (!globalThis.document) return;
+    const root = rootFor(this);
+    if (this._fieldset) return;
+    this._fieldset = document.createElement("fieldset");
+    const legend = document.createElement("legend");
+    legend.textContent = this.getAttribute("label") || "Choose an option";
+    this._fieldset.append(legend);
+    this._slot = document.createElement("slot");
+    this._fieldset.append(this._slot);
+    root.append(this._fieldset);
+    this.addEventListener("change", (event) => {
+      const target = event.target;
+      if (target instanceof HTMLInputElement && target.type === "radio") emit(this, "vl-change", { value: target.value });
+    });
+  }
+}
+
+export class VlSelect extends VlSimpleElement {
+  render() {
+    if (!globalThis.document) return;
+    const root = rootFor(this);
+    if (this._select) return;
+    this._label = document.createElement("label");
+    const text = document.createElement("span");
+    text.textContent = this.getAttribute("label") || "";
+    this._select = document.createElement("select");
+    this._select.disabled = this.hasAttribute("disabled");
+    this._select.append(document.createElement("slot"));
+    this._label.append(text, this._select);
+    this._select.addEventListener("change", () => emit(this, "vl-change", { value: this._select.value }));
+    root.append(this._label);
+  }
+  get value() { return this._select?.value ?? ""; }
+  set value(value) { if (this._select) this._select.value = String(value); }
+}
+
+export class VlSlider extends VlSimpleElement {
+  render() {
+    if (!globalThis.document) return;
+    const root = rootFor(this);
+    if (this._input) {
+      this._sync();
+      return;
+    }
+    this._label = document.createElement("label");
+    const text = document.createElement("span");
+    text.textContent = this.getAttribute("label") || "Value";
+    this._input = document.createElement("input");
+    this._input.type = "range";
+    this._input.addEventListener("input", () => emit(this, "vl-input", { value: Number(this._input.value) }));
+    this._input.addEventListener("change", () => emit(this, "vl-change", { value: Number(this._input.value) }));
+    this._label.append(text, this._input);
+    root.append(this._label);
+    this._sync();
+  }
+  _sync() {
+    this._input.min = this.getAttribute("min") || "0";
+    this._input.max = this.getAttribute("max") || "100";
+    this._input.value = this.getAttribute("value") || this._input.min;
+    this._input.disabled = this.hasAttribute("disabled");
+  }
+  get value() { return Number(this._input?.value ?? this.getAttribute("value") ?? 0); }
+  set value(value) { this.setAttribute("value", String(value)); }
+}
