@@ -2,118 +2,92 @@
 
 A cross-platform UI/UX engineering system by Vectolith Labs.
 
-Vectolith UI/UX is the canonical home for the Vectolith design language, user-experience methodology, interface specifications, reusable patterns, accessibility requirements, motion principles, and native platform implementations.
+Vectolith Library is the shared design language, UX methodology, machine-readable interface specification, reusable pattern system, and native implementation ecosystem for Vectolith products.
 
-It is intended to support web, mobile, desktop, developer tools, AI systems, cloud infrastructure, games, spatial computing, and embedded interfaces. It is not tied to one framework, programming language, or rendering engine.
+It covers web, mobile, desktop, developer tools, AI and agent interfaces, cloud infrastructure, games, spatial computing, and embedded interfaces. It is not React-only and does not prescribe a single language or rendering engine.
 
-## Project identity
+## What is in this repository
 
-- **Repository:** `vectolith/UI-UX`
-- **Design system:** Vectolith Library
-- **Maintainer:** Vectolith Labs
-- **Status:** Foundation and specification phase
+- **UX methodology:** discovery, research operations, information architecture, journeys, task flows, interaction design, evaluation, and handoff.
+- **Design foundations:** semantic tokens, typography, color, spacing, shape, density, and motion.
+- **Component contracts:** machine-readable definitions for anatomy, properties, variants, states, accessibility, motion, and tests.
+- **Platform guidance:** responsive/adaptive behavior, localization, web implementation, and native platform adapter requirements.
+- **Reference implementation:** framework-neutral Web Components as the first web adapter.
+- **Tooling:** TypeScript contract validation and canonical token exporters.
 
-## Scope
+## Architecture
 
-This repository covers the complete UI/UX discipline, not only a component collection.
+The canonical source of truth is the framework-independent specification and token data. Platform packages are adapters, not authorities over the design language. Native implementations should use idiomatic platform APIs while preserving the specified user-facing behavior.
 
-### User experience
-- Product discovery, user research, personas, and evidence synthesis
-- Information architecture, navigation models, and content structure
-- User journeys, task flows, onboarding, and recovery paths
-- Interaction models, feedback, error prevention, and usability evaluation
+See:
+- [Architecture](docs/architecture.md)
+- [UX methodology](docs/ux-methodology.md)
+- [Design principles](docs/design-principles.md)
+- [Component authoring](docs/component-authoring.md)
+- [Accessibility](docs/accessibility.md)
+- [Responsive and adaptive design](docs/responsive-and-adaptive-design.md)
+- [Localization and content](docs/localization-and-content.md)
+- [Design QA](docs/design-qa.md)
+- [Interaction and motion](docs/interaction-and-motion.md)
+- [Contributing](CONTRIBUTING.md)
 
-### User interface
-- Design foundations, semantic tokens, typography, color, layout, and density
-- Responsive, adaptive, and platform-aware interface rules
-- Components, patterns, templates, and complex application surfaces
-- Data visualization, command interfaces, dashboards, and operational tooling
-
-### Interaction, motion, and spatial design
-- Interaction states, transitions, gestures, and microinteractions
-- Motion choreography, timing, easing, and reduced-motion behavior
-- 3D, spatial, immersive, and environment-aware interface patterns
-- Particle systems, procedural visuals, and performance budgets
-
-### Design engineering
-- Framework-independent component and behavior specifications
-- Native platform adapters rather than forced cross-language translations
-- Design tokens and machine-readable design contracts
-- Documentation, examples, conformance tests, and visual regression
-- Versioning, migration guidance, contribution rules, and release governance
-
-### Accessibility and inclusive design
-- Keyboard and alternative-input operation
-- Screen-reader semantics and assistive-technology support
-- Contrast, focus visibility, text scaling, and localization
-- Reduced motion and user-controlled sensory effects
-- WCAG-aligned acceptance criteria
-
-## Architecture principles
-
-1. **One design language.** Products share Vectolith identity and foundational design rules.
-2. **Platform-native execution.** Shared specifications define intent and behavior; platform adapters use idiomatic APIs.
-3. **Framework independence.** No framework is the canonical source of truth.
-4. **Accessibility by default.** Accessibility is part of each component and flow contract.
-5. **Behavior is specified.** Components define states, transitions, validation, keyboard behavior, and failure modes—not just appearance.
-6. **Measurable quality.** Changes should be validated through automated checks, visual review, and usability evidence.
-7. **Progressive implementation.** Specifications and documentation precede broad adapter coverage.
-
-## Planned repository layout
+## Repository map
 
 ```text
-.
-├── README.md
-├── CONTRIBUTING.md
-├── LICENSE
-├── docs/
-│   ├── architecture.md
-│   ├── design-principles.md
-│   ├── accessibility.md
-│   ├── interaction-and-motion.md
-│   ├── ux-methodology.md
-│   └── platform-guides/
-├── design/
-│   ├── foundations/
-│   ├── components/
-│   ├── patterns/
-│   ├── templates/
-│   └── spatial/
-├── specs/
-│   ├── tokens/
-│   ├── components/
-│   ├── patterns/
-│   └── schemas/
-├── packages/
-│   ├── core-spec/
-│   ├── tokens/
-│   └── adapters/
-├── examples/
-├── tests/
-│   ├── conformance/
-│   ├── accessibility/
-│   └── visual/
-└── tooling/
+docs/                       UX, accessibility, design, platform and governance guides
+specs/schemas/              JSON Schemas for tokens and component contracts
+specs/tokens/               Canonical semantic token source
+specs/components/           Machine-readable component contracts
+packages/core-spec/         TypeScript types and structural validators
+packages/tokens/            CSS and native interchange token exporters
+packages/web-components/    Framework-neutral web reference adapter
+.github/workflows/          Automated validation
 ```
 
-The layout is a target structure. Directories will be introduced with their first maintained files; empty placeholder directories are intentionally not committed.
+## Current implementation
 
-## Delivery phases
+Implemented:
+- Token and component JSON Schemas.
+- Initial semantic token document (values remain provisional pending final brand-source reconciliation).
+- Button, Text Field, Checkbox, Switch, Dialog, Tabs, and Tooltip contracts.
+- TypeScript contract types and structural validation.
+- Token export to CSS custom properties and native interchange JSON.
+- Initial `vl-button` Web Component reference implementation.
+- UX, accessibility, responsive, localization, component authoring, QA, motion, and platform guidance.
+- GitHub Actions checks for the core spec package, token exporter, and web component package.
 
-1. **Foundation:** identity, principles, terminology, architecture, and governance.
-2. **UX and interaction specifications:** research methods, journeys, flows, states, and interaction contracts.
-3. **Design foundations:** semantic tokens, typography, color, layout, responsive behavior, and themes.
-4. **Core pattern library:** components, composition patterns, templates, and documentation.
-5. **Conformance and accessibility:** schemas, automated checks, keyboard and assistive-technology behavior, and visual validation.
-6. **Native adapters:** web first, followed by mobile, desktop, spatial, and embedded targets.
-7. **Release engineering:** package boundaries, compatibility policy, versioning, migration, and publishing.
+Not yet complete:
+- Full component and pattern coverage.
+- Native iOS, Android, Windows, macOS, Linux, game-engine, spatial, and embedded adapters.
+- Production-ready form-associated controls, full dialog/tab implementations, SSR/hydration strategy, and browser compatibility matrix.
+- Automated visual regression, full accessibility automation and manual assistive-technology verification.
+- Package release/publishing, compatibility policy, and finalized brand tokens.
 
-## Current implementation status
+Figma designs are design references, not proof that corresponding runtime components or platform adapters exist. A passing build does not establish WCAG conformance or usability.
 
-This repository is at the beginning of its software implementation. The existing Figma work is a design reference and specification source; it must not be mistaken for a completed runtime, production-ready package, or verified platform adapter.
+## Development
 
-No framework or language is declared universally mandatory. Initial implementation choices will be recorded as explicit decisions with rationale and alternatives.
+Each package contains its own scripts and local instructions. The token pipeline is run from `packages/tokens`:
 
-## Contributing
+```sh
+npm run build
+npm test
+```
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) for the contribution model and quality expectations.
+The web component package uses Node's built-in test runner:
+
+```sh
+npm test
+```
+
+The core specification package requires Node 20+ and TypeScript:
+
+```sh
+npm install
+npm run typecheck
+npm test
+```
+
+## Status
+
+Active implementation. Contracts and packages are versioned independently while the system is pre-1.0. Breaking contract changes must be documented and tested.
