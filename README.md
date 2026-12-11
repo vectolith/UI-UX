@@ -76,7 +76,7 @@ Not yet complete:
 - Automated visual regression, full accessibility automation and manual assistive-technology verification.
 - Package release/publishing, compatibility policy, and finalized brand tokens.
 
-Figma designs are design references, not proof that corresponding runtime components or platform adapters exist. A passing build does not establish WCAG conformance or usability.
+Figma is the creation environment and visual source of truth. Figma spatial studies and components are editable design assets, not proof that corresponding runtime adapters exist. A passing build does not establish WCAG conformance or usability.
 
 The initial experience-pattern schema and contracts define application shell, command palette, and data table patterns. Research-plan, journey-map, and usability-test templates provide repeatable UX artifacts.
 
