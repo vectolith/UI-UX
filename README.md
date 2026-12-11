@@ -13,7 +13,7 @@ It covers web, mobile, desktop, developer tools, AI and agent interfaces, cloud 
 - **Component and experience-pattern contracts:** machine-readable definitions for anatomy, properties, variants, states, accessibility, motion, failure modes, and acceptance criteria.
 - **Platform guidance:** responsive/adaptive behavior, localization, web implementation, and native platform adapter requirements.
 - **Reference implementation:** framework-neutral Web Components as the first web adapter.
-- **Tooling:** TypeScript contract validation and canonical token exporters.
+- **Spatial system:** editable Figma spatial studio, reusable spatial interaction primitives, portable scene and interaction schemas, and TypeScript validators.\n- **Tooling:** TypeScript contract validation and canonical token exporters.
 
 ## Creation environment and architecture
 
