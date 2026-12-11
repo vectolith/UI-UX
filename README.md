@@ -28,6 +28,11 @@ See:
 - [Responsive and adaptive design](docs/responsive-and-adaptive-design.md)
 - [Localization and content](docs/localization-and-content.md)
 - [Design QA](docs/design-qa.md)
+- [Governance](docs/governance.md)
+- [Platform coverage matrix](docs/platform-matrix.md)
+- [API and event contract](docs/api-contract.md)
+- [Implementation status](docs/implementation-status.md)
+- [Pattern library](docs/pattern-library.md)
 - [Research plan template](docs/ux-artifacts/research-plan.template.md)
 - [Journey map template](docs/ux-artifacts/journey-map.template.md)
 - [Usability test template](docs/ux-artifacts/usability-test.template.md)
@@ -47,6 +52,8 @@ specs/patterns/             Machine-readable experience-pattern contracts
 packages/core-spec/         TypeScript types and structural validators
 packages/tokens/            CSS and native interchange token exporters
 packages/web-components/    Framework-neutral web reference adapter
+examples/web/               Runnable browser example
+tools/                      Specification validation tooling
 .github/workflows/          Automated validation
 ```
 
@@ -59,7 +66,8 @@ Implemented:
 - Application Shell, Command Palette, and Data Table experience patterns.
 - TypeScript contract types and structural validation.
 - Token export to CSS custom properties and native interchange JSON.
-- Initial `vl-button` Web Component reference implementation.
+- Initial Web Component adapters for button, text field, checkbox, switch, tabs, dialog, and tooltip.
+- Browser example and documented event conventions.
 - UX, accessibility, responsive, localization, component authoring, QA, motion, governance, platform coverage, and research artifact templates.
 - Dependency-free Python validation of JSON specifications and contracts.
 - GitHub Actions checks for the core spec package, token exporter, and web component package.
