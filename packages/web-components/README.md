@@ -1,6 +1,6 @@
 # @vectolith/web-components
 
-Framework-neutral Web Component reference adapter for Vectolith Library.
+Framework-neutral Web Component reference adapter for Vectolith Library. All 20 foundational custom elements are now registered by the package entry point; registration is idempotent and covered by Node tests.
 
 ## Elements
 
@@ -41,7 +41,7 @@ Framework-neutral Web Component reference adapter for Vectolith Library.
 
 ## Events
 
-Events are composed custom events prefixed with `vl-`. The initial event surface includes:
+Events are composed custom events prefixed with `vl-`. The current event surface includes:
 
 - `vl-activate`: button, with `originalEvent`.
 - `vl-input` and `vl-change`: text field, with `value`.
@@ -55,7 +55,7 @@ Events are composed custom events prefixed with `vl-`. The initial event surface
 
 ## Local development
 
-Run the dependency-free constructor and registration tests:
+Run the dependency-free constructor and registration tests (including complete 20-element registration and idempotency):
 
 ```sh
 npm test
