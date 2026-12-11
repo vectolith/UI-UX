@@ -62,3 +62,24 @@ test("dialog observes modality and accessible naming contracts", () => {
     assert.ok(elements.VlDialog.observedAttributes.includes(name), name);
   }
 });
+
+
+test("text field, checkbox, and switch declare form association", () => {
+  assert.equal(elements.VlTextField.formAssociated, true);
+  assert.equal(elements.VlCheckbox.formAssociated, true);
+  assert.equal(elements.VlSwitch.formAssociated, true);
+});
+
+test("form-associated controls expose reset, disabled, and state restore callbacks", () => {
+  for (const Constructor of [elements.VlTextField, elements.VlCheckbox, elements.VlSwitch]) {
+    for (const method of ["formDisabledCallback", "formResetCallback", "formStateRestoreCallback"]) {
+      assert.equal(typeof Constructor.prototype[method], "function", method);
+    }
+  }
+});
+
+test("text field exposes custom validity and browser validation methods", () => {
+  for (const method of ["checkValidity", "reportValidity", "setCustomValidity"]) {
+    assert.equal(typeof elements.VlTextField.prototype[method], "function", method);
+  }
+});

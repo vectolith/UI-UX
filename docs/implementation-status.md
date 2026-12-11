@@ -24,7 +24,7 @@ This document records shipped repository artifacts separately from planned work.
 
 ## Known incomplete work
 
-- The Web Component adapter remains early-stage. Recent improvements add loading and native input semantics, but registration and static contract tests do not establish rendered browser behavior, native form association, or complete keyboard/assistive-technology behavior. Form association, robust state synchronization, full component parity, browser compatibility, SSR/hydration, and comprehensive DOM/assistive-technology tests are not complete.
+- The Web Component adapter remains early-stage. Text field, checkbox, and switch declare form-associated custom element support with ElementInternals submission, reset, disabled, state-restore, and validity hooks. Static tests do not establish real browser form submission, constraint validation, autofill, or complete keyboard/assistive-technology behavior. Full component parity, browser compatibility, SSR/hydration, and comprehensive DOM/assistive-technology tests remain incomplete.
 - No React, Vue, Svelte, Angular, iOS, Android, desktop, game-engine, spatial-runtime, or embedded runtime adapters are implemented. The new Figma spatial studio is an editable design artifact, not a running 3D application.
 - No complete live documentation site or interactive playground is implemented.
 - Visual regression, cross-browser, manual screen-reader, and end-to-end usability verification are incomplete.

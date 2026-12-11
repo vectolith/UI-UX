@@ -70,7 +70,7 @@ python3 tools/validate_specs.py
 
 ## Maturity and limitations
 
-This is an early reference adapter, not a production-complete design system. Several elements currently provide semantic shells around native controls rather than full parity with every contract. Form association, robust controlled-state synchronization, complete keyboard behavior, browser compatibility policy, SSR/hydration, and exhaustive DOM and assistive-technology tests remain incomplete.
+This is an early reference adapter, not a production-complete design system. Several elements currently provide semantic shells around native controls rather than full parity with every contract. Native form association is implemented for text fields, checkboxes, and switches through form-associated custom elements where ElementInternals is supported. Browser-level form submission, reset, constraint-validation, autofill, and assistive-technology verification are still required. Robust controlled-state synchronization, complete keyboard behavior, browser compatibility policy, SSR/hydration, and exhaustive DOM and assistive-technology tests remain incomplete.
 
 Text fields now forward common native constraint and input-assistance attributes (`pattern`, `min`, `max`, length limits, `autocomplete`, and `inputmode`). Checkbox and switch descriptions are associated with their native controls. Dialogs are modal by default; set `modal="false"` or `non-modal` for a non-modal dialog. Use native HTML form controls where native form submission, constraint validation, autofill, reset, and accessibility behavior are required. Do not assume an element is production-ready solely because it registers successfully. Provide accessible names and descriptions, and do not communicate status through color alone.
 
@@ -78,3 +78,8 @@ Text fields now forward common native constraint and input-assistance attributes
 ## Surface materials
 
 `vl-card` accepts `material="solid"` (default), `material="elevated"`, or `material="glass"`. Glass is opt-in progressive enhancement: it uses generated semantic tokens, falls back to an opaque surface when backdrop filtering is unavailable, and disables blur for reduced-transparency and forced-colors modes. Import the generated token stylesheet when using token-based styling. Native adapters should use platform materials rather than copying this CSS treatment.
+
+
+## Native form participation
+
+`vl-text-field`, `vl-checkbox`, and `vl-switch` declare form-associated custom element support. In browsers that implement `ElementInternals`, they participate in form submission and expose reset, disabled, state-restore, and constraint-validation callbacks. Text fields accept `default-value`; checkbox and switch accept `default-checked` for reset state. Browser-level integration tests remain required, and older browsers without form-associated custom elements need a documented fallback.

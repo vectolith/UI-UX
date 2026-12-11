@@ -106,12 +106,18 @@ class VlSimpleElement extends HTMLElementBase {
 }
 
 export class VlTextField extends HTMLElementBase {
-  static observedAttributes = ["disabled", "required", "readonly", "type", "value", "placeholder", "name", "label", "description", "invalid", "error-message", "inputmode", "autocomplete", "pattern", "min", "max", "minlength", "maxlength"];
+  static formAssociated = true;
+  static observedAttributes = ["disabled", "required", "readonly", "type", "value", "default-value", "placeholder", "name", "label", "description", "invalid", "error-message", "inputmode", "autocomplete", "pattern", "min", "max", "minlength", "maxlength"];
+  constructor() {
+    super();
+    this._value = undefined;
+    try { this._internals = this.attachInternals?.() ?? null; } catch { this._internals = null; }
+  }
   connectedCallback() {
     if (!globalThis.document || this._input) return;
     const root = rootFor(this);
+    this._value ??= this.getAttribute("value") ?? this.getAttribute("default-value") ?? "";
     this._label = document.createElement("label");
-    this._label.textContent = this.getAttribute("label") || "";
     this._input = document.createElement("input");
     this._input.id = "control";
     this._label.htmlFor = this._input.id;
@@ -119,12 +125,24 @@ export class VlTextField extends HTMLElementBase {
     this._description.id = "description";
     this._error = document.createElement("div");
     this._error.id = "error";
-    this._input.addEventListener("input", () => emit(this, "vl-input", { value: this._input.value }));
-    this._input.addEventListener("change", () => emit(this, "vl-change", { value: this._input.value }));
+    this._input.addEventListener("input", () => {
+      this._value = this._input.value;
+      this._syncFormValue();
+      this._syncValidity();
+      emit(this, "vl-input", { value: this._input.value });
+    });
+    this._input.addEventListener("change", () => {
+      this._value = this._input.value;
+      this._syncFormValue();
+      emit(this, "vl-change", { value: this._input.value });
+    });
     root.append(this._label, this._input, this._description, this._error);
     this._sync();
   }
-  attributeChangedCallback() { this._sync(); }
+  attributeChangedCallback(name) {
+    if (name === "value" && this._input) this._value = this.getAttribute("value") ?? "";
+    this._sync();
+  }
   _sync() {
     if (!this._input) return;
     this._input.type = this.getAttribute("type") || "text";
@@ -132,14 +150,14 @@ export class VlTextField extends HTMLElementBase {
     this._input.required = this.hasAttribute("required");
     this._input.readOnly = this.hasAttribute("readonly");
     this._input.placeholder = this.getAttribute("placeholder") || "";
-    this._input.name = this.getAttribute("name") || "";
     this._input.inputMode = this.getAttribute("inputmode") || "";
     this._input.autocomplete = this.getAttribute("autocomplete") || "off";
     for (const attribute of ["pattern", "min", "max", "minlength", "maxlength"]) {
       if (this.hasAttribute(attribute)) this._input.setAttribute(attribute, this.getAttribute(attribute));
       else this._input.removeAttribute(attribute);
     }
-    if (this.hasAttribute("value") && this._input.value !== this.getAttribute("value")) this._input.value = this.getAttribute("value");
+    const value = this._value ?? this.getAttribute("value") ?? this.getAttribute("default-value") ?? "";
+    if (this._input.value !== value) this._input.value = value;
     this._label.textContent = this.getAttribute("label") || "";
     this._label.hidden = !this._label.textContent;
     const description = this.getAttribute("description") || "";
@@ -154,12 +172,44 @@ export class VlTextField extends HTMLElementBase {
     const describedBy = [description && "description", error && "error"].filter(Boolean).join(" ");
     if (describedBy) this._input.setAttribute("aria-describedby", describedBy);
     else this._input.removeAttribute("aria-describedby");
+    this._syncFormValue();
+    this._syncValidity();
   }
-  get value() { return this._input?.value ?? this.getAttribute("value") ?? ""; }
-  set value(value) { const next = String(value); if (this._input) this._input.value = next; this.setAttribute("value", next); }
+  _syncFormValue() { this._internals?.setFormValue?.(this.value, this.value); }
+  _syncValidity() {
+    if (!this._internals || !this._input) return;
+    const flags = {};
+    for (const key of ["valueMissing", "typeMismatch", "patternMismatch", "tooLong", "tooShort", "rangeUnderflow", "rangeOverflow", "stepMismatch", "badInput"]) {
+      if (this._input.validity?.[key]) flags[key] = true;
+    }
+    const error = this.getAttribute("error-message") || "";
+    if (this.hasAttribute("invalid") || error) flags.customError = true;
+    if (Object.keys(flags).length) this._internals.setValidity(flags, error || this._input.validationMessage || "Enter a valid value.", this._input);
+    else this._internals.setValidity({});
+  }
+  get value() { return this._input?.value ?? this._value ?? this.getAttribute("value") ?? ""; }
+  set value(value) {
+    this._value = String(value);
+    if (this._input) this._input.value = this._value;
+    this._syncFormValue();
+    this._syncValidity();
+  }
+  formDisabledCallback(disabled) { if (this._input) this._input.disabled = disabled || this.hasAttribute("disabled"); }
+  formResetCallback() { this.value = this.getAttribute("default-value") ?? this.getAttribute("value") ?? ""; }
+  formStateRestoreCallback(state) { if (typeof state === "string") this.value = state; }
+  checkValidity() { return this._internals?.checkValidity?.() ?? this._input?.checkValidity?.() ?? true; }
+  reportValidity() { return this._internals?.reportValidity?.() ?? this._input?.reportValidity?.() ?? true; }
+  setCustomValidity(message) { this._input?.setCustomValidity(message); this._syncValidity(); }
   focus(options) { this._input?.focus(options); }
-}export class VlCheckbox extends HTMLElementBase {
-  static observedAttributes = ["checked", "disabled", "required", "name", "value", "indeterminate", "description"];
+}
+
+export class VlCheckbox extends HTMLElementBase {
+  static formAssociated = true;
+  static observedAttributes = ["checked", "default-checked", "disabled", "required", "name", "value", "indeterminate", "description"];
+  constructor() {
+    super();
+    try { this._internals = this.attachInternals?.() ?? null; } catch { this._internals = null; }
+  }
   connectedCallback() {
     if (!globalThis.document || this._input) return;
     const root = rootFor(this);
@@ -175,6 +225,7 @@ export class VlTextField extends HTMLElementBase {
     root.append(this._label, this._description);
     this._input.addEventListener("change", () => {
       this.toggleAttribute("checked", this._input.checked);
+      this._syncFormValue();
       emit(this, "vl-change", { checked: this._input.checked });
     });
     this._sync();
@@ -186,7 +237,7 @@ export class VlTextField extends HTMLElementBase {
     this._input.indeterminate = this.hasAttribute("indeterminate");
     this._input.disabled = this.hasAttribute("disabled");
     this._input.required = this.hasAttribute("required");
-    this._input.name = this.getAttribute("name") || "";
+    this._input.name = "";
     this._input.value = this.getAttribute("value") || "on";
     this._input.setAttribute("aria-checked", this._input.indeterminate ? "mixed" : String(this._input.checked));
     const description = this.getAttribute("description") || "";
@@ -194,14 +245,33 @@ export class VlTextField extends HTMLElementBase {
     this._description.hidden = !description;
     if (description) this._input.setAttribute("aria-describedby", "description");
     else this._input.removeAttribute("aria-describedby");
+    this._syncFormValue();
   }
+  _syncFormValue() {
+    const checked = this._input?.checked ?? this.hasAttribute("checked");
+    this._internals?.setFormValue?.(checked ? (this.getAttribute("value") || "on") : null, checked ? "checked" : "unchecked");
+    if (this._internals) {
+      if (this.hasAttribute("required") && !checked) this._internals.setValidity({ valueMissing: true }, "Select this option.", this._input);
+      else this._internals.setValidity({});
+    }
+  }
+  formDisabledCallback(disabled) { if (this._input) this._input.disabled = disabled || this.hasAttribute("disabled"); }
+  formResetCallback() { this.checked = this.hasAttribute("default-checked"); this.indeterminate = false; }
+  formStateRestoreCallback(state) { this.checked = state === "checked"; }
   get checked() { return this._input?.checked ?? this.hasAttribute("checked"); }
   set checked(value) { this.toggleAttribute("checked", Boolean(value)); }
   get indeterminate() { return this._input?.indeterminate ?? this.hasAttribute("indeterminate"); }
   set indeterminate(value) { this.toggleAttribute("indeterminate", Boolean(value)); }
   focus(options) { this._input?.focus(options); }
-}export class VlSwitch extends HTMLElementBase {
-  static observedAttributes = ["checked", "disabled", "required", "name", "description"];
+}
+
+export class VlSwitch extends HTMLElementBase {
+  static formAssociated = true;
+  static observedAttributes = ["checked", "default-checked", "disabled", "required", "name", "description", "value"];
+  constructor() {
+    super();
+    try { this._internals = this.attachInternals?.() ?? null; } catch { this._internals = null; }
+  }
   connectedCallback() {
     if (!globalThis.document || this._input) return;
     const root = rootFor(this);
@@ -218,6 +288,7 @@ export class VlTextField extends HTMLElementBase {
     root.append(this._label, this._description);
     this._input.addEventListener("change", () => {
       this.toggleAttribute("checked", this._input.checked);
+      this._syncFormValue();
       emit(this, "vl-change", { checked: this._input.checked });
     });
     this._sync();
@@ -228,13 +299,25 @@ export class VlTextField extends HTMLElementBase {
     this._input.checked = this.hasAttribute("checked");
     this._input.disabled = this.hasAttribute("disabled");
     this._input.required = this.hasAttribute("required");
-    this._input.name = this.getAttribute("name") || "";
+    this._input.name = "";
     const description = this.getAttribute("description") || "";
     this._description.textContent = description;
     this._description.hidden = !description;
     if (description) this._input.setAttribute("aria-describedby", "description");
     else this._input.removeAttribute("aria-describedby");
+    this._syncFormValue();
   }
+  _syncFormValue() {
+    const checked = this._input?.checked ?? this.hasAttribute("checked");
+    this._internals?.setFormValue?.(checked ? (this.getAttribute("value") || "on") : null, checked ? "checked" : "unchecked");
+    if (this._internals) {
+      if (this.hasAttribute("required") && !checked) this._internals.setValidity({ valueMissing: true }, "Enable this setting to continue.", this._input);
+      else this._internals.setValidity({});
+    }
+  }
+  formDisabledCallback(disabled) { if (this._input) this._input.disabled = disabled || this.hasAttribute("disabled"); }
+  formResetCallback() { this.checked = this.hasAttribute("default-checked"); }
+  formStateRestoreCallback(state) { this.checked = state === "checked"; }
   get checked() { return this._input?.checked ?? this.hasAttribute("checked"); }
   set checked(value) { this.toggleAttribute("checked", Boolean(value)); }
   focus(options) { this._input?.focus(options); }
