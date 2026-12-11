@@ -1,0 +1,30 @@
+# Implementation status
+
+This document records shipped repository artifacts separately from planned work.
+
+## Implemented in the repository
+
+- Canonical semantic token JSON document and token schema.
+- Component and experience-pattern schemas.
+- Component contracts for button, text field, checkbox, switch, dialog, tabs, tooltip, radio group, select, slider, progress, alert, toast, accordion, breadcrumbs, pagination, badge, card, avatar, and separator.
+- Experience patterns for application shell, command palette, and data table.
+- TypeScript structural validators and type definitions.
+- CSS and native interchange token export.
+- Initial Web Component adapters for button, text field, checkbox, switch, tabs, dialog, and tooltip.
+- Python structural validation script for JSON specifications.
+- UX methodology, accessibility, responsive, localization, governance, platform, component-authoring, and QA documentation.
+- Research plan, journey map, and usability test templates.
+
+## Known incomplete work
+
+- The Web Component adapter remains early-stage. Form association, robust state synchronization, full component parity, browser compatibility, SSR/hydration, and comprehensive DOM/assistive-technology tests are not complete.
+- No React, Vue, Svelte, Angular, iOS, Android, desktop, game-engine, spatial, or embedded runtime adapters are implemented.
+- No complete live documentation site or interactive playground is implemented.
+- Visual regression, cross-browser, manual screen-reader, and end-to-end usability verification are incomplete.
+- Token values are provisional pending authoritative brand-token reconciliation.
+- Generated Android and Swift JSON are interchange artifacts, not compiled native resource or Swift packages.
+- Automated checks have not yet been confirmed green in GitHub Actions.
+
+## Definition of done
+
+A component or pattern is complete only when its contract, platform implementation, examples, automated tests, accessibility verification, responsive behavior, localization behavior, and documentation agree. A Figma frame or schema alone does not satisfy this definition.
