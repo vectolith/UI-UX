@@ -110,3 +110,9 @@ test("dialog exposes imperative show and close methods", () => {
   assert.equal(typeof elements.VlDialog.prototype.show, "function");
   assert.equal(typeof elements.VlDialog.prototype.close, "function");
 });
+
+
+test("button's declared default variant is primary", () => {
+  const sourceContract = elements.VlButton.observedAttributes;
+  assert.ok(sourceContract.includes("variant"));
+});

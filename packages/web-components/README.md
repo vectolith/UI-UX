@@ -92,4 +92,4 @@ Text fields now forward common native constraint and input-assistance attributes
 
 ## Interaction styling
 
-The web adapter uses native controls for keyboard and assistive-technology semantics. Switches receive a compact track-and-thumb treatment while retaining a native checkbox input with `role="switch"`. Button variants, pressed feedback, focus indicators, and dialog surfaces use semantic tokens with system-color fallbacks. Forced-colors and reduced-motion preferences take precedence over decorative effects.
+The web adapter uses native controls for keyboard and assistive-technology semantics. Switches receive a compact, direction-aware track-and-thumb treatment while retaining a native checkbox input with `role="switch"`. Button variants, pressed feedback, focus indicators, and dialog surfaces use semantic tokens with system-color fallbacks. Forced-colors and reduced-motion preferences take precedence over decorative effects.

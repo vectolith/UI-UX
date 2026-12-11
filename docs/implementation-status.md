@@ -39,7 +39,8 @@ A component or pattern is complete only when its contract, platform implementati
 
 ## Web adapter implementation update
 
-- Button styling now includes a distinct tertiary treatment, pressed feedback, and token-driven sizing.
+- Button styling now includes a distinct tertiary treatment, pressed feedback, token-driven sizing, and the contract-defined primary default.
+- Switch thumb positioning uses logical inline coordinates and adapts to right-to-left layouts.
 - Switches retain native checkbox semantics and now have a dedicated track/thumb treatment with focus and forced-colors behavior.
 - Dialog surfaces have a constrained responsive width, bounded height, visible boundary, and backdrop treatment.
 - Checkbox and switch initialize their live state from `default-checked` when no explicit `checked` attribute is present; form reset returns to that default.

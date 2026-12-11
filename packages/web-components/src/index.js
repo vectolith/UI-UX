@@ -74,13 +74,13 @@ const styles = `
     border-radius: 50%;
     background: var(--vl-color-text, #F2F5FA);
     box-shadow: 0 1px 2px rgba(0, 0, 0, .24);
-    transition: transform var(--vl-motion-duration-fast, 120ms) ease;
+    transition: inset-inline-start var(--vl-motion-duration-fast, 120ms) ease;
   }
   input[type="checkbox"][role="switch"]:checked {
     background: var(--vl-color-accent, #4D7CFF);
     border-color: var(--vl-color-accent, #4D7CFF);
   }
-  input[type="checkbox"][role="switch"]:checked::before { transform: translateX(1.15rem); background: #fff; }
+  input[type="checkbox"][role="switch"]:checked::before { inset-inline-start: 1.35rem; background: #fff; }
   input[type="checkbox"][role="switch"]:disabled { opacity: .55; cursor: not-allowed; }
   input[type="checkbox"][role="switch"]:focus-visible { outline: 2px solid var(--vl-color-focus, #8FB0FF); outline-offset: 3px; }
   dialog {
@@ -159,7 +159,7 @@ export class VlButton extends HTMLElementBase {
     this._button.type = ["button", "submit", "reset"].includes(this.getAttribute("type")) ? this.getAttribute("type") : "button";
     this._button.setAttribute("aria-busy", String(loading));
     this._button.dataset.loading = String(loading);
-    this._button.dataset.variant = ["primary", "secondary", "tertiary", "danger"].includes(this.getAttribute("variant")) ? this.getAttribute("variant") : "secondary";
+    this._button.dataset.variant = ["primary", "secondary", "tertiary", "danger"].includes(this.getAttribute("variant")) ? this.getAttribute("variant") : "primary";
     this._button.dataset.size = ["small", "medium", "large"].includes(this.getAttribute("size")) ? this.getAttribute("size") : "medium";
     const accessibleName = this.getAttribute("aria-label");
     if (accessibleName) this._button.setAttribute("aria-label", accessibleName);
