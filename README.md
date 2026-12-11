@@ -96,14 +96,6 @@ For only the dependency-free contract check:
 python3 tools/validate_specs.py
 ```
 
-Run package checks from each package directory. Node.js 20 or newer is required; the core package also installs TypeScript 5.8.3:
-
-```sh
-cd packages/core-spec && npm install && npm run typecheck && npm test
-cd ../tokens && npm run build && npm test
-cd ../web-components && npm test
-```
-
 ## Status
 
 Active implementation. Contracts and packages are versioned independently while the system is pre-1.0. Breaking contract changes must be documented and tested.
