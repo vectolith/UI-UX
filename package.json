@@ -8,11 +8,13 @@
   },
   "scripts": {
     "validate:specs": "python3 tools/validate_specs.py",
+    "install:core": "npm --prefix packages/core-spec install --no-audit --no-fund",
     "typecheck:core": "npm --prefix packages/core-spec run typecheck",
     "test:core": "npm --prefix packages/core-spec test",
     "test:tokens": "npm --prefix packages/tokens test",
     "build:tokens": "npm --prefix packages/tokens run build",
     "test:web": "npm --prefix packages/web-components test",
-    "verify": "npm run validate:specs && npm run test:core && npm run test:tokens && npm run build:tokens && npm run test:web"
+    "verify": "npm run validate:specs && npm run install:core && npm run test:core && npm run test:tokens && npm run build:tokens && npm run test:web",
+    "test": "npm run verify"
   }
 }
