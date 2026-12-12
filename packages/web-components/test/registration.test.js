@@ -25,13 +25,21 @@ const expected = [
   "vl-slider"
 ];
 
+// Tag names carry the `vl-` prefix, and so do the constructors: `vl-button` is
+// exported as `VlButton`, which is what src/index.test.mjs and the registration
+// table below both assume. Dropping the prefix here (yielding `Button`) made this
+// suite fail against a correct package.
+const exportNameFor = (name) =>
+  "Vl" +
+  name
+    .split("-")
+    .slice(1)
+    .map((part) => part[0].toUpperCase() + part.slice(1))
+    .join("");
+
 test("exports every foundational contract constructor", () => {
   for (const name of expected) {
-    const exportName = name
-      .split("-")
-      .slice(1)
-      .map((part) => part[0].toUpperCase() + part.slice(1))
-      .join("");
+    const exportName = exportNameFor(name);
     assert.equal(typeof elements[exportName], "function", `missing export ${exportName}`);
   }
 });
@@ -50,6 +58,7 @@ test("registers all foundational custom elements", () => {
   assert.deepEqual([...definitions.keys()], expected);
   for (const [name, constructor] of definitions) {
     assert.equal(typeof constructor, "function", `${name} constructor must be callable`);
+    assert.equal(constructor, elements[exportNameFor(name)], `${name} must register its exported class`);
   }
 });
 

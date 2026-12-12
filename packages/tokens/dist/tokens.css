@@ -1,0 +1,48 @@
+/* Generated from specs/tokens/core.tokens.json. Do not edit by hand. */
+:root {
+  --vl-color-canvas: #0B0D12;
+  --vl-color-surface: #141923;
+  --vl-color-surface-elevated: #1B2330;
+  --vl-color-border: #2B3545;
+  --vl-color-border-strong: #46546A;
+  --vl-color-text: #F2F5FA;
+  --vl-color-text-muted: #A4AFBF;
+  --vl-color-text-subtle: #758196;
+  --vl-color-accent: #4D7CFF;
+  --vl-color-accent-strong: #0033CC;
+  --vl-color-focus: #8FB0FF;
+  --vl-color-success: #39B980;
+  --vl-color-warning: #E8B45B;
+  --vl-color-danger: #F06B72;
+  --vl-space-0: 0px;
+  --vl-space-1: 4px;
+  --vl-space-2: 8px;
+  --vl-space-3: 12px;
+  --vl-space-4: 16px;
+  --vl-space-5: 20px;
+  --vl-space-6: 24px;
+  --vl-space-8: 32px;
+  --vl-space-10: 40px;
+  --vl-space-12: 48px;
+  --vl-radius-none: 0px;
+  --vl-radius-small: 4px;
+  --vl-radius-medium: 8px;
+  --vl-radius-large: 12px;
+  --vl-radius-pill: 999px;
+  --vl-font-family-interface: Inter, system-ui, sans-serif;
+  --vl-font-family-display: "Space Grotesk", Inter, sans-serif;
+  --vl-font-family-code: "JetBrains Mono", monospace;
+  --vl-font-weight-regular: 400;
+  --vl-font-weight-medium: 500;
+  --vl-font-weight-semibold: 600;
+  --vl-motion-duration-fast: 120ms;
+  --vl-motion-duration-normal: 180ms;
+  --vl-motion-duration-slow: 260ms;
+  --vl-motion-easing-standard: cubic-bezier(0.2, 0, 0, 1);
+  --vl-motion-easing-exit: cubic-bezier(0.4, 0, 1, 1);
+  --vl-color-surface-glass: rgba(24, 32, 48, 0.68);
+  --vl-color-border-glass: rgba(255, 255, 255, 0.18);
+  --vl-shadow-material-glass: 0 16px 48px rgba(0, 0, 0, 0.24);
+  --vl-dimension-material-blur: 18px;
+  --vl-number-material-opacity: 0.72;
+}

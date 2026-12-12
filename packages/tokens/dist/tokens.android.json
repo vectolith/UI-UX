@@ -1,0 +1,205 @@
+{
+  "resources": {
+    "color_canvas": {
+      "type": "color",
+      "value": "#0B0D12"
+    },
+    "color_surface": {
+      "type": "color",
+      "value": "#141923"
+    },
+    "color_surface_elevated": {
+      "type": "color",
+      "value": "#1B2330"
+    },
+    "color_border": {
+      "type": "color",
+      "value": "#2B3545"
+    },
+    "color_border_strong": {
+      "type": "color",
+      "value": "#46546A"
+    },
+    "color_text": {
+      "type": "color",
+      "value": "#F2F5FA"
+    },
+    "color_text_muted": {
+      "type": "color",
+      "value": "#A4AFBF"
+    },
+    "color_text_subtle": {
+      "type": "color",
+      "value": "#758196"
+    },
+    "color_accent": {
+      "type": "color",
+      "value": "#4D7CFF"
+    },
+    "color_accent_strong": {
+      "type": "color",
+      "value": "#0033CC"
+    },
+    "color_focus": {
+      "type": "color",
+      "value": "#8FB0FF"
+    },
+    "color_success": {
+      "type": "color",
+      "value": "#39B980"
+    },
+    "color_warning": {
+      "type": "color",
+      "value": "#E8B45B"
+    },
+    "color_danger": {
+      "type": "color",
+      "value": "#F06B72"
+    },
+    "space_0": {
+      "type": "dimension",
+      "value": "0px"
+    },
+    "space_1": {
+      "type": "dimension",
+      "value": "4px"
+    },
+    "space_2": {
+      "type": "dimension",
+      "value": "8px"
+    },
+    "space_3": {
+      "type": "dimension",
+      "value": "12px"
+    },
+    "space_4": {
+      "type": "dimension",
+      "value": "16px"
+    },
+    "space_5": {
+      "type": "dimension",
+      "value": "20px"
+    },
+    "space_6": {
+      "type": "dimension",
+      "value": "24px"
+    },
+    "space_8": {
+      "type": "dimension",
+      "value": "32px"
+    },
+    "space_10": {
+      "type": "dimension",
+      "value": "40px"
+    },
+    "space_12": {
+      "type": "dimension",
+      "value": "48px"
+    },
+    "radius_none": {
+      "type": "dimension",
+      "value": "0px"
+    },
+    "radius_small": {
+      "type": "dimension",
+      "value": "4px"
+    },
+    "radius_medium": {
+      "type": "dimension",
+      "value": "8px"
+    },
+    "radius_large": {
+      "type": "dimension",
+      "value": "12px"
+    },
+    "radius_pill": {
+      "type": "dimension",
+      "value": "999px"
+    },
+    "font_family_interface": {
+      "type": "fontFamily",
+      "value": [
+        "Inter",
+        "system-ui",
+        "sans-serif"
+      ]
+    },
+    "font_family_display": {
+      "type": "fontFamily",
+      "value": [
+        "Space Grotesk",
+        "Inter",
+        "sans-serif"
+      ]
+    },
+    "font_family_code": {
+      "type": "fontFamily",
+      "value": [
+        "JetBrains Mono",
+        "monospace"
+      ]
+    },
+    "font_weight_regular": {
+      "type": "fontWeight",
+      "value": 400
+    },
+    "font_weight_medium": {
+      "type": "fontWeight",
+      "value": 500
+    },
+    "font_weight_semibold": {
+      "type": "fontWeight",
+      "value": 600
+    },
+    "motion_duration_fast": {
+      "type": "duration",
+      "value": "120ms"
+    },
+    "motion_duration_normal": {
+      "type": "duration",
+      "value": "180ms"
+    },
+    "motion_duration_slow": {
+      "type": "duration",
+      "value": "260ms"
+    },
+    "motion_easing_standard": {
+      "type": "cubicBezier",
+      "value": [
+        0.2,
+        0,
+        0,
+        1
+      ]
+    },
+    "motion_easing_exit": {
+      "type": "cubicBezier",
+      "value": [
+        0.4,
+        0,
+        1,
+        1
+      ]
+    },
+    "color_surface_glass": {
+      "type": "color",
+      "value": "rgba(24, 32, 48, 0.68)"
+    },
+    "color_border_glass": {
+      "type": "color",
+      "value": "rgba(255, 255, 255, 0.18)"
+    },
+    "shadow_material_glass": {
+      "type": "shadow",
+      "value": "0 16px 48px rgba(0, 0, 0, 0.24)"
+    },
+    "dimension_material_blur": {
+      "type": "dimension",
+      "value": "18px"
+    },
+    "number_material_opacity": {
+      "type": "number",
+      "value": 0.72
+    }
+  }
+}
