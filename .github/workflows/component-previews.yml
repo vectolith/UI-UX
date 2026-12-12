@@ -1,0 +1,42 @@
+name: Capture component previews
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - "assets/components/*.png"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: component-preview-capture
+  cancel-in-progress: true
+
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - run: node packages/tokens/src/build.mjs
+      - run: npm install --no-save playwright
+      - run: npx playwright install --with-deps chromium
+      - run: node tools/capture-component-previews.mjs
+      - name: Commit rendered previews
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/components/*.png
+          if git diff --cached --quiet; then
+            echo "No preview changes."
+          else
+            git commit -m "Refresh live component preview screenshots"
+            git push
+          fi
