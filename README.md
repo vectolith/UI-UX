@@ -2,6 +2,11 @@
 
 A standalone, component-only UI/UX framework by Vectolith Labs.
 
+
+![VECTOLITH UI-UX component gallery](assets/component-gallery.svg)
+
+*Visual overview of the component system. The [interactive component showcase](examples/web/showcase.html) lets you try the controls, switch themes, filter components, and inspect markup.*
+
 UI-UX defines reusable interface components, design tokens, interaction contracts, accessibility behavior, and platform adapters. It is an independent framework—not an application, dashboard, product-specific interface, or shared runtime dependency of another Vectolith project. It can be adopted by any product or used on its own.
 
 The framework uses a web-native component foundation and independent native adapters. Components share semantic contracts and design foundations while each platform uses its own rendering, input, lifecycle, and accessibility APIs.
