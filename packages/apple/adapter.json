@@ -30,11 +30,14 @@
     "nativeMaterials": true,
     "formAssociation": false,
     "serverRendering": false,
-    "adaptiveLayout": true
+    "adaptiveLayout": true,
+    "nativeGlassEffect": true,
+    "themed": true
   },
   "deviations": [
-    "All 20 foundational contracts now have an initial SwiftUI component implementation. Native control behavior follows Apple platform conventions; Toast focus pausing, advanced overlays, and full navigation relationships still require conformance work.",
-    "Card glass material uses the platform's ultra-thin material; appearance varies by OS and context."
+    "All 20 foundational contracts have a SwiftUI renderer built on native controls (Button, TextField, Toggle, Picker, Slider, ProgressView, DisclosureGroup, TabView, sheet). Native behavior follows Apple platform conventions; Toast focus pausing, advanced overlays and full navigation relationships still need conformance work.",
+    "Card and Toast glass use Apple's glass effect on iOS 26, macOS 26 and visionOS 26, and the system material on earlier versions. Both fall back to an opaque themed surface when accessibilityReduceTransparency or accessibilityContrast requires it.",
+    "The default theme is Carbon Glass (obsidian canvas, mint accent, 22pt large radius, 24pt glass blur, aurora stops). VLTheme.core keeps the earlier blue palette and is opt-in."
   ],
   "verification": {
     "automated": "Swift package unit tests",
@@ -42,11 +45,21 @@
     "conformanceSuite": "partial",
     "lastVerified": null,
     "knownGaps": [
+      "The package has not been compiled in CI: the UI-UX workflows cannot start (GitHub Actions billing) and SwiftUI needs a macOS runner. Treat the Swift sources as reviewed but uncompiled until a macOS build runs.",
       "No UI automation yet",
       "VoiceOver and Switch Control review pending",
       "Dialog dismissal policy, navigation relationships, menus, and advanced controls need further conformance work",
       "Tooltip placement follows platform conventions; manual focus, keyboard, and VoiceOver checks remain pending",
       "Toast pauses on pointer hover; keyboard-focus pause and VoiceOver announcement timing require UI verification"
     ]
+  },
+  "themes": {
+    "default": "carbonGlass",
+    "available": [
+      "carbonGlass",
+      "core"
+    ],
+    "application": "apply with the .vlTheme(_:) modifier; components read the theme from the SwiftUI environment",
+    "tokenSource": "specs/tokens/carbon-glass.tokens.json"
   }
 }

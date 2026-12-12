@@ -41,6 +41,7 @@ public struct VLChoiceOption: Identifiable, Hashable {
 
 /// Native single-choice picker. The operating system supplies radio/selection semantics and keyboard behavior.
 public struct VLRadioGroup: View {
+    @Environment(\.vlTheme) private var theme
     private let title: String
     private let description: String?
     private let options: [VLChoiceOption]
@@ -67,8 +68,9 @@ public struct VLRadioGroup: View {
                         .disabled(option.isDisabled)
                 }
             }
+            .tint(theme.accent)
             if let description, !description.isEmpty {
-                Text(description).font(.footnote).foregroundStyle(.secondary)
+                Text(description).font(.footnote).foregroundStyle(theme.textMuted)
             }
         }
     }
@@ -76,6 +78,7 @@ public struct VLRadioGroup: View {
 
 /// Native menu-style select. Use for finite option sets; searchable large lists need a dedicated picker flow.
 public struct VLSelect: View {
+    @Environment(\.vlTheme) private var theme
     private let title: String
     private let options: [VLChoiceOption]
     private let placeholder: String?
@@ -116,12 +119,13 @@ public struct VLSelect: View {
                 }
             }
             .pickerStyle(.menu)
+            .tint(theme.accent)
             .disabled(isDisabled)
             .accessibilityHint(error ?? description ?? (isRequired ? "Required" : ""))
             if let error, !error.isEmpty {
-                Text(error).font(.footnote).foregroundStyle(.red)
+                Text(error).font(.footnote).foregroundStyle(theme.danger)
             } else if let description, !description.isEmpty {
-                Text(description).font(.footnote).foregroundStyle(.secondary)
+                Text(description).font(.footnote).foregroundStyle(theme.textMuted)
             }
         }
     }
@@ -129,6 +133,7 @@ public struct VLSelect: View {
 
 /// Native bounded slider. Invalid ranges and non-positive steps are normalized defensively.
 public struct VLSlider: View {
+    @Environment(\.vlTheme) private var theme
     private let title: String
     private let range: ClosedRange<Double>
     private let step: Double
@@ -160,9 +165,10 @@ public struct VLSlider: View {
             HStack {
                 Text(title)
                 Spacer()
-                Text(valueDescription(value)).foregroundStyle(.secondary).monospacedDigit()
+                Text(valueDescription(value)).foregroundStyle(theme.textMuted).monospacedDigit()
             }
             Slider(value: $value, in: range, step: step)
+                .tint(theme.accent)
                 .accessibilityLabel(Text(title))
                 .accessibilityValue(Text(valueDescription(value)))
         }

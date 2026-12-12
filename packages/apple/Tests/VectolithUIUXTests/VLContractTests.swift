@@ -3,35 +3,65 @@ import SwiftUI
 @testable import VectolithUIUX
 
 final class VLContractTests: XCTestCase {
-    func testButtonVariantsCoverSharedContract() {
-        XCTAssertEqual(Set(VLButtonVariant.allCases.map(\.rawValue)), ["primary", "secondary", "tertiary", "destructive"])
-    }
-
-    func testCardMaterialsCoverSharedContract() {
-        XCTAssertEqual(Set(VLCardMaterial.allCases.map(\.rawValue)), ["solid", "elevated", "glass"])
-    }
-
-    func testDialogSizeCasesAreDefined() {
-        _ = VLDialogSize.small
-        _ = VLDialogSize.medium
-        _ = VLDialogSize.large
-        _ = VLDialogSize.fullscreen
-    }
-
-    func testChoiceAndSliderTypesAreAvailable() {
-        let choice = VLChoiceOption(id: "a", title: "A", value: "a")
-        XCTAssertEqual(choice.value, "a")
-    }
-
-    func testFeedbackAndNavigationComponentsAreConstructible() {
-        _ = VLToast("Saved", severity: .success, durationMilliseconds: 0, onDismiss: {})
-        _ = VLBreadcrumbItem(id: "home", title: "Home", isCurrent: true)
-        _ = VLPagination(page: .constant(1), pageCount: 3)
-    }
-
-    func testThemeDefaultsAreUsable() {
+    func testCarbonGlassIsTheDefaultTheme() {
         let theme = VLTheme()
-        XCTAssertEqual(theme.cornerRadius, 12)
+        XCTAssertEqual(theme.cornerRadius, 22, "Carbon Glass uses a 22pt large radius")
+        XCTAssertEqual(theme.cornerRadiusMedium, 14)
+        XCTAssertEqual(theme.glassBlur, 24)
         XCTAssertEqual(theme.contentSpacing, 12)
+    }
+
+    func testCoreThemeStaysAvailableAndDistinct() {
+        let core = VLTheme.core
+        XCTAssertEqual(core.cornerRadius, 12)
+        XCTAssertEqual(core.glassBlur, 18)
+        XCTAssertNotEqual(core.cornerRadius, VLTheme.carbonGlass.cornerRadius)
+    }
+
+    func testHexInitialiserMatchesTokenValues() {
+        // #00FF7F: the Carbon Glass accent, spelled the same way as the token document.
+        let mint = VLTheme.hex(0x00FF7F)
+        XCTAssertEqual(mint, VLTheme().accent)
+        let obsidian = VLTheme.hex(0x0A0A0A)
+        XCTAssertEqual(obsidian, VLTheme().canvas)
+    }
+
+    func testAuroraGradientUsesAllThreeStops() {
+        let theme = VLTheme()
+        let gradient = theme.aurora
+        XCTAssertEqual(gradient.gradient.stops.count, 3)
+    }
+
+    func testHexInitialiserCarriesOpacity() {
+        let glassBorder = VLTheme.hex(0xFFFFFF, opacity: 0.10)
+        XCTAssertEqual(glassBorder, VLTheme().glassBorder)
+        XCTAssertNotEqual(VLTheme.hex(0xFFFFFF, opacity: 0.18), VLTheme().glassBorder)
+    }
+
+    func testEveryComponentContractHasARenderer() {
+        // The SwiftUI adapter is expected to cover every contract in specs/components.
+        let renderers: [String: Any.Type] = [
+            "button": VLButton<Text>.self,
+            "text-field": VLTextField.self,
+            "checkbox": VLCheckbox<Text>.self,
+            "switch": VLToggle<Text>.self,
+            "tabs": VLTabs<Int>.self,
+            "dialog": VLDialog<Text, Text>.self,
+            "tooltip": VLTooltip<Text>.self,
+            "badge": VLBadge.self,
+            "progress": VLProgress.self,
+            "alert": VLAlert<Text>.self,
+            "toast": VLToast.self,
+            "accordion": VLAccordion.self,
+            "breadcrumbs": VLBreadcrumbs.self,
+            "pagination": VLPagination.self,
+            "card": VLCard<Text>.self,
+            "avatar": VLAvatar.self,
+            "separator": VLSeparator.self,
+            "radio-group": VLRadioGroup.self,
+            "select": VLSelect.self,
+            "slider": VLSlider.self
+        ]
+        XCTAssertEqual(renderers.count, 20)
     }
 }

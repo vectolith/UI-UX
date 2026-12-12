@@ -7,7 +7,7 @@ This SwiftUI package is an independent renderer for the shared component contrac
 ## Current components
 
 - `VLButton`: primary, secondary, tertiary, and destructive actions; loading and disabled states.
-- `VLCard`: solid, elevated, and optional system-material glass surfaces.
+- `VLCard`: solid, elevated, and glass surfaces that use Apple's glass effect where available.
 - `VLTextField`: persistent label, description, and validation feedback.
 - `VLToggle`: native switch control with a bound Boolean state.
 - `VLCheckbox`: native checkbox-style selection control with mixed-state presentation.
@@ -26,6 +26,41 @@ This SwiftUI package is an independent renderer for the shared component contrac
 - `VLAccordion`: native disclosure groups with single/multiple expansion.
 - `VLBreadcrumbs`: hierarchical navigation trail.
 - `VLPagination`: boundary-safe page navigation.
+
+## Theming
+
+`VLTheme.carbonGlass` is the default: obsidian canvas (`#0A0A0A`), mint accent
+(`#00FF7F`), 22pt large radius, 24pt glass blur, stronger glass shadow and the
+aurora stops. It mirrors `specs/tokens/carbon-glass.tokens.json`, so the SwiftUI
+renderer and the web renderer describe the same design.
+
+```swift
+ContentView()
+    .vlTheme(.carbonGlass)   // default; explicit for clarity
+```
+
+`VLTheme.core` keeps the earlier blue palette for hosts that have not adopted
+Carbon Glass. Components read the theme from the SwiftUI environment, so a subtree
+can override it the way `data-vl-theme` does on the web.
+
+`VLCanvasBackground` paints the obsidian base and the mint and violet aurora wash;
+it is hidden from accessibility and drops the wash under reduced transparency.
+
+## Apple controls and materials
+
+Every component is built on a native control rather than a redrawn imitation:
+`Button`, `TextField`, `Toggle`, `Picker`, `Slider`, `ProgressView`,
+`DisclosureGroup`, `TabView` and `sheet`. Glass surfaces use Apple's glass effect
+(`.glassEffect(_:in:)`) on iOS 26, macOS 26 and visionOS 26, and the system
+material on earlier versions. Both paths fall back to an opaque themed surface
+when `accessibilityReduceTransparency` or increased contrast is requested.
+
+## Build and test caveat
+
+The Swift sources are reviewed but not compiled in CI. The UI-UX workflows cannot
+start while the account's Actions billing is blocked, and SwiftUI needs a macOS
+runner in any case. `swift build` and `swift test` on a Mac remain the first real
+verification step.
 
 ## Platforms
 

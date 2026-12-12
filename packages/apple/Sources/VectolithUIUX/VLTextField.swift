@@ -2,6 +2,8 @@ import SwiftUI
 
 /// A labeled native text field with persistent help and validation content.
 public struct VLTextField: View {
+    @Environment(\.vlTheme) private var theme
+
     private let title: String
     private let description: String?
     private let error: String?
@@ -37,7 +39,7 @@ public struct VLTextField: View {
             } else if let description, !description.isEmpty {
                 Text(description)
                     .font(.footnote)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(theme.textMuted)
             }
         }
         .accessibilityElement(children: .contain)

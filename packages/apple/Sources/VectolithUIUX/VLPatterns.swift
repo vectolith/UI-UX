@@ -3,6 +3,10 @@ import SwiftUI
 /// Non-blocking status feedback. Hover pauses its auto-dismiss timer; zero duration is persistent.
 public struct VLToast: View {
     public enum Severity { case info, success, warning, error }
+
+    @Environment(\.vlTheme) private var theme
+    @Environment(\.accessibilityReduceTransparency) private var reduceTransparency
+
     private let message: String
     private let severity: Severity
     private let durationMilliseconds: Int
@@ -29,10 +33,20 @@ public struct VLToast: View {
 
     private var tint: Color {
         switch severity {
-        case .info: .blue
-        case .success: .green
-        case .warning: .orange
-        case .error: .red
+        case .info: return theme.auroraMid
+        case .success: return theme.success
+        case .warning: return theme.warning
+        case .error: return theme.danger
+        }
+    }
+
+    @ViewBuilder
+    private var backdrop: some View {
+        let shape = RoundedRectangle(cornerRadius: theme.cornerRadiusMedium, style: .continuous)
+        if reduceTransparency {
+            shape.fill(theme.surfaceElevated)
+        } else {
+            shape.fill(.regularMaterial)
         }
     }
 
@@ -48,8 +62,11 @@ public struct VLToast: View {
                 .accessibilityLabel("Dismiss notification")
         }
         .padding(14)
-        .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
-        .overlay(RoundedRectangle(cornerRadius: 14).strokeBorder(tint.opacity(0.25)))
+        .background { backdrop }
+        .overlay {
+            RoundedRectangle(cornerRadius: theme.cornerRadiusMedium, style: .continuous)
+                .strokeBorder(tint.opacity(0.25), lineWidth: 1)
+        }
         .onHover { isHovered = $0 }
         .task(id: isHovered) {
             guard durationMilliseconds > 0, !isHovered else { return }
@@ -158,7 +175,7 @@ public struct VLBreadcrumbs: View {
             ForEach(items.indices, id: \.self) { index in
                 let item = items[index]
                 if index > 0 {
-                    Text(separator == .slash ? "/" : "›").foregroundStyle(.secondary).accessibilityHidden(true)
+                    Text(separator == .slash ? "/" : "›").foregroundStyle(theme.textSubtle).accessibilityHidden(true)
                 }
                 if item.isCurrent || item.action == nil {
                     Text(item.title)

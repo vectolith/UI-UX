@@ -11,43 +11,62 @@ public enum VLButtonVariant: String, CaseIterable, Identifiable {
 
 private struct VLButtonStyle: ButtonStyle {
     let variant: VLButtonVariant
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    let theme: VLTheme
+    let reduceMotion: Bool
+
+    private var foreground: Color {
+        switch variant {
+        case .primary: return theme.canvas
+        case .secondary, .tertiary: return theme.textPrimary
+        case .destructive: return theme.canvas
+        }
+    }
+
+    @ViewBuilder
+    private var background: some View {
+        let shape = RoundedRectangle(cornerRadius: theme.cornerRadiusMedium, style: .continuous)
+        switch variant {
+        case .primary:
+            shape.fill(theme.accent)
+        case .secondary:
+            shape.fill(theme.surfaceElevated)
+        case .tertiary:
+            shape.fill(Color.clear)
+        case .destructive:
+            shape.fill(theme.danger)
+        }
+    }
+
+    private var borderColor: Color {
+        switch variant {
+        case .primary, .destructive, .tertiary: return .clear
+        case .secondary: return theme.border
+        }
+    }
+
+    private var shape: RoundedRectangle {
+        RoundedRectangle(cornerRadius: theme.cornerRadiusMedium, style: .continuous)
+    }
 
     func makeBody(configuration: Configuration) -> some View {
-        let foreground: Color = {
-            switch variant {
-            case .primary, .destructive: return .white
-            case .secondary, .tertiary: return .primary
-            }
-        }()
-        let background: Color = {
-            switch variant {
-            case .primary: return Color.accentColor
-            case .secondary: return Color.primary.opacity(0.08)
-            case .tertiary: return .clear
-            case .destructive: return .red
-            }
-        }()
-        let border: Color = variant == .tertiary ? .clear : Color.primary.opacity(0.12)
-
         configuration.label
             .font(.body.weight(.semibold))
             .foregroundStyle(foreground)
             .padding(.horizontal, 16)
             .padding(.vertical, 10)
-            .background(background.opacity(configuration.isPressed ? 0.82 : 1), in: RoundedRectangle(cornerRadius: 10, style: .continuous))
-            .overlay {
-                RoundedRectangle(cornerRadius: 10, style: .continuous)
-                    .strokeBorder(border, lineWidth: 1)
-            }
+            .background { background.opacity(configuration.isPressed ? 0.82 : 1) }
+            .overlay { shape.strokeBorder(borderColor, lineWidth: 1) }
             .scaleEffect(configuration.isPressed && !reduceMotion ? 0.985 : 1)
             .animation(reduceMotion ? nil : .easeOut(duration: 0.12), value: configuration.isPressed)
-            .contentShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
+            .contentShape(shape)
     }
 }
 
 /// A native button that keeps its label visible while work is in progress.
 public struct VLButton<Label: View>: View {
+    @Environment(\.vlTheme) private var theme
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
     private let variant: VLButtonVariant
     private let isLoading: Bool
     private let isDisabled: Bool
@@ -75,12 +94,13 @@ public struct VLButton<Label: View>: View {
                 if isLoading {
                     ProgressView()
                         .controlSize(.small)
-                        .tint(variant == .primary || variant == .destructive ? .white : .primary)
+                        .tint(variant == .primary || variant == .destructive ? theme.canvas : theme.accent)
                         .accessibilityLabel("In progress")
                 }
             }
         }
-        .buttonStyle(VLButtonStyle(variant: variant))
+        .buttonStyle(VLButtonStyle(variant: variant, theme: theme, reduceMotion: reduceMotion))
         .disabled(isDisabled || isLoading)
+        .accessibilityValue(isLoading ? "In progress" : "")
     }
 }

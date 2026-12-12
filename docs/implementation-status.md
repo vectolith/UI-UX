@@ -17,7 +17,7 @@ This document records repository artifacts separately from planned work. UI-UX i
 - Python structural validation script for JSON specifications.
 - UX methodology, accessibility, responsive, localization, governance, platform, component-authoring, and QA documentation.
 - Figma-first component authoring workflow and optional spatial component interaction specifications.
-- Experimental SwiftUI and Android Compose component adapters, manifests, initial implementations, and CI jobs. Both adapters remain incomplete.
+- Experimental SwiftUI and Android Compose component adapters, manifests, initial implementations, and CI jobs. Both adapters remain incomplete. The SwiftUI adapter now renders the Carbon Glass theme (obsidian canvas, mint accent, 22pt radius, aurora stops) on native Apple controls, with Apple's glass effect on iOS 26 and later and a system-material fallback before that.
 
 ## Known incomplete work
 

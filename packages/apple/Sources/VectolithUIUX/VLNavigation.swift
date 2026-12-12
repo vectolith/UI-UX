@@ -7,6 +7,8 @@ public enum VLDialogSize {
 /// A native sheet-backed dialog. The host view is supplied as `presenting`.
 /// SwiftUI manages modal focus, Escape handling, and focus restoration.
 public struct VLDialog<Presenting: View, DialogContent: View>: View {
+    @Environment(\.vlTheme) private var theme
+
     @Binding private var isPresented: Bool
     private let title: String
     private let description: String?
@@ -49,7 +51,7 @@ public struct VLDialog<Presenting: View, DialogContent: View>: View {
                     VStack(alignment: .leading, spacing: 5) {
                         Text(title).font(.title2.weight(.semibold))
                         if let description, !description.isEmpty {
-                            Text(description).font(.subheadline).foregroundStyle(.secondary)
+                            Text(description).font(.subheadline).foregroundStyle(theme.textMuted)
                         }
                     }
                     Spacer()

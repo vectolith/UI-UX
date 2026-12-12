@@ -3,6 +3,7 @@ import SwiftUI
 
 /// Native checkbox control. The Toggle container preserves platform checkbox semantics.
 public struct VLCheckbox<Label: View>: View {
+    @Environment(\.vlTheme) private var theme
     @Binding private var isOn: Bool
     private let isMixed: Bool
     private let isEnabled: Bool
@@ -24,13 +25,15 @@ public struct VLCheckbox<Label: View>: View {
         Toggle(isOn: $isOn) {
             label()
         }
-        .toggleStyle(VLCheckboxStyle(isMixed: isMixed))
+        .toggleStyle(VLCheckboxStyle(isMixed: isMixed, accent: theme.accent, muted: theme.textMuted))
         .disabled(!isEnabled)
     }
 }
 
 private struct VLCheckboxStyle: ToggleStyle {
     let isMixed: Bool
+    let accent: Color
+    let muted: Color
 
     func makeBody(configuration: Configuration) -> some View {
         Button {
@@ -39,7 +42,7 @@ private struct VLCheckboxStyle: ToggleStyle {
             HStack(spacing: 9) {
                 Image(systemName: isMixed ? "minus.square.fill" : (configuration.isOn ? "checkmark.square.fill" : "square"))
                     .imageScale(.large)
-                    .foregroundStyle(configuration.isOn || isMixed ? Color.accentColor : Color.secondary)
+                    .foregroundStyle(configuration.isOn || isMixed ? accent : muted)
                 configuration.label
             }
             .contentShape(Rectangle())
@@ -77,6 +80,8 @@ public struct VLBadge: View {
         case neutral, info, success, warning, danger
     }
 
+    @Environment(\.vlTheme) private var theme
+
     private let label: String
     private let tone: Tone
 
@@ -87,11 +92,11 @@ public struct VLBadge: View {
 
     private var tint: Color {
         switch tone {
-        case .neutral: .secondary
-        case .info: .blue
-        case .success: .green
-        case .warning: .orange
-        case .danger: .red
+        case .neutral: return theme.textMuted
+        case .info: return theme.auroraMid
+        case .success: return theme.success
+        case .warning: return theme.warning
+        case .danger: return theme.danger
         }
     }
 
@@ -107,6 +112,8 @@ public struct VLBadge: View {
 
 /// Avatar with deterministic initials fallback; image loading is delegated to the host.
 public struct VLAvatar: View {
+    @Environment(\.vlTheme) private var theme
+
     private let name: String
     private let image: Image?
     private let size: CGFloat
@@ -130,19 +137,22 @@ public struct VLAvatar: View {
             } else {
                 Text(initials)
                     .font(.system(size: size * 0.34, weight: .semibold))
-                    .foregroundStyle(.primary)
+                    .foregroundStyle(theme.textPrimary)
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
-                    .background(Color.secondary.opacity(0.16))
+                    .background(theme.surfaceElevated)
             }
         }
         .frame(width: size, height: size)
         .clipShape(Circle())
+        .overlay { Circle().strokeBorder(theme.border, lineWidth: 1) }
         .accessibilityLabel(name)
     }
 }
 
 /// Semantic divider. Decorative separators are hidden from accessibility.
 public struct VLSeparator: View {
+    @Environment(\.vlTheme) private var theme
+
     private let vertical: Bool
     private let decorative: Bool
 
@@ -153,7 +163,7 @@ public struct VLSeparator: View {
 
     public var body: some View {
         Rectangle()
-            .fill(Color.secondary.opacity(0.25))
+            .fill(theme.border)
             .frame(width: vertical ? 1 : nil, height: vertical ? nil : 1)
             .frame(maxWidth: vertical ? nil : .infinity, maxHeight: vertical ? .infinity : nil)
             .accessibilityHidden(decorative)
@@ -165,6 +175,8 @@ public struct VLAlert<Content: View>: View {
     public enum Severity {
         case info, success, warning, error
     }
+
+    @Environment(\.vlTheme) private var theme
 
     private let severity: Severity
     private let title: String
@@ -182,10 +194,10 @@ public struct VLAlert<Content: View>: View {
 
     private var tint: Color {
         switch severity {
-        case .info: .blue
-        case .success: .green
-        case .warning: .orange
-        case .error: .red
+        case .info: return theme.auroraMid
+        case .success: return theme.success
+        case .warning: return theme.warning
+        case .error: return theme.danger
         }
     }
 
@@ -196,9 +208,9 @@ public struct VLAlert<Content: View>: View {
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(12)
-        .background(tint.opacity(0.10), in: RoundedRectangle(cornerRadius: 12))
+        .background(tint.opacity(0.10), in: RoundedRectangle(cornerRadius: theme.cornerRadiusMedium, style: .continuous))
         .overlay(alignment: .leading) {
-            RoundedRectangle(cornerRadius: 1)
+            Rectangle()
                 .fill(tint)
                 .frame(width: 3)
         }
