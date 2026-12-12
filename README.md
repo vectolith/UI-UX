@@ -10,12 +10,21 @@ A standalone, component-only UI/UX framework by Vectolith Labs.
 
 These static reference sheets provide a quick visual index of the foundational components:
 
-| Category | Preview |
-|---|---|
-| Controls | [controls.png](assets/components/controls.png) |
-| Feedback | [feedback.png](assets/components/feedback.png) |
-| Navigation | [navigation.png](assets/components/navigation.png) |
-| Surfaces | [surfaces.png](assets/components/surfaces.png) |
+#### Controls
+
+![Controls component previews](assets/components/controls.png)
+
+#### Feedback
+
+![Feedback component previews](assets/components/feedback.png)
+
+#### Navigation
+
+![Navigation component previews](assets/components/navigation.png)
+
+#### Surfaces
+
+![Surfaces component previews](assets/components/surfaces.png)
 
 The PNGs are illustrative reference previews; use the interactive showcase for live component behavior.
 
