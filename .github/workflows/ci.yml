@@ -22,6 +22,23 @@ jobs:
       - name: Validate specifications
         run: python tools/validate_specs.py
 
+  core-spec:
+    name: Core component contracts
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install TypeScript
+        working-directory: packages/core-spec
+        run: npm install --no-audit --no-fund
+      - name: Type-check and test contracts
+        working-directory: packages/core-spec
+        run: npm test
+
   web-components:
     name: Web component contracts
     runs-on: ubuntu-latest
@@ -53,7 +70,6 @@ jobs:
         working-directory: packages/tokens
         run: npm run build
 
-
   apple-swiftui:
     name: Apple SwiftUI adapter
     runs-on: macos-latest
@@ -64,7 +80,6 @@ jobs:
         run: swift --version
       - name: Run Apple adapter tests
         run: swift test --package-path packages/apple
-
 
   android-compose:
     name: Android Compose adapter
