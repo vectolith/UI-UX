@@ -71,11 +71,7 @@ From the repository root:
 npm run verify
 ```
 
-The command validates specifications, type-checks and tests the core contracts, builds and tests token exports, and runs web component tests. It requires Python 3 and Node.js 22+. Install the core-spec development dependency once with:
-
-```sh
-cd packages/core-spec && npm install
-```
+The command installs the core-spec development dependency, validates specifications, type-checks and tests the core contracts, builds and tests token exports, and runs web component tests. It requires Python 3, npm, and Node.js 22+.
 
 Individual package commands:
 
