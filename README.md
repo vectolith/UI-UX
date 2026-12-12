@@ -6,6 +6,19 @@ A standalone, component-only UI/UX framework by Vectolith Labs.
 
 *Visual overview of the component system. The [interactive component showcase](examples/web/showcase.html) lets you try the controls, switch themes, filter components, and inspect markup.*
 
+### PNG component previews
+
+These static reference sheets provide a quick visual index of the foundational components:
+
+| Category | Preview |
+|---|---|
+| Controls | [controls.png](assets/components/controls.png) |
+| Feedback | [feedback.png](assets/components/feedback.png) |
+| Navigation | [navigation.png](assets/components/navigation.png) |
+| Surfaces | [surfaces.png](assets/components/surfaces.png) |
+
+The PNGs are illustrative reference previews; use the interactive showcase for live component behavior.
+
 UI-UX is a reusable component library. It defines component contracts, semantic design tokens, interaction and accessibility behavior, platform adapters, and visual examples. It is not an application, dashboard, application shell, product-specific interface, or shared runtime dependency of another Vectolith project.
 
 ## Scope
