@@ -56,17 +56,20 @@ def validate_patterns():
 
 
 def validate_tokens():
-    path = ROOT / "specs/tokens/core.tokens.json"
-    item = load(path)
-    if not isinstance(item, dict):
-        ERRORS.append("specs/tokens/core.tokens.json: expected object")
-        return
-    if not isinstance(item.get("tokens"), dict) or not item["tokens"]:
-        ERRORS.append("specs/tokens/core.tokens.json: tokens must be a non-empty object")
-    else:
+    # core.tokens.json is the base; any further file in specs/tokens is a theme
+    # that overrides the same semantic names.
+    for path in sorted((ROOT / "specs" / "tokens").glob("*.json")):
+        relative = path.relative_to(ROOT)
+        item = load(path)
+        if not isinstance(item, dict):
+            ERRORS.append(f"{relative}: expected object")
+            continue
+        if not isinstance(item.get("tokens"), dict) or not item["tokens"]:
+            ERRORS.append(f"{relative}: tokens must be a non-empty object")
+            continue
         for name, token in item["tokens"].items():
             if not isinstance(token, dict) or "type" not in token or "value" not in token:
-                ERRORS.append(f"specs/tokens/core.tokens.json: token '{name}' needs type and value")
+                ERRORS.append(f"{relative}: token '{name}' needs type and value")
 
 
 def validate_all_json():

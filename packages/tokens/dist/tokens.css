@@ -1,4 +1,4 @@
-/* Generated from specs/tokens/core.tokens.json. Do not edit by hand. */
+/* Generated from specs/tokens/*.tokens.json. Do not edit by hand. */
 :root {
   --vl-color-canvas: #0B0D12;
   --vl-color-surface: #141923;
@@ -45,4 +45,56 @@
   --vl-shadow-material-glass: 0 16px 48px rgba(0, 0, 0, 0.24);
   --vl-dimension-material-blur: 18px;
   --vl-number-material-opacity: 0.72;
+}
+
+/* Theme: carbon-glass. Apply with data-vl-theme="carbon-glass" on html or body. */
+:root[data-vl-theme="carbon-glass"] {
+  --vl-color-canvas: #0A0A0A;
+  --vl-color-surface: #141414;
+  --vl-color-surface-elevated: #1A1A1A;
+  --vl-color-border: #262626;
+  --vl-color-border-strong: #3A3A3A;
+  --vl-color-text: #F5F5F5;
+  --vl-color-text-muted: #A3A3A3;
+  --vl-color-text-subtle: #737373;
+  --vl-color-accent: #00FF7F;
+  --vl-color-accent-strong: #00D86B;
+  --vl-color-focus: #00FF7F;
+  --vl-color-success: #00FF7F;
+  --vl-color-warning: #FFB020;
+  --vl-color-danger: #FF5C5C;
+  --vl-space-0: 0px;
+  --vl-space-1: 4px;
+  --vl-space-2: 8px;
+  --vl-space-3: 12px;
+  --vl-space-4: 16px;
+  --vl-space-5: 20px;
+  --vl-space-6: 24px;
+  --vl-space-8: 32px;
+  --vl-space-10: 40px;
+  --vl-space-12: 48px;
+  --vl-radius-none: 0px;
+  --vl-radius-small: 8px;
+  --vl-radius-medium: 14px;
+  --vl-radius-large: 22px;
+  --vl-radius-pill: 999px;
+  --vl-font-family-interface: Inter, system-ui, sans-serif;
+  --vl-font-family-display: "Space Grotesk", Inter, sans-serif;
+  --vl-font-family-code: "JetBrains Mono", monospace;
+  --vl-font-weight-regular: 400;
+  --vl-font-weight-medium: 500;
+  --vl-font-weight-semibold: 600;
+  --vl-motion-duration-fast: 120ms;
+  --vl-motion-duration-normal: 180ms;
+  --vl-motion-duration-slow: 260ms;
+  --vl-motion-easing-standard: cubic-bezier(0.2, 0, 0, 1);
+  --vl-motion-easing-exit: cubic-bezier(0.4, 0, 1, 1);
+  --vl-color-surface-glass: rgba(26, 26, 26, 0.62);
+  --vl-color-border-glass: rgba(255, 255, 255, 0.10);
+  --vl-shadow-material-glass: 0 24px 64px rgba(0, 0, 0, 0.55);
+  --vl-dimension-material-blur: 24px;
+  --vl-number-material-opacity: 0.62;
+  --vl-color-aurora-start: #00FF7F;
+  --vl-color-aurora-mid: #00C2A8;
+  --vl-color-aurora-end: #7C3AED;
 }

@@ -4,12 +4,12 @@ This document records repository artifacts separately from planned work. UI-UX i
 
 ## Implemented in the repository
 
-- Canonical semantic token JSON document and token schema.
+- Canonical semantic token JSON document and token schema, plus an additive theme document (`specs/tokens/carbon-glass.tokens.json`) with its own CSS selector and native interchange entries.
 - Component and composite-component schemas.
 - Component contracts for button, text field, checkbox, switch, dialog, tabs, tooltip, radio group, select, slider, progress, alert, toast, accordion, breadcrumbs, pagination, badge, card, avatar, and separator.
 - Composite-component contracts for command palette and data table.
 - TypeScript structural validators and type definitions.
-- CSS and native interchange token export.
+- CSS and native interchange token export for the base document and every theme, driven by the files in `specs/tokens/`.
 - Web Component adapters registered for all 20 foundational contracts. Registration tests cover exports, completeness, idempotency, registry absence, and selected component attributes. Several elements remain semantic/native shells and are not yet contract-complete.
 - Opt-in Card material variants (solid, elevated, glass) backed by semantic tokens, with opaque, reduced-transparency, and forced-colors fallbacks.
 - Web adapter improvements for button loading/disabled/busy semantics, text-field native constraint and autocomplete attributes, checkbox/switch description association, and dialog modal-by-default behavior with accessible naming references.
@@ -25,9 +25,9 @@ This document records repository artifacts separately from planned work. UI-UX i
 - React, Vue, Svelte, Angular, Windows, Linux, game-engine, spatial-runtime, and embedded runtime adapters are not implemented. The Apple SwiftUI and Android Compose adapters are experimental and require platform compilation, accessibility, and conformance verification.
 - No complete live documentation site or hosted interactive playground has been verified.
 - Visual regression, cross-browser, manual screen-reader, and end-to-end usability verification are incomplete.
-- Token values are provisional pending authoritative brand-token reconciliation.
+- Base token values are provisional pending authoritative brand-token reconciliation. The Carbon Glass theme carries the obsidian and mint palette and is the only themed document in the repository so far; it has not been reviewed against a live product surface.
 - Generated Android and Swift JSON remain interchange artifacts; they are not automatically consumed by the experimental SwiftUI package.
-- A passing CI run and real-browser behavior still need to be established.
+- A passing CI run and real-browser behavior still need to be established. Every UI-UX workflow run since 11 December has failed before starting (`runner_id` 0, no steps, 'job was not started because recent account payments have failed or your spending limit needs to be increased'), so the suites are verified locally with `npm run verify`, not in CI.
 
 ## Definition of done
 

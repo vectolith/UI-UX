@@ -1,0 +1,246 @@
+{
+  "$schema": "../schemas/design-token.schema.json",
+  "name": "Vectolith",
+  "version": "0.1.0",
+  "description": "Carbon Glass theme: obsidian canvas, mint accent, aurora gradient stops and translucent glass panels. Overrides the same semantic token names as core.tokens.json, so a consumer selects it with data-vl-theme=\"carbon-glass\" and every existing token name keeps working.",
+  "tokens": {
+    "color.canvas": {
+      "type": "color",
+      "value": "#0A0A0A",
+      "description": "Obsidian canvas; the Carbon Glass base."
+    },
+    "color.surface": {
+      "type": "color",
+      "value": "#141414",
+      "description": "Raised surface and panel background."
+    },
+    "color.surface-elevated": {
+      "type": "color",
+      "value": "#1A1A1A",
+      "description": "Elevated menus, dialogs and popovers; the Carbon Glass panel tone."
+    },
+    "color.border": {
+      "type": "color",
+      "value": "#262626",
+      "description": "Default structural hairline."
+    },
+    "color.border-strong": {
+      "type": "color",
+      "value": "#3A3A3A",
+      "description": "Emphasised border and divider."
+    },
+    "color.text": {
+      "type": "color",
+      "value": "#F5F5F5",
+      "description": "Primary text."
+    },
+    "color.text-muted": {
+      "type": "color",
+      "value": "#A3A3A3",
+      "description": "Secondary text."
+    },
+    "color.text-subtle": {
+      "type": "color",
+      "value": "#737373",
+      "description": "Tertiary text; never use for essential information without contrast validation."
+    },
+    "color.accent": {
+      "type": "color",
+      "value": "#00FF7F",
+      "description": "Mint accent; the only accent colour in Carbon Glass."
+    },
+    "color.accent-strong": {
+      "type": "color",
+      "value": "#00D86B",
+      "description": "Pressed and active mint emphasis."
+    },
+    "color.focus": {
+      "type": "color",
+      "value": "#00FF7F",
+      "description": "Visible keyboard focus indicator."
+    },
+    "color.success": {
+      "type": "color",
+      "value": "#00FF7F",
+      "description": "Success state; shares the mint accent."
+    },
+    "color.warning": {
+      "type": "color",
+      "value": "#FFB020",
+      "description": "Warning state."
+    },
+    "color.danger": {
+      "type": "color",
+      "value": "#FF5C5C",
+      "description": "Danger and destructive state."
+    },
+    "space.0": {
+      "type": "dimension",
+      "value": "0px"
+    },
+    "space.1": {
+      "type": "dimension",
+      "value": "4px"
+    },
+    "space.2": {
+      "type": "dimension",
+      "value": "8px"
+    },
+    "space.3": {
+      "type": "dimension",
+      "value": "12px"
+    },
+    "space.4": {
+      "type": "dimension",
+      "value": "16px"
+    },
+    "space.5": {
+      "type": "dimension",
+      "value": "20px"
+    },
+    "space.6": {
+      "type": "dimension",
+      "value": "24px"
+    },
+    "space.8": {
+      "type": "dimension",
+      "value": "32px"
+    },
+    "space.10": {
+      "type": "dimension",
+      "value": "40px"
+    },
+    "space.12": {
+      "type": "dimension",
+      "value": "48px"
+    },
+    "radius.none": {
+      "type": "dimension",
+      "value": "0px"
+    },
+    "radius.small": {
+      "type": "dimension",
+      "value": "8px",
+      "description": "Small corner radius."
+    },
+    "radius.medium": {
+      "type": "dimension",
+      "value": "14px",
+      "description": "Medium corner radius."
+    },
+    "radius.large": {
+      "type": "dimension",
+      "value": "22px",
+      "description": "Large corner radius; Carbon Glass cards and panels."
+    },
+    "radius.pill": {
+      "type": "dimension",
+      "value": "999px"
+    },
+    "font.family.interface": {
+      "type": "fontFamily",
+      "value": [
+        "Inter",
+        "system-ui",
+        "sans-serif"
+      ]
+    },
+    "font.family.display": {
+      "type": "fontFamily",
+      "value": [
+        "Space Grotesk",
+        "Inter",
+        "sans-serif"
+      ]
+    },
+    "font.family.code": {
+      "type": "fontFamily",
+      "value": [
+        "JetBrains Mono",
+        "monospace"
+      ]
+    },
+    "font.weight.regular": {
+      "type": "fontWeight",
+      "value": 400
+    },
+    "font.weight.medium": {
+      "type": "fontWeight",
+      "value": 500
+    },
+    "font.weight.semibold": {
+      "type": "fontWeight",
+      "value": 600
+    },
+    "motion.duration.fast": {
+      "type": "duration",
+      "value": "120ms"
+    },
+    "motion.duration.normal": {
+      "type": "duration",
+      "value": "180ms"
+    },
+    "motion.duration.slow": {
+      "type": "duration",
+      "value": "260ms"
+    },
+    "motion.easing.standard": {
+      "type": "cubicBezier",
+      "value": [
+        0.2,
+        0,
+        0,
+        1
+      ]
+    },
+    "motion.easing.exit": {
+      "type": "cubicBezier",
+      "value": [
+        0.4,
+        0,
+        1,
+        1
+      ]
+    },
+    "color.surface-glass": {
+      "type": "color",
+      "value": "rgba(26, 26, 26, 0.62)",
+      "description": "Translucent glass panel over the obsidian canvas."
+    },
+    "color.border-glass": {
+      "type": "color",
+      "value": "rgba(255, 255, 255, 0.10)",
+      "description": "Glass panel hairline."
+    },
+    "shadow.material-glass": {
+      "type": "shadow",
+      "value": "0 24px 64px rgba(0, 0, 0, 0.55)",
+      "description": "Glass panel elevation."
+    },
+    "dimension.material-blur": {
+      "type": "dimension",
+      "value": "24px",
+      "description": "Glass backdrop blur."
+    },
+    "number.material-opacity": {
+      "type": "number",
+      "value": 0.62,
+      "description": "Glass panel opacity."
+    },
+    "color.aurora-start": {
+      "type": "color",
+      "value": "#00FF7F",
+      "description": "Aurora gradient start; mint."
+    },
+    "color.aurora-mid": {
+      "type": "color",
+      "value": "#00C2A8",
+      "description": "Aurora gradient midpoint; teal."
+    },
+    "color.aurora-end": {
+      "type": "color",
+      "value": "#7C3AED",
+      "description": "Aurora gradient end; violet."
+    }
+  }
+}

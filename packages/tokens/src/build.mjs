@@ -1,14 +1,30 @@
-import { readFile, mkdir, writeFile } from "node:fs/promises";
+import { readFile, readdir, mkdir, writeFile } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "../../..");
-const source = resolve(root, "specs/tokens/core.tokens.json");
+const tokenDir = resolve(root, "specs/tokens");
 const output = resolve(root, "packages/tokens/dist");
-const document = JSON.parse(await readFile(source, "utf8"));
+const CORE = "core.tokens.json";
 
-if (document.name !== "Vectolith" || !document.tokens || Object.keys(document.tokens).length === 0) {
-  throw new Error("Invalid Vectolith token document.");
+const load = async (file) => {
+  const document = JSON.parse(await readFile(resolve(tokenDir, file), "utf8"));
+  if (document.name !== "Vectolith" || !document.tokens || Object.keys(document.tokens).length === 0) {
+    throw new Error(`Invalid Vectolith token document: ${file}`);
+  }
+  return document;
+};
+
+const themeFiles = (await readdir(tokenDir))
+  .filter((file) => file.endsWith(".tokens.json"))
+  .sort();
+if (!themeFiles.includes(CORE)) throw new Error(`Missing ${CORE} in specs/tokens.`);
+
+const document = await load(CORE);
+const themes = [];
+for (const file of themeFiles.filter((file) => file !== CORE)) {
+  const slug = file.replace(/\.tokens\.json$/, "");
+  themes.push({ slug, document: await load(file) });
 }
 
 const kebab = (value) => value.replace(/([a-z0-9])([A-Z])/g, "$1-$2").replace(/[^a-zA-Z0-9]+/g, "-").replace(/^-|-$/g, "").toLowerCase();
@@ -20,29 +36,41 @@ const cssValue = (token) => {
 };
 
 const entries = Object.entries(document.tokens);
+const block = (selector, list) => [
+  `${selector} {`,
+  ...list.map(([name, token]) => `  --vl-${kebab(name)}: ${cssValue(token)};`),
+  "}"
+];
 const css = [
-  "/* Generated from specs/tokens/core.tokens.json. Do not edit by hand. */",
-  ":root {",
-  ...entries.map(([name, token]) => `  --vl-${kebab(name)}: ${cssValue(token)};`),
-  "}",
+  "/* Generated from specs/tokens/*.tokens.json. Do not edit by hand. */",
+  ...block(":root", entries),
+  ...themes.flatMap(({ slug, document: theme }) => [
+    "",
+    `/* Theme: ${slug}. Apply with data-vl-theme="${slug}" on html or body. */`,
+    ...block(`:root[data-vl-theme="${slug}"]`, Object.entries(theme.tokens))
+  ]),
   ""
 ].join("\n");
 
-const android = {
+const toAndroid = (list) => Object.fromEntries(list.map(([name, token]) => [
   // Android resource names are stable, lowercase, and use underscores.
-  resources: Object.fromEntries(entries.map(([name, token]) => [
-    kebab(name).replace(/-/g, "_"),
-    { type: token.type, value: token.value }
-  ]))
-};
-
-const swift = {
+  kebab(name).replace(/-/g, "_"),
+  { type: token.type, value: token.value }
+]));
+const toSwift = (list) => Object.fromEntries(list.map(([name, token]) => [
   // Preserve original token keys for deterministic downstream code generation.
-  tokens: Object.fromEntries(entries.map(([name, token]) => [name, { type: token.type, value: token.value }]))
-};
+  name, { type: token.type, value: token.value }
+]));
+
+const android = { resources: toAndroid(entries) };
+const swift = { tokens: toSwift(entries) };
+if (themes.length > 0) {
+  android.themes = Object.fromEntries(themes.map(({ slug, document: theme }) => [slug, { resources: toAndroid(Object.entries(theme.tokens)) }]));
+  swift.themes = Object.fromEntries(themes.map(({ slug, document: theme }) => [slug, { tokens: toSwift(Object.entries(theme.tokens)) }]));
+}
 
 await mkdir(output, { recursive: true });
 await writeFile(resolve(output, "tokens.css"), css);
 await writeFile(resolve(output, "tokens.android.json"), JSON.stringify(android, null, 2) + "\n");
 await writeFile(resolve(output, "tokens.swift.json"), JSON.stringify(swift, null, 2) + "\n");
-console.log(`Exported ${entries.length} tokens to ${output}`);
+console.log(`Exported ${entries.length} base tokens and ${themes.length} theme(s) [${themes.map((t) => t.slug).join(", ") || "none"}] to ${output}`);
