@@ -27,6 +27,30 @@ This SwiftUI package is an independent renderer for the shared component contrac
 - `VLBreadcrumbs`: hierarchical navigation trail.
 - `VLPagination`: boundary-safe page navigation.
 
+## Platform components
+
+Each contract renders through the Apple control that already provides the behaviour,
+so accessibility, focus, keyboard handling and platform look come from the system
+rather than from a redrawn imitation.
+
+| Contract | Apple component |
+|---|---|
+| Button | `Button` with a custom `ButtonStyle` |
+| Text field | `TextField` |
+| Toggle, Checkbox | `Toggle` |
+| Radio group, Select | `Picker` (menu style for Select) |
+| Slider | `Slider` |
+| Progress | `ProgressView`, linear style when determinate |
+| Tabs | `TabView` with `Label` tab items and `.badge(count)` |
+| Dialog | `sheet` with `presentationDetents`, `fullScreenCover` for fullscreen |
+| Accordion | `DisclosureGroup` |
+| Separator | `Divider` |
+| Badge | `Label` |
+| Avatar | `AsyncImage` with an initials placeholder |
+| Tooltip | `.help(_:)` |
+| Card | `VLCard` surface plus `.glassEffect` on 26 or later, system material before |
+| Toast, Breadcrumbs | No Apple equivalent; composed from `Text`, `Button` and overlays |
+
 ## Theming
 
 `VLTheme.carbonGlass` is the default: obsidian canvas (`#0A0A0A`), mint accent

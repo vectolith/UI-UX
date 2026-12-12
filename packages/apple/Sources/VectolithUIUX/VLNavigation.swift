@@ -44,28 +44,48 @@ public struct VLDialog<Presenting: View, DialogContent: View>: View {
         }
     }
 
-    public var body: some View {
-        presenting.sheet(isPresented: $isPresented) {
-            VStack(alignment: .leading, spacing: 16) {
-                HStack(alignment: .top) {
-                    VStack(alignment: .leading, spacing: 5) {
-                        Text(title).font(.title2.weight(.semibold))
-                        if let description, !description.isEmpty {
-                            Text(description).font(.subheadline).foregroundStyle(theme.textMuted)
-                        }
-                    }
-                    Spacer()
-                    Button("Close") { isPresented = false }
-                        .buttonStyle(.borderless)
-                        .accessibilityLabel("Close dialog")
-                }
-                content()
-                Spacer(minLength: 0)
-            }
-            .padding(24)
-            .frame(maxWidth: dimensions.0, maxHeight: dimensions.1, alignment: .topLeading)
-            .interactiveDismissDisabled(!allowsInteractiveDismissal)
+    /// Sheet sizes come from the platform's detents; only the fullscreen case needs
+    /// the separate presentation API.
+    private var detents: Set<PresentationDetent> {
+        switch size {
+        case .small: return [.height(280)]
+        case .medium: return [.medium]
+        case .large, .fullscreen: return [.large]
         }
+    }
+
+    public var body: some View {
+        switch size {
+        case .fullscreen:
+            presenting.fullScreenCover(isPresented: $isPresented) { dialogBody }
+        case .small, .medium, .large:
+            presenting.sheet(isPresented: $isPresented) { dialogBody }
+        }
+    }
+
+    private var dialogBody: some View {
+        VStack(alignment: .leading, spacing: 16) {
+            HStack(alignment: .top) {
+                VStack(alignment: .leading, spacing: 5) {
+                    Text(title).font(.title2.weight(.semibold))
+                    if let description, !description.isEmpty {
+                        Text(description).font(.subheadline).foregroundStyle(theme.textMuted)
+                    }
+                }
+                Spacer()
+                Button("Close") { isPresented = false }
+                    .buttonStyle(.borderless)
+                    .accessibilityLabel("Close dialog")
+            }
+            content()
+            Spacer(minLength: 0)
+        }
+        .padding(24)
+        .frame(maxWidth: dimensions.0, maxHeight: dimensions.1, alignment: .topLeading)
+        .presentationDetents(detents)
+        .presentationDragIndicator(.visible)
+        .presentationBackground(theme.surfaceElevated)
+        .interactiveDismissDisabled(!allowsInteractiveDismissal)
     }
 }
 
@@ -73,6 +93,8 @@ public struct VLDialog<Presenting: View, DialogContent: View>: View {
 public struct VLTabItem<Selection: Hashable>: Identifiable {
     public let selection: Selection
     public let title: String
+    public let systemImage: String?
+    public let badgeCount: Int?
     public let isDisabled: Bool
     fileprivate let content: AnyView
 
@@ -81,11 +103,15 @@ public struct VLTabItem<Selection: Hashable>: Identifiable {
     public init<Content: View>(
         selection: Selection,
         title: String,
+        systemImage: String? = nil,
+        badgeCount: Int? = nil,
         isDisabled: Bool = false,
         @ViewBuilder content: () -> Content
     ) {
         self.selection = selection
         self.title = title
+        self.systemImage = systemImage
+        self.badgeCount = badgeCount
         self.isDisabled = isDisabled
         self.content = AnyView(content())
     }
@@ -105,7 +131,14 @@ public struct VLTabs<Selection: Hashable>: View {
         TabView(selection: $selection) {
             ForEach(tabs) { tab in
                 tab.content
-                    .tabItem { Text(tab.title) }
+                    .tabItem {
+                        if let systemImage = tab.systemImage {
+                            Label(tab.title, systemImage: systemImage)
+                        } else {
+                            Text(tab.title)
+                        }
+                    }
+                    .badge(tab.badgeCount ?? 0)
                     .tag(tab.selection)
                     .disabled(tab.isDisabled)
             }

@@ -54,6 +54,8 @@ private struct VLCheckboxStyle: ToggleStyle {
 
 /// Native determinate or indeterminate progress indicator.
 public struct VLProgress: View {
+    @Environment(\.vlTheme) private var theme
+
     private let value: Double?
     private let maximum: Double
     private let label: String
@@ -67,6 +69,8 @@ public struct VLProgress: View {
     public var body: some View {
         if let value {
             ProgressView(label, value: value, total: maximum)
+                .progressViewStyle(.linear)
+                .tint(theme.accent)
                 .accessibilityValue("\(Int((value / maximum) * 100)) percent")
         } else {
             ProgressView(label)
@@ -84,10 +88,12 @@ public struct VLBadge: View {
 
     private let label: String
     private let tone: Tone
+    private let systemImage: String?
 
-    public init(_ label: String, tone: Tone = .neutral) {
+    public init(_ label: String, tone: Tone = .neutral, systemImage: String? = nil) {
         self.label = label
         self.tone = tone
+        self.systemImage = systemImage
     }
 
     private var tint: Color {
@@ -100,9 +106,24 @@ public struct VLBadge: View {
         }
     }
 
+    private var initialsView: some View {
+        Text(initials)
+            .font(.system(size: size * 0.34, weight: .semibold))
+            .foregroundStyle(theme.textPrimary)
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .background(theme.surfaceElevated)
+    }
+
     public var body: some View {
-        Text(label)
+        Group {
+            if let systemImage {
+                Label(label, systemImage: systemImage)
+            } else {
+                Text(label)
+            }
+        }
             .font(.caption.weight(.semibold))
+            .labelStyle(.titleAndIcon)
             .padding(.horizontal, 9)
             .padding(.vertical, 4)
             .foregroundStyle(tint)
@@ -116,11 +137,13 @@ public struct VLAvatar: View {
 
     private let name: String
     private let image: Image?
+    private let imageURL: URL?
     private let size: CGFloat
 
-    public init(name: String, image: Image? = nil, size: CGFloat = 40) {
+    public init(name: String, image: Image? = nil, imageURL: URL? = nil, size: CGFloat = 40) {
         self.name = name
         self.image = image
+        self.imageURL = imageURL
         self.size = max(size, 1)
     }
 
@@ -130,16 +153,28 @@ public struct VLAvatar: View {
         return letters.isEmpty ? "?" : String(letters).uppercased()
     }
 
+    private var initialsView: some View {
+        Text(initials)
+            .font(.system(size: size * 0.34, weight: .semibold))
+            .foregroundStyle(theme.textPrimary)
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .background(theme.surfaceElevated)
+    }
+
     public var body: some View {
         Group {
             if let image {
                 image.resizable().scaledToFill()
+            } else if let imageURL {
+                AsyncImage(url: imageURL) { phase in
+                    if let loaded = phase.image {
+                        loaded.resizable().scaledToFill()
+                    } else {
+                        initialsView
+                    }
+                }
             } else {
-                Text(initials)
-                    .font(.system(size: size * 0.34, weight: .semibold))
-                    .foregroundStyle(theme.textPrimary)
-                    .frame(maxWidth: .infinity, maxHeight: .infinity)
-                    .background(theme.surfaceElevated)
+                initialsView
             }
         }
         .frame(width: size, height: size)
@@ -151,8 +186,6 @@ public struct VLAvatar: View {
 
 /// Semantic divider. Decorative separators are hidden from accessibility.
 public struct VLSeparator: View {
-    @Environment(\.vlTheme) private var theme
-
     private let vertical: Bool
     private let decorative: Bool
 
@@ -162,9 +195,9 @@ public struct VLSeparator: View {
     }
 
     public var body: some View {
-        Rectangle()
-            .fill(theme.border)
-            .frame(width: vertical ? 1 : nil, height: vertical ? nil : 1)
+        // Divider is the platform separator: it draws the hairline the current OS
+        // uses and takes its orientation from the enclosing stack.
+        Divider()
             .frame(maxWidth: vertical ? nil : .infinity, maxHeight: vertical ? .infinity : nil)
             .accessibilityHidden(decorative)
     }

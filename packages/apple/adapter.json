@@ -32,25 +32,29 @@
     "serverRendering": false,
     "adaptiveLayout": true,
     "nativeGlassEffect": true,
-    "themed": true
+    "themed": true,
+    "nativeSeparator": "Divider",
+    "nativeDialogs": "sheet with presentationDetents for small/medium/large, fullScreenCover for fullscreen",
+    "nativeTabBadges": "Label tab items with .badge(count)",
+    "nativeImages": "AsyncImage for remote avatars with initials placeholder",
+    "nativeProgress": "ProgressView with linear style for determinate work"
   },
   "deviations": [
-    "All 20 foundational contracts have a SwiftUI renderer built on native controls (Button, TextField, Toggle, Picker, Slider, ProgressView, DisclosureGroup, TabView, sheet). Native behavior follows Apple platform conventions; Toast focus pausing, advanced overlays and full navigation relationships still need conformance work.",
-    "Card and Toast glass use Apple's glass effect on iOS 26, macOS 26 and visionOS 26, and the system material on earlier versions. Both fall back to an opaque themed surface when accessibilityReduceTransparency or accessibilityContrast requires it.",
-    "The default theme is Carbon Glass (obsidian canvas, mint accent, 22pt large radius, 24pt glass blur, aurora stops). VLTheme.core keeps the earlier blue palette and is opt-in."
+    "All 20 foundational contracts render through a platform control where Apple provides one: Button, TextField, Toggle, Picker, Slider, ProgressView, DisclosureGroup, TabView, Divider, Label, AsyncImage, sheet, fullScreenCover, TabView badge and .help.",
+    "Two contracts have no Apple equivalent and are composed from platform primitives: Breadcrumbs (Text and Button in an HStack) and Toast (an overlay of Label/Button surfaces with a dismiss action). Both are documented as composed rather than native.",
+    "Card glass uses .glassEffect on iOS/macOS/visionOS 26 and the system material before that; the rendered appearance still varies by OS and context.",
+    "The package has not been compiled or run since the Carbon Glass theme landed: SwiftUI needs a macOS toolchain, and CI cannot start while Actions billing is blocked."
   ],
   "verification": {
-    "automated": "Swift package unit tests",
+    "automated": "Swift package unit tests (XCTest), not yet executed",
     "testedOSVersions": [],
     "conformanceSuite": "partial",
     "lastVerified": null,
     "knownGaps": [
-      "The package has not been compiled in CI: the UI-UX workflows cannot start (GitHub Actions billing) and SwiftUI needs a macOS runner. Treat the Swift sources as reviewed but uncompiled until a macOS build runs.",
+      "No compilation or test run recorded: requires a macOS toolchain",
       "No UI automation yet",
       "VoiceOver and Switch Control review pending",
-      "Dialog dismissal policy, navigation relationships, menus, and advanced controls need further conformance work",
-      "Tooltip placement follows platform conventions; manual focus, keyboard, and VoiceOver checks remain pending",
-      "Toast pauses on pointer hover; keyboard-focus pause and VoiceOver announcement timing require UI verification"
+      "Dialog dismissal policy, navigation relationships, menus, and advanced controls need further conformance work"
     ]
   },
   "themes": {
