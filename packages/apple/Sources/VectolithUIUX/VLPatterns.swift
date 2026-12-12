@@ -97,27 +97,41 @@ public struct VLAccordionItem: Identifiable {
     }
 }
 
+public enum VLAccordionDensity: String, CaseIterable, Identifiable {
+    case comfortable
+    case compact
+
+    public var id: String { rawValue }
+
+    var rowSpacing: CGFloat { self == .compact ? 6 : 10 }
+    var contentTopPadding: CGFloat { self == .compact ? 6 : 8 }
+}
+
 /// Disclosure groups with controlled single- or multi-expand behavior.
+/// A row is collapsed when its id is absent from `expandedIDs`, and expanded when present.
 public struct VLAccordion: View {
     private let items: [VLAccordionItem]
     private let allowsMultipleExpanded: Bool
     private let isCollapsible: Bool
+    private let density: VLAccordionDensity
     @State private var expandedIDs: Set<String>
 
     public init(
         items: [VLAccordionItem],
         allowsMultipleExpanded: Bool = false,
         isCollapsible: Bool = true,
+        density: VLAccordionDensity = .comfortable,
         initiallyExpanded: Set<String> = []
     ) {
         self.items = items
+        self.density = density
         self.allowsMultipleExpanded = allowsMultipleExpanded
         self.isCollapsible = isCollapsible
         self._expandedIDs = State(initialValue: initiallyExpanded)
     }
 
     public var body: some View {
-        VStack(alignment: .leading, spacing: 10) {
+        VStack(alignment: .leading, spacing: density.rowSpacing) {
             ForEach(items) { item in
                 DisclosureGroup(
                     isExpanded: Binding(
@@ -132,7 +146,7 @@ public struct VLAccordion: View {
                         }
                     )
                 ) {
-                    item.content.padding(.top, 8)
+                    item.content.padding(.top, density.contentTopPadding)
                 } label: {
                     Text(item.title).font(.body.weight(.medium))
                 }
@@ -156,26 +170,70 @@ public struct VLBreadcrumbItem: Identifiable {
     }
 }
 
-public enum VLBreadcrumbSeparator: Equatable { case slash, chevron }
+public enum VLBreadcrumbSeparator: Equatable {
+    case slash
+    case chevron
+    /// A host-supplied separator view, passed as `customSeparator`.
+    case custom
+}
 
 /// Hierarchical navigation trail; the current page is text, not a link.
 public struct VLBreadcrumbs: View {
+    @Environment(\.vlTheme) private var theme
+
     private let items: [VLBreadcrumbItem]
     private let separator: VLBreadcrumbSeparator
+    private let customSeparator: AnyView?
+    private let maxVisible: Int
     private let label: String
 
-    public init(items: [VLBreadcrumbItem], separator: VLBreadcrumbSeparator = .chevron, label: String = "Breadcrumb") {
+    public init(
+        items: [VLBreadcrumbItem],
+        separator: VLBreadcrumbSeparator = .chevron,
+        customSeparator: AnyView? = nil,
+        maxVisible: Int = 4,
+        label: String = "Breadcrumb"
+    ) {
         self.items = items
         self.separator = separator
+        self.customSeparator = customSeparator
+        self.maxVisible = max(maxVisible, 3)
         self.label = label
+    }
+
+    /// Beyond `maxVisible`, the trail collapses to first, an ellipsis and the current
+    /// item. The ellipsis is the overflow state.
+    private var visibleItems: [VLBreadcrumbItem] {
+        guard items.count > maxVisible, let first = items.first, let last = items.last else {
+            return items
+        }
+        return [first, VLBreadcrumbItem(id: "vl-breadcrumb-overflow", title: "…"), last]
+    }
+
+    @ViewBuilder
+    private var separatorView: some View {
+        switch separator {
+        case .slash:
+            Text("/")
+        case .chevron:
+            Text("›")
+        case .custom:
+            if let customSeparator {
+                customSeparator
+            } else {
+                Text("›")
+            }
+        }
     }
 
     public var body: some View {
         HStack(spacing: 8) {
-            ForEach(items.indices, id: \.self) { index in
-                let item = items[index]
+            ForEach(visibleItems.indices, id: \.self) { index in
+                let item = visibleItems[index]
                 if index > 0 {
-                    Text(separator == .slash ? "/" : "›").foregroundStyle(theme.textSubtle).accessibilityHidden(true)
+                    separatorView
+                        .foregroundStyle(theme.textSubtle)
+                        .accessibilityHidden(true)
                 }
                 if item.isCurrent || item.action == nil {
                     Text(item.title)
@@ -191,28 +249,46 @@ public struct VLBreadcrumbs: View {
     }
 }
 
+public enum VLPaginationDensity: String, CaseIterable, Identifiable {
+    case compact
+    case comfortable
+
+    public var id: String { rawValue }
+
+    var spacing: CGFloat { self == .compact ? 4 : 6 }
+}
+
 /// Compact page navigation with boundary-safe controls and a small page window.
 public struct VLPagination: View {
     @Binding private var page: Int
     private let pageCount: Int
     private let visiblePageCount: Int
+    private let density: VLPaginationDensity
 
-    public init(page: Binding<Int>, pageCount: Int, visiblePageCount: Int = 5) {
+    public init(
+        page: Binding<Int>,
+        pageCount: Int,
+        visiblePageCount: Int = 5,
+        density: VLPaginationDensity = .comfortable
+    ) {
         self._page = page
         self.pageCount = max(pageCount, 1)
         self.visiblePageCount = max(visiblePageCount, 3)
+        self.density = density
     }
 
     private var currentPage: Int { min(max(page, 1), pageCount) }
+    private var firstPage: Bool { currentPage == 1 }
+    private var lastPage: Bool { currentPage == pageCount }
 
     public var body: some View {
         let halfWindow = visiblePageCount / 2
         let start = max(1, min(currentPage - halfWindow, pageCount - visiblePageCount + 1))
         let end = min(pageCount, start + visiblePageCount - 1)
 
-        HStack(spacing: 6) {
+        HStack(spacing: density.spacing) {
             Button("Previous") { page = max(1, currentPage - 1) }
-                .disabled(currentPage == 1)
+                .disabled(firstPage)
             ForEach(Array(start...end), id: \.self) { number in
                 if number == currentPage {
                     Button("\(number)") { page = number }
@@ -226,7 +302,7 @@ public struct VLPagination: View {
                 }
             }
             Button("Next") { page = min(pageCount, currentPage + 1) }
-                .disabled(currentPage == pageCount)
+                .disabled(lastPage)
         }
         .onAppear { page = currentPage }
     }

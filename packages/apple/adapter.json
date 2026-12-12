@@ -43,7 +43,10 @@
     "All 20 foundational contracts render through a platform control where Apple provides one: Button, TextField, Toggle, Picker, Slider, ProgressView, DisclosureGroup, TabView, Divider, Label, AsyncImage, sheet, fullScreenCover, TabView badge and .help.",
     "Two contracts have no Apple equivalent and are composed from platform primitives: Breadcrumbs (Text and Button in an HStack) and Toast (an overlay of Label/Button surfaces with a dismiss action). Both are documented as composed rather than native.",
     "Card glass uses .glassEffect on iOS/macOS/visionOS 26 and the system material before that; the rendered appearance still varies by OS and context.",
-    "The package has not been compiled or run since the Carbon Glass theme landed: SwiftUI needs a macOS toolchain, and CI cannot start while Actions billing is blocked."
+    "The package has not been compiled or run since the Carbon Glass theme landed: SwiftUI needs a macOS toolchain, and CI cannot start while Actions billing is blocked.",
+    "Slider orientation is horizontal only: SwiftUI Slider has no vertical form, and drawing a track by hand would break the native-control rule.",
+    "Radio group orientation is owned by Picker: a horizontal radio row has no platform control.",
+    "Contract variant values are enforced by tools/check_apple_conformance.py, which runs as part of npm run verify."
   ],
   "verification": {
     "automated": "Swift package unit tests (XCTest), not yet executed",
@@ -65,5 +68,47 @@
     ],
     "application": "apply with the .vlTheme(_:) modifier; components read the theme from the SwiftUI environment",
     "tokenSource": "specs/tokens/carbon-glass.tokens.json"
+  },
+  "variants": {
+    "button": [
+      "variant: primary, secondary, tertiary, danger (implemented as destructive)",
+      "size: small, medium, large"
+    ],
+    "avatar": [
+      "size: small, medium, large"
+    ],
+    "card": [
+      "material: solid, elevated, glass",
+      "density: comfortable, compact"
+    ],
+    "accordion": [
+      "density: comfortable, compact"
+    ],
+    "pagination": [
+      "density: compact, comfortable"
+    ],
+    "progress": [
+      "mode: determinate, indeterminate",
+      "phase: idle, active, complete, failed, paused"
+    ],
+    "select": [
+      "size: small, medium, large"
+    ],
+    "switch": [
+      "size: small, medium"
+    ],
+    "text-field": [
+      "size: small, medium, large",
+      "state: default, focused, filled, invalid, disabled, read-only"
+    ],
+    "separator": [
+      "orientation: horizontal, vertical"
+    ],
+    "tabs": [
+      "orientation: horizontal, vertical (sidebar-adaptable style on 18/15 and later)"
+    ],
+    "checkbox": [
+      "state: unchecked, checked, indeterminate, disabled, focus-visible"
+    ]
   }
 }

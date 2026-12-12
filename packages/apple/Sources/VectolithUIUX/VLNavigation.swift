@@ -118,13 +118,26 @@ public struct VLTabItem<Selection: Hashable>: Identifiable {
 }
 
 /// Native tab navigation with selection supplied by the host.
+public enum VLTabsOrientation: String, CaseIterable, Identifiable {
+    case horizontal
+    case vertical
+
+    public var id: String { rawValue }
+}
+
 public struct VLTabs<Selection: Hashable>: View {
     @Binding private var selection: Selection
     private let tabs: [VLTabItem<Selection>]
+    private let orientation: VLTabsOrientation
 
-    public init(selection: Binding<Selection>, tabs: [VLTabItem<Selection>]) {
+    public init(
+        selection: Binding<Selection>,
+        tabs: [VLTabItem<Selection>],
+        orientation: VLTabsOrientation = .horizontal
+    ) {
         self._selection = selection
         self.tabs = tabs
+        self.orientation = orientation
     }
 
     public var body: some View {
@@ -142,6 +155,25 @@ public struct VLTabs<Selection: Hashable>: View {
                     .tag(tab.selection)
                     .disabled(tab.isDisabled)
             }
+        }
+        .modifier(VLTabsOrientationModifier(orientation: orientation))
+    }
+}
+
+/// Vertical tab bars use the sidebar-adaptable tab style, which the platform renders as
+/// a leading sidebar; horizontal keeps the default bar. Older systems keep the bar.
+private struct VLTabsOrientationModifier: ViewModifier {
+    let orientation: VLTabsOrientation
+
+    func body(content: Content) -> some View {
+        if orientation == .vertical {
+            if #available(iOS 18.0, macOS 15.0, visionOS 2.0, *) {
+                content.tabViewStyle(.sidebarAdaptable)
+            } else {
+                content
+            }
+        } else {
+            content
         }
     }
 }

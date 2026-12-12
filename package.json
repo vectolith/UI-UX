@@ -14,7 +14,8 @@
     "test:tokens": "npm --prefix packages/tokens test",
     "build:tokens": "npm --prefix packages/tokens run build",
     "test:web": "npm --prefix packages/web-components test",
-    "verify": "npm run validate:specs && npm run install:core && npm run test:core && npm run test:tokens && npm run build:tokens && npm run test:web",
-    "test": "npm run verify"
+    "verify": "npm run validate:specs && npm run install:core && npm run test:core && npm run test:tokens && npm run build:tokens && npm run test:web && npm run check:apple",
+    "test": "npm run verify",
+    "check:apple": "python3 tools/check_apple_conformance.py"
   }
 }

@@ -1,6 +1,18 @@
 
 import SwiftUI
 
+/// Checkbox presentation state. `focusVisible` is supplied by the platform; the rest
+/// are derived from the bound value, the mixed flag and the enabled flag.
+public enum VLCheckboxState: String, CaseIterable, Identifiable {
+    case unchecked
+    case checked
+    case indeterminate
+    case disabled
+    case focusVisible = "focus-visible"
+
+    public var id: String { rawValue }
+}
+
 /// Native checkbox control. The Toggle container preserves platform checkbox semantics.
 public struct VLCheckbox<Label: View>: View {
     @Environment(\.vlTheme) private var theme
@@ -21,12 +33,20 @@ public struct VLCheckbox<Label: View>: View {
         self.label = label
     }
 
+    /// The state the control is currently presenting.
+    public var state: VLCheckboxState {
+        if !isEnabled { return .disabled }
+        if isMixed { return .indeterminate }
+        return isOn ? .checked : .unchecked
+    }
+
     public var body: some View {
         Toggle(isOn: $isOn) {
             label()
         }
         .toggleStyle(VLCheckboxStyle(isMixed: isMixed, accent: theme.accent, muted: theme.textMuted))
         .disabled(!isEnabled)
+        .accessibilityValue(state.rawValue)
     }
 }
 
@@ -53,27 +73,66 @@ private struct VLCheckboxStyle: ToggleStyle {
 }
 
 /// Native determinate or indeterminate progress indicator.
+public enum VLProgressMode: String, CaseIterable, Identifiable {
+    case determinate
+    case indeterminate
+
+    public var id: String { rawValue }
+}
+
+/// Idle, active, complete, failed and paused. The phase only changes presentation;
+/// the value still comes from the host.
+public enum VLProgressPhase: String, CaseIterable, Identifiable {
+    case idle
+    case active
+    case complete
+    case failed
+    case paused
+
+    public var id: String { rawValue }
+
+    func tint(_ theme: VLTheme) -> Color {
+        switch self {
+        case .idle, .active: theme.accent
+        case .complete: theme.success
+        case .failed: theme.danger
+        case .paused: theme.warning
+        }
+    }
+}
+
 public struct VLProgress: View {
     @Environment(\.vlTheme) private var theme
 
     private let value: Double?
     private let maximum: Double
+    private let mode: VLProgressMode
+    private let phase: VLProgressPhase
     private let label: String
 
-    public init(value: Double? = nil, maximum: Double = 100, label: String) {
+    public init(
+        value: Double? = nil,
+        maximum: Double = 100,
+        mode: VLProgressMode? = nil,
+        phase: VLProgressPhase = .active,
+        label: String
+    ) {
         self.value = value.map { min(max($0, 0), maximum) }
         self.maximum = max(maximum, 0.0001)
+        self.mode = mode ?? (value == nil ? .indeterminate : .determinate)
+        self.phase = phase
         self.label = label
     }
 
     public var body: some View {
-        if let value {
+        if mode == .determinate, let value {
             ProgressView(label, value: value, total: maximum)
                 .progressViewStyle(.linear)
-                .tint(theme.accent)
+                .tint(phase.tint(theme))
                 .accessibilityValue("\(Int((value / maximum) * 100)) percent")
         } else {
             ProgressView(label)
+                .tint(phase.tint(theme))
         }
     }
 }
@@ -131,6 +190,22 @@ public struct VLBadge: View {
     }
 }
 
+public enum VLAvatarSize: String, CaseIterable, Identifiable {
+    case small
+    case medium
+    case large
+
+    public var id: String { rawValue }
+
+    var points: CGFloat {
+        switch self {
+        case .small: 28
+        case .medium: 40
+        case .large: 56
+        }
+    }
+}
+
 /// Avatar with deterministic initials fallback; image loading is delegated to the host.
 public struct VLAvatar: View {
     @Environment(\.vlTheme) private var theme
@@ -139,6 +214,10 @@ public struct VLAvatar: View {
     private let image: Image?
     private let imageURL: URL?
     private let size: CGFloat
+
+    public init(name: String, image: Image? = nil, imageURL: URL? = nil, avatarSize: VLAvatarSize = .medium) {
+        self.init(name: name, image: image, imageURL: imageURL, size: avatarSize.points)
+    }
 
     public init(name: String, image: Image? = nil, imageURL: URL? = nil, size: CGFloat = 40) {
         self.name = name
@@ -185,13 +264,24 @@ public struct VLAvatar: View {
 }
 
 /// Semantic divider. Decorative separators are hidden from accessibility.
+public enum VLSeparatorOrientation: String, CaseIterable, Identifiable {
+    case horizontal
+    case vertical
+
+    public var id: String { rawValue }
+}
+
 public struct VLSeparator: View {
     private let vertical: Bool
     private let decorative: Bool
 
-    public init(vertical: Bool = false, decorative: Bool = true) {
-        self.vertical = vertical
+    public init(orientation: VLSeparatorOrientation = .horizontal, decorative: Bool = true) {
+        self.vertical = orientation == .vertical
         self.decorative = decorative
+    }
+
+    public init(vertical: Bool, decorative: Bool = true) {
+        self.init(orientation: vertical ? .vertical : .horizontal, decorative: decorative)
     }
 
     public var body: some View {

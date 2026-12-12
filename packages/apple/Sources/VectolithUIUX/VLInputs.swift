@@ -77,9 +77,26 @@ public struct VLRadioGroup: View {
 }
 
 /// Native menu-style select. Use for finite option sets; searchable large lists need a dedicated picker flow.
+public enum VLSelectSize: String, CaseIterable, Identifiable {
+    case small
+    case medium
+    case large
+
+    public var id: String { rawValue }
+
+    var controlSize: ControlSize {
+        switch self {
+        case .small: .small
+        case .medium: .regular
+        case .large: .large
+        }
+    }
+}
+
 public struct VLSelect: View {
     @Environment(\.vlTheme) private var theme
     private let title: String
+    private let size: VLSelectSize
     private let options: [VLChoiceOption]
     private let placeholder: String?
     private let isDisabled: Bool
@@ -92,6 +109,7 @@ public struct VLSelect: View {
         _ title: String,
         selection: Binding<String>,
         options: [VLChoiceOption],
+        size: VLSelectSize = .medium,
         placeholder: String? = nil,
         isDisabled: Bool = false,
         isRequired: Bool = false,
@@ -99,6 +117,7 @@ public struct VLSelect: View {
         error: String? = nil
     ) {
         self.title = title
+        self.size = size
         self._selection = selection
         self.options = options
         self.placeholder = placeholder

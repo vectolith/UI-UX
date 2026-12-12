@@ -27,6 +27,30 @@ This SwiftUI package is an independent renderer for the shared component contrac
 - `VLBreadcrumbs`: hierarchical navigation trail.
 - `VLPagination`: boundary-safe page navigation.
 
+## Contract coverage
+
+Every variant value the component contracts declare exists in the adapter, and
+`tools/check_apple_conformance.py` fails the build when one goes missing. It runs as
+part of `npm run verify`.
+
+| Contract | Variants implemented |
+|---|---|
+| Button | variant: primary, secondary, tertiary, danger; size: small, medium, large |
+| Avatar | size: small, medium, large |
+| Card | material: solid, elevated, glass; density: comfortable, compact |
+| Accordion | density: comfortable, compact |
+| Pagination | density: compact, comfortable |
+| Progress | mode: determinate, indeterminate; phase: idle, active, complete, failed, paused |
+| Select, Text field | size: small, medium, large |
+| Switch | size: small, medium |
+| Text field | state: default, focused, filled, invalid, disabled, read-only |
+| Separator | orientation: horizontal, vertical |
+| Tabs | orientation: horizontal, vertical |
+| Checkbox | state: unchecked, checked, indeterminate, disabled, focus-visible |
+
+Two deviations are deliberate and recorded in `adapter.json`: a vertical Slider has no
+SwiftUI equivalent, and radio-group layout belongs to Picker.
+
 ## Platform components
 
 Each contract renders through the Apple control that already provides the behaviour,

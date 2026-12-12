@@ -1,5 +1,15 @@
 import SwiftUI
 
+public enum VLCardDensity: String, CaseIterable, Identifiable {
+    case comfortable
+    case compact
+
+    public var id: String { rawValue }
+
+    var padding: CGFloat { self == .compact ? 12 : 16 }
+    var spacing: CGFloat { self == .compact ? 8 : 12 }
+}
+
 public enum VLCardMaterial: String, CaseIterable, Identifiable {
     case solid
     case elevated
@@ -20,13 +30,16 @@ public struct VLCard<Content: View>: View {
     @Environment(\.accessibilityContrast) private var contrast
 
     private let material: VLCardMaterial
+    private let density: VLCardDensity
     private let content: () -> Content
 
     public init(
         material: VLCardMaterial = .solid,
+        density: VLCardDensity = .comfortable,
         @ViewBuilder content: @escaping () -> Content
     ) {
         self.material = material
+        self.density = density
         self.content = content
     }
 
@@ -72,7 +85,7 @@ public struct VLCard<Content: View>: View {
     public var body: some View {
         content()
             .frame(maxWidth: .infinity, alignment: .leading)
-            .padding(16)
+            .padding(density.padding)
             .background { backdrop }
             .overlay { shape.strokeBorder(strokeColor, lineWidth: 1) }
             .clipShape(shape)
