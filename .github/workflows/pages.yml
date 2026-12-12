@@ -1,0 +1,68 @@
+name: Deploy UI-UX showcase
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "examples/web/**"
+      - "packages/tokens/**"
+      - "packages/web-components/**"
+      - "specs/tokens/**"
+      - ".github/workflows/pages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build-and-deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Build design tokens
+        run: node packages/tokens/src/build.mjs
+
+      - name: Assemble preview site
+        run: |
+          mkdir -p _site
+          cp -R examples packages _site/
+          cat > _site/index.html <<'EOF'
+          <!doctype html>
+          <html lang="en">
+          <head>
+            <meta charset="utf-8">
+            <meta name="viewport" content="width=device-width, initial-scale=1">
+            <meta http-equiv="refresh" content="0;url=examples/web/showcase.html">
+            <title>Vectolith UI-UX Showcase</title>
+          </head>
+          <body><p>Opening the <a href="examples/web/showcase.html">UI-UX component showcase</a>…</p></body>
+          </html>
+          EOF
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload site artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - name: Deploy showcase
+        id: deployment
+        uses: actions/deploy-pages@v4
