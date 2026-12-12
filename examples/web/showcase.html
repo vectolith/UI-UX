@@ -1,157 +1,142 @@
 <!doctype html>
 <html lang="en" data-theme="dark">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="color-scheme" content="dark light"><title>UI-UX — Component Showcase</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<title>VECTOLITH UI-UX — Components</title>
 <link rel="stylesheet" href="../../packages/tokens/dist/tokens.css">
 <script type="module" src="../../packages/web-components/src/index.js"></script>
 <style>
 :root{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-synthesis:none;text-rendering:optimizeLegibility}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{--bg:#090b12;--panel:#111622;--panel2:#171e2d;--line:#283246;--text:#f2f4fb;--muted:#9ca9bd;--accent:#a78bfa;--accent2:#7c5ce7;--good:#54d6a1;--warn:#f3c66b;--bad:#ff7b8a;margin:0;background:radial-gradient(ellipse at 75% -15%,#33265b 0,transparent 38%),var(--bg);color:var(--text);min-height:100vh}
-html[data-theme=light] body{--bg:#f4f5fa;--panel:#fff;--panel2:#f0eff8;--line:#dfe1eb;--text:#191a26;--muted:#666d7e;--accent:#6941c6;--accent2:#5633ad;--good:#167b59;--warn:#98630a;--bad:#b83248;background:radial-gradient(ellipse at 75% -15%,#e7ddff 0,transparent 40%),var(--bg)}
+body{--bg:#0b0c12;--surface:#141620;--surface2:#1c1e2b;--line:#2b2d3c;--text:#f3f2fa;--muted:#a4a1b5;--accent:#a78bfa;--accent-strong:#7652db;margin:0;min-height:100vh;background:var(--bg);color:var(--text)}
+html[data-theme=light] body{--bg:#f6f5fa;--surface:#fff;--surface2:#f0edf8;--line:#e1ddeb;--text:#211d2c;--muted:#716b80;--accent:#7047c9;--accent-strong:#6740bd}
 button,input,select{font:inherit}
 button{cursor:pointer}
-a{color:inherit;text-decoration:none}
-.shell{display:grid;grid-template-columns:248px minmax(0,1fr);min-height:100vh}
-aside{position:sticky;top:0;height:100vh;overflow:auto;border-right:1px solid var(--line);padding:26px 18px;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(18px)}
-.brand{display:flex;align-items:center;gap:12px;padding:0 10px 28px}
-.mark{width:36px;height:36px;border-radius:12px;background:linear-gradient(145deg,#c4b5fd,#6845d6);display:grid;place-items:center;color:#fff;font-weight:800;box-shadow:0 8px 28px #7c5ce755}
-.brand strong{letter-spacing:.12em;font-size:12px}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:.13em;margin-top:4px}
-.nav-label{color:var(--muted);font-size:10px;letter-spacing:.16em;text-transform:uppercase;padding:16px 10px 8px}
-nav a{display:flex;gap:11px;align-items:center;padding:9px 10px;border-radius:9px;color:var(--muted);font-size:13px}
-nav a:hover,nav a.active{color:var(--text);background:var(--panel2)}
-nav a span{width:19px;color:var(--accent);font-size:11px}
-.aside-foot{position:absolute;bottom:22px;left:28px;color:var(--muted);font-size:11px;line-height:1.6}
-main{width:min(1440px,100%);padding:32px clamp(20px,4vw,64px) 90px;margin:0 auto}
-.topbar{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:54px}
-.crumb{font-size:12px;color:var(--muted)}.top-actions{display:flex;gap:9px;align-items:center}
-.ghost{border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--text);padding:9px 13px;font-size:12px}
-.hero{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:30px;margin-bottom:42px}
-.eyebrow{color:var(--accent);font-size:11px;letter-spacing:.2em;text-transform:uppercase;font-weight:700}
-h1{font-size:clamp(38px,6vw,68px);letter-spacing:-.065em;line-height:.98;margin:16px 0}
-.lede{color:var(--muted);font-size:15px;line-height:1.7;max-width:620px}
-.hero-meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
-.pill{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:7px 11px;font-size:11px;color:var(--muted)}
-.hero-card{width:190px;aspect-ratio:1;border:1px solid #a78bfa55;border-radius:28px;background:linear-gradient(145deg,#a78bfa22,#4d37a822 55%,#171e2d);display:grid;place-items:center;position:relative;overflow:hidden}
-.hero-card:before,.hero-card:after{content:"";position:absolute;border:1px solid #c4b5fd55;border-radius:50%;width:150px;height:150px;transform:rotateX(65deg)}
-.hero-card:after{width:105px;height:105px;transform:rotateY(65deg)}
-.glyph{font-size:56px;color:#c4b5fd;text-shadow:0 0 35px #a78bfa}
-.section{scroll-margin-top:28px;margin-top:56px}
-.section-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:18px}
-.section-head h2{font-size:22px;letter-spacing:-.035em;margin:7px 0}
-.section-head p{font-size:12px;color:var(--muted);margin:0}
-.count{font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.demo{border:1px solid var(--line);background:linear-gradient(145deg,color-mix(in srgb,var(--panel) 96%,white 4%),var(--panel));border-radius:17px;padding:19px;min-width:0;transition:border-color .2s,transform .2s}
-.demo:hover{border-color:color-mix(in srgb,var(--accent) 50%,var(--line));transform:translateY(-2px)}
-.demo.wide{grid-column:1/-1}
-.demo-head{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:16px}
-.demo-head h3{font-size:13px;margin:0;font-weight:650}
-.tag{font:10px ui-monospace,monospace;color:var(--accent);border:1px solid #a78bfa44;border-radius:6px;padding:4px 6px}
-.demo-body{display:flex;gap:12px;align-items:center;flex-wrap:wrap;min-height:44px}
-.demo-body.stack{display:grid;align-items:stretch;gap:13px}
-.note{font-size:11px;color:var(--muted);line-height:1.55;margin-top:13px}
-pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:11px;color:var(--muted);font-size:11px}
-.sample-input{background:var(--bg);border:1px solid var(--line);border-radius:9px;color:var(--text);padding:10px 12px;min-width:180px}
-.sample-btn{border:1px solid var(--line);border-radius:9px;background:var(--panel2);color:var(--text);padding:9px 13px;font-size:12px}
-.sample-btn.primary{background:var(--accent2);color:white;border-color:transparent}
-.avatar-row{display:flex;gap:10px;align-items:center}
-vl-avatar{display:inline-grid;place-items:center;width:42px;height:42px;border-radius:50%;overflow:hidden;background:var(--panel2);border:1px solid var(--line);font-size:12px;font-weight:700}
-vl-avatar::part(avatar){width:100%;height:100%;display:grid;place-items:center}
-vl-avatar img{width:100%;height:100%;object-fit:cover}
-vl-badge::part(badge){display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:5px 9px;font-size:11px;background:var(--panel2)}
-vl-alert::part(alert),vl-toast::part(toast){display:block;padding:11px 13px;border:1px solid var(--line);border-radius:10px;background:var(--panel2);font-size:12px}
-vl-progress{width:min(340px,100%)}vl-progress::part(progress){width:100%;height:8px;accent-color:var(--accent)}
+.page{width:min(1160px,calc(100% - 40px));margin:auto}
+header{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:28px 0;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:12px;font-size:12px;font-weight:750;letter-spacing:.15em}
+.mark{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:linear-gradient(140deg,#c4b5fd,#7652db);color:white;font-size:17px}
+.actions{display:flex;align-items:center;gap:10px}
+.ghost{border:1px solid var(--line);border-radius:9px;background:var(--surface);color:var(--text);padding:9px 12px;font-size:12px}
+.intro{padding:54px 0 34px}
+.eyebrow{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);font-weight:700}
+h1{font-size:clamp(36px,6vw,58px);letter-spacing:-.06em;line-height:1;margin:13px 0}
+.intro p{max-width:660px;color:var(--muted);line-height:1.7;font-size:14px}
+.toolbar{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin:12px 0 30px}
+.search{width:min(340px,100%);padding:10px 13px;border:1px solid var(--line);border-radius:9px;background:var(--surface);color:var(--text)}
+.count{font-size:11px;color:var(--muted)}
+.group{margin:38px 0}
+.group-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:14px}
+h2{font-size:18px;letter-spacing:-.03em;margin:0}
+.group-head p{font-size:11px;color:var(--muted);margin:0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.component{min-width:0;border:1px solid var(--line);border-radius:13px;background:var(--surface);padding:17px}
+.component-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:15px}
+.component h3{font-size:12px;margin:0;font-weight:700}
+.tag{font:10px ui-monospace,monospace;color:var(--accent);letter-spacing:.04em}
+.demo{display:flex;align-items:center;gap:10px;flex-wrap:wrap;min-height:42px}
+.stack{display:grid;gap:12px;align-items:start}
+.note{color:var(--muted);font-size:11px;line-height:1.55;margin:12px 0 0}
+details{margin-top:13px;border-top:1px solid var(--line);padding-top:10px}
+summary{font-size:11px;color:var(--muted);cursor:pointer}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:11px;color:var(--muted);font-size:10px;line-height:1.6;overflow:auto}
+.sample{border:1px solid var(--line);border-radius:8px;background:var(--surface2);color:var(--text);padding:8px 11px;font-size:12px}
+vl-card{display:block;flex:1;min-width:130px}
+vl-card::part(card){padding:14px;border:1px solid var(--line);border-radius:10px;background:var(--surface2);min-height:76px}
+vl-card[material=glass]::part(card){background:color-mix(in srgb,var(--accent) 13%,var(--surface));backdrop-filter:blur(12px)}
+vl-avatar{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--surface2);border:1px solid var(--line);font-size:12px;font-weight:700}
+vl-badge::part(badge){display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:5px 9px;font-size:11px;background:var(--surface2)}
+vl-alert::part(alert),vl-toast::part(toast){display:block;padding:10px 12px;border:1px solid var(--line);border-radius:9px;background:var(--surface2);font-size:12px}
+vl-progress{display:block;width:min(340px,100%)}
 vl-separator{display:block;width:100%;border-top:1px solid var(--line)}
-vl-card{display:block;min-width:150px;flex:1}
-vl-card::part(card){display:block;padding:15px;border:1px solid var(--line);border-radius:13px;background:var(--panel2);min-height:90px}
-vl-card[material=glass]::part(card){background:color-mix(in srgb,var(--accent) 12%,var(--panel));backdrop-filter:blur(12px)}
-vl-tooltip{display:inline-block}
-vl-tooltip [slot]{border-bottom:1px dashed var(--accent);cursor:help}
-vl-accordion{display:block;border:1px solid var(--line);border-radius:9px;padding:11px;background:var(--panel2)}
-vl-breadcrumbs ol{display:flex;gap:9px;list-style:none;padding:0;margin:0;font-size:12px;color:var(--muted)}
-vl-breadcrumbs li+li:before{content:"/";margin-right:9px;color:var(--accent)}
-vl-pagination button{margin:2px;padding:7px 9px;border:1px solid var(--line);border-radius:7px;background:var(--panel2);color:var(--text);font-size:11px}
+vl-accordion{display:block;border:1px solid var(--line);border-radius:9px;padding:11px;background:var(--surface2)}
+vl-breadcrumbs ol{display:flex;gap:8px;list-style:none;padding:0;margin:0;font-size:12px;color:var(--muted)}
+vl-breadcrumbs li+li:before{content:"/";margin-right:8px;color:var(--accent)}
+vl-pagination button{margin:2px;padding:7px 9px;border:1px solid var(--line);border-radius:7px;background:var(--surface2);color:var(--text);font-size:11px}
 vl-radio-group fieldset{border:0;padding:0;margin:0;display:flex;gap:12px;flex-wrap:wrap}
 vl-radio-group legend{font-size:11px;color:var(--muted);margin-bottom:8px}
-vl-select select{display:block;margin-top:6px;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:9px;min-width:180px}
+vl-select select{display:block;margin-top:6px;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:9px;min-width:170px}
 vl-slider input{display:block;width:230px;margin-top:8px}
-.footer{border-top:1px solid var(--line);margin-top:70px;padding-top:20px;color:var(--muted);font-size:11px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-@media(max-width:850px){.shell{grid-template-columns:1fr}aside{position:relative;height:auto;border-right:0;border-bottom:1px solid var(--line);padding:14px 18px}.brand{padding-bottom:12px}.nav-label,.aside-foot{display:none}nav{display:flex;overflow:auto;gap:4px}nav a{white-space:nowrap;padding:8px}.hero{grid-template-columns:1fr}.hero-card{display:none}.topbar{margin-bottom:35px}.grid{grid-template-columns:1fr}main{padding-top:22px}.section{margin-top:42px}}
+footer{border-top:1px solid var(--line);padding:22px 0 38px;color:var(--muted);font-size:10px;letter-spacing:.08em;margin-top:55px}
+@media(max-width:700px){.grid{grid-template-columns:1fr}.intro{padding-top:38px}.page{width:min(100% - 28px,1160px)}header{padding:18px 0}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
-<div class="shell">
-<aside>
- <div class="brand"><div class="mark">V</div><div><strong>VECTOLITH</strong><small>UI-UX SYSTEM / 0.1</small></div></div>
- <div class="nav-label">Foundations</div><nav>
-  <a class="active" href="#overview"><span>✳</span>Overview</a><a href="#actions"><span>01</span>Actions</a><a href="#forms"><span>02</span>Form controls</a><a href="#feedback"><span>03</span>Feedback</a><a href="#surfaces"><span>04</span>Surfaces</a><a href="#navigation"><span>05</span>Navigation</a><a href="#disclosure"><span>06</span>Disclosure</a>
- </nav>
- <div class="aside-foot">INDEPENDENT COMPONENT FRAMEWORK<br>Designed for platform-native expression.</div>
-</aside>
+<div class="page">
+<header><div class="brand"><span class="mark">V</span><span>VECTOLITH <span style="color:var(--muted);font-weight:500">/ UI-UX</span></span></div><div class="actions"><span class="count">COMPONENT LIBRARY · 0.1</span><button class="ghost" id="theme-toggle" type="button">Light theme</button></div></header>
 <main>
- <div class="topbar"><div class="crumb">UI-UX <span style="color:var(--accent)">/</span> Component library <span style="color:var(--accent)">/</span> Showcase</div><div class="top-actions"><span class="pill">20 foundations</span><button class="ghost" id="theme-toggle" type="button">☼ Light mode</button></div></div>
- <header class="hero" id="overview">
-  <div><div class="eyebrow">Component library · 2026</div><h1>Interfaces,<br><span style="color:var(--accent)">composed.</span></h1><p class="lede">A component-only UI/UX system built around clear contracts, deliberate interaction, and native platform expression. Explore the web reference adapter below.</p><div class="hero-meta"><span class="pill">20 core components</span><span class="pill">Web Components</span><span class="pill">Apple + Android adapters</span><span class="pill">Accessible by contract</span></div></div>
-  <div class="hero-card" aria-hidden="true"><div class="glyph">V</div></div>
- </header>
+<section class="intro"><div class="eyebrow">Reusable interface foundations</div><h1>Components.<br><span style="color:var(--accent)">Nothing else.</span></h1><p>A visual catalogue of the UI-UX component system. Explore each component, try its states and variants, and expand the implementation example. This is a component preview—not a product dashboard.</p></section>
+<div class="toolbar"><input class="search" id="filter" type="search" placeholder="Find a component…" aria-label="Filter components"><span class="count" id="visible-count">20 components</span></div>
 
- <section class="section" id="actions"><div class="section-head"><div><div class="eyebrow">01 / Action</div><h2>Actions & triggers</h2><p>Clear hierarchy, explicit intent, predictable activation.</p></div><span class="count">01—02</span></div>
- <div class="grid">
-  <article class="demo wide"><div class="demo-head"><h3>Button</h3><span class="tag">VL-BUTTON</span></div><div class="demo-body"><vl-button variant="primary">Continue</vl-button><vl-button variant="secondary">Secondary</vl-button><vl-button variant="tertiary">Tertiary</vl-button><vl-button variant="danger">Delete item</vl-button><vl-button size="small">Compact</vl-button><vl-button size="large">Large action</vl-button><vl-button disabled>Disabled</vl-button><vl-button loading>Loading</vl-button></div><p class="note">Variants, sizes, loading and disabled states. Loading blocks duplicate activation and exposes busy state.</p></article>
-  <article class="demo"><div class="demo-head"><h3>Tooltip</h3><span class="tag">VL-TOOLTIP</span></div><div class="demo-body"><vl-tooltip content="A short contextual hint"><button class="sample-btn">Hover or focus me</button></vl-tooltip></div><p class="note">Appears on pointer hover and keyboard focus. Escape dismisses the hint.</p></article>
- </div></section>
+<section class="group" data-group><div class="group-head"><h2>Actions</h2><p>Activation and contextual help</p></div><div class="grid">
+<article class="component" data-name="button"><div class="component-head"><h3>Button</h3><span class="tag">VL-BUTTON</span></div><div class="demo"><vl-button variant="primary">Primary</vl-button><vl-button variant="secondary">Secondary</vl-button><vl-button variant="tertiary">Tertiary</vl-button><vl-button variant="danger">Danger</vl-button><vl-button size="small">Small</vl-button><vl-button size="large">Large</vl-button><vl-button disabled>Disabled</vl-button><vl-button loading>Loading</vl-button></div><details><summary>View markup</summary><pre>&lt;vl-button variant="primary"&gt;Primary&lt;/vl-button&gt;
+&lt;vl-button variant="secondary"&gt;Secondary&lt;/vl-button&gt;
+&lt;vl-button size="large"&gt;Large&lt;/vl-button&gt;
+&lt;vl-button disabled&gt;Disabled&lt;/vl-button&gt;</pre></details></article>
+<article class="component" data-name="tooltip"><div class="component-head"><h3>Tooltip</h3><span class="tag">VL-TOOLTIP</span></div><div class="demo"><vl-tooltip content="A contextual hint"><button class="sample">Hover or focus</button></vl-tooltip></div><details><summary>View markup</summary><pre>&lt;vl-tooltip content="A contextual hint"&gt;
+  &lt;button&gt;Hover or focus&lt;/button&gt;
+&lt;/vl-tooltip&gt;</pre></details></article>
+</div></section>
 
- <section class="section" id="forms"><div class="section-head"><div><div class="eyebrow">02 / Input</div><h2>Form controls</h2><p>Native input behavior with consistent labels, validation and state.</p></div><span class="count">03—08</span></div>
- <div class="grid">
-  <article class="demo"><div class="demo-head"><h3>Text field</h3><span class="tag">VL-TEXT-FIELD</span></div><div class="demo-body stack"><vl-text-field label="Workspace name" description="A name people will recognize." placeholder="e.g. Studio North"></vl-text-field><vl-text-field label="Email address" value="not-an-email" type="email" invalid error-message="Enter a valid email address."></vl-text-field></div></article>
-  <article class="demo"><div class="demo-head"><h3>Checkbox</h3><span class="tag">VL-CHECKBOX</span></div><div class="demo-body stack"><vl-checkbox default-checked checked>Enable project updates</vl-checkbox><vl-checkbox>Send product announcements</vl-checkbox><vl-checkbox disabled>Unavailable option</vl-checkbox></div></article>
-  <article class="demo"><div class="demo-head"><h3>Switch</h3><span class="tag">VL-SWITCH</span></div><div class="demo-body stack"><vl-switch default-checked checked>Automatic backups</vl-switch><vl-switch>Reduce motion</vl-switch><vl-switch disabled>Managed by administrator</vl-switch></div></article>
-  <article class="demo"><div class="demo-head"><h3>Radio group</h3><span class="tag">VL-RADIO-GROUP</span></div><div class="demo-body"><vl-radio-group label="Density" name="density" value="comfortable"><label><input type="radio" value="compact"> Compact</label><label><input type="radio" value="comfortable"> Comfortable</label><label><input type="radio" value="spacious"> Spacious</label></vl-radio-group></div></article>
-  <article class="demo"><div class="demo-head"><h3>Select</h3><span class="tag">VL-SELECT</span></div><div class="demo-body"><vl-select label="Appearance" name="appearance" placeholder="Choose a theme" value="system"><option value="light">Light</option><option value="dark">Dark</option><option value="system">System</option></vl-select></div></article>
-  <article class="demo"><div class="demo-head"><h3>Slider</h3><span class="tag">VL-SLIDER</span></div><div class="demo-body stack"><vl-slider label="Interface scale" min="80" max="120" value="100" step="5"></vl-slider><span class="note">Adjustable range with keyboard support.</span></div></article>
- </div></section>
+<section class="group" data-group><div class="group-head"><h2>Form controls</h2><p>Input, selection and adjustment</p></div><div class="grid">
+<article class="component" data-name="text field"><div class="component-head"><h3>Text Field</h3><span class="tag">VL-TEXT-FIELD</span></div><div class="demo stack"><vl-text-field label="Full name" placeholder="Enter your name"></vl-text-field><vl-text-field label="Email" type="email" value="invalid-email" invalid error-message="Enter a valid email."></vl-text-field></div><details><summary>View markup</summary><pre>&lt;vl-text-field label="Full name" placeholder="Enter your name"&gt;&lt;/vl-text-field&gt;</pre></details></article>
+<article class="component" data-name="checkbox"><div class="component-head"><h3>Checkbox</h3><span class="tag">VL-CHECKBOX</span></div><div class="demo stack"><vl-checkbox default-checked checked>Selected option</vl-checkbox><vl-checkbox>Unselected option</vl-checkbox><vl-checkbox disabled>Disabled option</vl-checkbox></div><details><summary>View markup</summary><pre>&lt;vl-checkbox checked&gt;Selected option&lt;/vl-checkbox&gt;</pre></details></article>
+<article class="component" data-name="switch toggle"><div class="component-head"><h3>Switch</h3><span class="tag">VL-SWITCH</span></div><div class="demo stack"><vl-switch default-checked checked>Enabled</vl-switch><vl-switch>Disabled state</vl-switch></div><details><summary>View markup</summary><pre>&lt;vl-switch checked&gt;Enabled&lt;/vl-switch&gt;</pre></details></article>
+<article class="component" data-name="radio group"><div class="component-head"><h3>Radio Group</h3><span class="tag">VL-RADIO-GROUP</span></div><div class="demo"><vl-radio-group label="Density" name="density" value="comfortable"><label><input type="radio" value="compact">Compact</label><label><input type="radio" value="comfortable">Comfortable</label><label><input type="radio" value="spacious">Spacious</label></vl-radio-group></div><details><summary>View markup</summary><pre>&lt;vl-radio-group label="Density" name="density" value="comfortable"&gt;
+  &lt;label&gt;&lt;input type="radio" value="compact"&gt;Compact&lt;/label&gt;
+  &lt;label&gt;&lt;input type="radio" value="comfortable"&gt;Comfortable&lt;/label&gt;
+&lt;/vl-radio-group&gt;</pre></details></article>
+<article class="component" data-name="select"><div class="component-head"><h3>Select</h3><span class="tag">VL-SELECT</span></div><div class="demo"><vl-select label="Theme" name="theme" value="system"><option value="light">Light</option><option value="dark">Dark</option><option value="system">System</option></vl-select></div><details><summary>View markup</summary><pre>&lt;vl-select label="Theme" value="system"&gt;
+  &lt;option value="light"&gt;Light&lt;/option&gt;
+  &lt;option value="dark"&gt;Dark&lt;/option&gt;
+&lt;/vl-select&gt;</pre></details></article>
+<article class="component" data-name="slider"><div class="component-head"><h3>Slider</h3><span class="tag">VL-SLIDER</span></div><div class="demo"><vl-slider label="Scale" min="80" max="120" value="100" step="5"></vl-slider></div><details><summary>View markup</summary><pre>&lt;vl-slider label="Scale" min="80" max="120" value="100" step="5"&gt;&lt;/vl-slider&gt;</pre></details></article>
+</div></section>
 
- <section class="section" id="feedback"><div class="section-head"><div><div class="eyebrow">03 / Status</div><h2>Feedback & status</h2><p>Communicate system state without interrupting the user's flow.</p></div><span class="count">09—13</span></div>
- <div class="grid">
-  <article class="demo"><div class="demo-head"><h3>Badge</h3><span class="tag">VL-BADGE</span></div><div class="demo-body"><vl-badge variant="success">Operational</vl-badge><vl-badge variant="warning">Review needed</vl-badge><vl-badge variant="danger">Failed</vl-badge><vl-badge>Draft</vl-badge></div></article>
-  <article class="demo"><div class="demo-head"><h3>Progress</h3><span class="tag">VL-PROGRESS</span></div><div class="demo-body stack"><vl-progress value="68" max="100" label="Upload progress"></vl-progress><span class="note">68% · Uploading assets</span><vl-progress max="100" label="Indeterminate progress"></vl-progress></div></article>
-  <article class="demo"><div class="demo-head"><h3>Alert</h3><span class="tag">VL-ALERT</span></div><div class="demo-body stack"><vl-alert variant="info">A new version is available.</vl-alert><vl-alert variant="success">Your changes have been saved.</vl-alert><vl-alert variant="error">Connection could not be established.</vl-alert></div></article>
-  <article class="demo"><div class="demo-head"><h3>Toast</h3><span class="tag">VL-TOAST</span></div><div class="demo-body stack"><vl-toast variant="success">Changes saved successfully.</vl-toast><vl-toast>Background sync is complete.</vl-toast></div><p class="note">Inline reference rendering; production adapters should provide managed placement and dismissal lifecycle.</p></article>
- </div></section>
+<section class="group" data-group><div class="group-head"><h2>Feedback</h2><p>State, status and progress</p></div><div class="grid">
+<article class="component" data-name="badge"><div class="component-head"><h3>Badge</h3><span class="tag">VL-BADGE</span></div><div class="demo"><vl-badge variant="success">Success</vl-badge><vl-badge variant="warning">Warning</vl-badge><vl-badge variant="danger">Error</vl-badge><vl-badge>Neutral</vl-badge></div><details><summary>View markup</summary><pre>&lt;vl-badge variant="success"&gt;Success&lt;/vl-badge&gt;</pre></details></article>
+<article class="component" data-name="progress"><div class="component-head"><h3>Progress</h3><span class="tag">VL-PROGRESS</span></div><div class="demo stack"><vl-progress value="68" max="100" label="Progress"></vl-progress><vl-progress max="100" label="Indeterminate"></vl-progress></div><details><summary>View markup</summary><pre>&lt;vl-progress value="68" max="100" label="Progress"&gt;&lt;/vl-progress&gt;</pre></details></article>
+<article class="component" data-name="alert"><div class="component-head"><h3>Alert</h3><span class="tag">VL-ALERT</span></div><div class="demo stack"><vl-alert variant="info">Informational message.</vl-alert><vl-alert variant="success">Operation completed.</vl-alert><vl-alert variant="error">Something went wrong.</vl-alert></div><details><summary>View markup</summary><pre>&lt;vl-alert variant="info"&gt;Informational message.&lt;/vl-alert&gt;</pre></details></article>
+<article class="component" data-name="toast"><div class="component-head"><h3>Toast</h3><span class="tag">VL-TOAST</span></div><div class="demo stack"><vl-toast variant="success">Saved successfully.</vl-toast><vl-toast>Sync complete.</vl-toast></div><details><summary>View markup</summary><pre>&lt;vl-toast variant="success"&gt;Saved successfully.&lt;/vl-toast&gt;</pre></details></article>
+</div></section>
 
- <section class="section" id="surfaces"><div class="section-head"><div><div class="eyebrow">04 / Container</div><h2>Surfaces & identity</h2><p>Material hierarchy and human-readable identity.</p></div><span class="count">14—16</span></div>
- <div class="grid">
-  <article class="demo wide"><div class="demo-head"><h3>Card materials</h3><span class="tag">VL-CARD</span></div><div class="demo-body"><vl-card material="solid"><strong>Solid surface</strong><p class="note">Quiet, opaque foundation.</p></vl-card><vl-card material="elevated"><strong>Elevated surface</strong><p class="note">Raised hierarchy and depth.</p></vl-card><vl-card material="glass"><strong>Glass material</strong><p class="note">Translucent where supported.</p></vl-card></div></article>
-  <article class="demo"><div class="demo-head"><h3>Avatar</h3><span class="tag">VL-AVATAR</span></div><div class="demo-body avatar-row"><vl-avatar label="Vectolith">V</vl-avatar><vl-avatar label="Design system">UX</vl-avatar><vl-avatar label="User initials">JD</vl-avatar><span class="note">Initials and image-backed identity.</span></div></article>
-  <article class="demo"><div class="demo-head"><h3>Separator</h3><span class="tag">VL-SEPARATOR</span></div><div class="demo-body stack"><span class="note">Section above</span><vl-separator></vl-separator><span class="note">Section below</span></div></article>
- </div></section>
+<section class="group" data-group><div class="group-head"><h2>Surfaces & identity</h2><p>Containers and visual identity</p></div><div class="grid">
+<article class="component" data-name="card"><div class="component-head"><h3>Card</h3><span class="tag">VL-CARD</span></div><div class="demo"><vl-card material="solid"><strong>Solid</strong></vl-card><vl-card material="elevated"><strong>Elevated</strong></vl-card><vl-card material="glass"><strong>Glass</strong></vl-card></div><details><summary>View markup</summary><pre>&lt;vl-card material="solid"&gt;Content&lt;/vl-card&gt;
+&lt;vl-card material="elevated"&gt;Content&lt;/vl-card&gt;</pre></details></article>
+<article class="component" data-name="avatar"><div class="component-head"><h3>Avatar</h3><span class="tag">VL-AVATAR</span></div><div class="demo"><vl-avatar label="Vectolith">V</vl-avatar><vl-avatar label="Design">UX</vl-avatar><vl-avatar label="User">JD</vl-avatar></div><details><summary>View markup</summary><pre>&lt;vl-avatar label="Vectolith"&gt;V&lt;/vl-avatar&gt;</pre></details></article>
+<article class="component" data-name="separator"><div class="component-head"><h3>Separator</h3><span class="tag">VL-SEPARATOR</span></div><div class="demo stack"><span class="note">Content above</span><vl-separator></vl-separator><span class="note">Content below</span></div><details><summary>View markup</summary><pre>&lt;vl-separator&gt;&lt;/vl-separator&gt;</pre></details></article>
+</div></section>
 
- <section class="section" id="navigation"><div class="section-head"><div><div class="eyebrow">05 / Navigation</div><h2>Navigation patterns</h2><p>Orientation, selection and location are always explicit.</p></div><span class="count">17—18</span></div>
- <div class="grid">
-  <article class="demo"><div class="demo-head"><h3>Tabs</h3><span class="tag">VL-TABS</span></div><div class="demo-body stack"><vl-tabs label="Preview sections" selected="0"><span data-tab>Overview</span><span data-tab>Details</span><span data-tab>Activity</span><article data-panel><strong>Overview</strong><p class="note">A concise summary of the selected item.</p></article><article data-panel><strong>Details</strong><p class="note">Structured properties and metadata.</p></article><article data-panel><strong>Activity</strong><p class="note">Recent events and history.</p></article></vl-tabs></div></article>
-  <article class="demo"><div class="demo-head"><h3>Breadcrumbs</h3><span class="tag">VL-BREADCRUMBS</span></div><div class="demo-body"><vl-breadcrumbs label="Breadcrumb"><li>Library</li><li>Components</li><li aria-current="page">Buttons</li></vl-breadcrumbs></div></article>
-  <article class="demo wide"><div class="demo-head"><h3>Pagination</h3><span class="tag">VL-PAGINATION</span></div><div class="demo-body"><vl-pagination label="Example pages" current="4" total="12"></vl-pagination></div><p class="note">Navigate pages with a current-page announcement and disabled boundary controls.</p></article>
- </div></section>
+<section class="group" data-group><div class="group-head"><h2>Navigation</h2><p>Orientation and movement</p></div><div class="grid">
+<article class="component" data-name="tabs"><div class="component-head"><h3>Tabs</h3><span class="tag">VL-TABS</span></div><div class="demo stack"><vl-tabs label="Sections" selected="0"><span data-tab>Overview</span><span data-tab>Details</span><span data-tab>Activity</span><article data-panel>Overview panel content.</article><article data-panel>Details panel content.</article><article data-panel>Activity panel content.</article></vl-tabs></div><details><summary>View markup</summary><pre>&lt;vl-tabs label="Sections" selected="0"&gt;
+  &lt;span data-tab&gt;Overview&lt;/span&gt;
+  &lt;span data-tab&gt;Details&lt;/span&gt;
+  &lt;article data-panel&gt;Overview panel content.&lt;/article&gt;
+&lt;/vl-tabs&gt;</pre></details></article>
+<article class="component" data-name="breadcrumbs"><div class="component-head"><h3>Breadcrumbs</h3><span class="tag">VL-BREADCRUMBS</span></div><div class="demo"><vl-breadcrumbs label="Breadcrumb"><li>Library</li><li>Components</li><li aria-current="page">Button</li></vl-breadcrumbs></div><details><summary>View markup</summary><pre>&lt;vl-breadcrumbs label="Breadcrumb"&gt;
+  &lt;li&gt;Library&lt;/li&gt;&lt;li&gt;Components&lt;/li&gt;&lt;li aria-current="page"&gt;Button&lt;/li&gt;
+&lt;/vl-breadcrumbs&gt;</pre></details></article>
+<article class="component" data-name="pagination"><div class="component-head"><h3>Pagination</h3><span class="tag">VL-PAGINATION</span></div><div class="demo"><vl-pagination label="Pages" current="4" total="12"></vl-pagination></div><details><summary>View markup</summary><pre>&lt;vl-pagination label="Pages" current="4" total="12"&gt;&lt;/vl-pagination&gt;</pre></details></article>
+</div></section>
 
- <section class="section" id="disclosure"><div class="section-head"><div><div class="eyebrow">06 / Disclosure</div><h2>Disclosure & overlays</h2><p>Reveal detail progressively and keep modal interaction intentional.</p></div><span class="count">19—20</span></div>
- <div class="grid">
-  <article class="demo"><div class="demo-head"><h3>Accordion</h3><span class="tag">VL-ACCORDION</span></div><div class="demo-body stack"><vl-accordion label="What is a component contract?" open>A shared description of anatomy, properties, variants, states, events and accessibility expectations.</vl-accordion><vl-accordion label="Are adapters visually identical?">No. Each platform should express shared semantics through native conventions.</vl-accordion></div></article>
-  <article class="demo"><div class="demo-head"><h3>Dialog</h3><span class="tag">VL-DIALOG</span></div><div class="demo-body"><vl-button id="show-dialog" variant="primary">Open dialog</vl-button><vl-dialog id="demo-dialog" label="Publish changes"><h3>Publish changes?</h3><p class="note">Your updated component library will be available to the team.</p><div class="demo-body"><vl-button id="cancel-dialog" variant="secondary">Cancel</vl-button><vl-button id="confirm-dialog" variant="primary">Publish</vl-button></div></vl-dialog></div></article>
- </div></section>
- <footer class="footer"><span>VECTOLITH UI-UX · COMPONENT SHOWCASE</span><span>Reference web adapter · Experimental / 0.1</span></footer>
+<section class="group" data-group><div class="group-head"><h2>Disclosure</h2><p>Progressive detail and modal interaction</p></div><div class="grid">
+<article class="component" data-name="accordion"><div class="component-head"><h3>Accordion</h3><span class="tag">VL-ACCORDION</span></div><div class="demo stack"><vl-accordion label="Component anatomy" open>Each component defines its structure, properties, variants, states and events.</vl-accordion><vl-accordion label="Platform behavior">Adapters express shared semantics using native platform conventions.</vl-accordion></div><details><summary>View markup</summary><pre>&lt;vl-accordion label="Component anatomy" open&gt;Details&lt;/vl-accordion&gt;</pre></details></article>
+<article class="component" data-name="dialog"><div class="component-head"><h3>Dialog</h3><span class="tag">VL-DIALOG</span></div><div class="demo"><vl-button id="open-dialog" variant="primary">Open dialog</vl-button><vl-dialog id="demo-dialog" label="Example dialog"><h3>Dialog component</h3><p class="note">A modal interaction rendered with the native dialog element.</p><vl-button id="close-dialog" variant="secondary">Close</vl-button></vl-dialog></div><details><summary>View markup</summary><pre>&lt;vl-dialog label="Example dialog"&gt;Dialog content&lt;/vl-dialog&gt;</pre></details></article>
+</div></section>
 </main>
+<footer>VECTOLITH UI-UX · STANDALONE COMPONENT SYSTEM · WEB REFERENCE ADAPTER</footer>
 </div>
 <script type="module">
-const html=document.documentElement;
-document.querySelector("#theme-toggle").addEventListener("click",()=>{const next=html.dataset.theme==="dark"?"light":"dark";html.dataset.theme=next;document.querySelector("#theme-toggle").textContent=next==="dark"?"☼ Light mode":"☾ Dark mode";});
+const root=document.documentElement;
+document.querySelector("#theme-toggle").addEventListener("click",()=>{const next=root.dataset.theme==="dark"?"light":"dark";root.dataset.theme=next;document.querySelector("#theme-toggle").textContent=next==="dark"?"Light theme":"Dark theme";});
 const dialog=document.querySelector("#demo-dialog");
-document.querySelector("#show-dialog").addEventListener("vl-activate",()=>dialog.show());
-document.querySelector("#cancel-dialog").addEventListener("vl-activate",()=>dialog.close());
-document.querySelector("#confirm-dialog").addEventListener("vl-activate",()=>dialog.close());
-document.querySelectorAll("nav a").forEach(link=>link.addEventListener("click",()=>{document.querySelectorAll("nav a").forEach(item=>item.classList.remove("active"));link.classList.add("active");}));
+document.querySelector("#open-dialog").addEventListener("vl-activate",()=>dialog.show());
+document.querySelector("#close-dialog").addEventListener("vl-activate",()=>dialog.close());
+const filter=document.querySelector("#filter"),cards=[...document.querySelectorAll(".component")],groups=[...document.querySelectorAll("[data-group]")],count=document.querySelector("#visible-count");
+filter.addEventListener("input",()=>{const q=filter.value.trim().toLowerCase();let visible=0;for(const card of cards){const show=card.dataset.name.includes(q);card.hidden=!show;if(show)visible++;}for(const group of groups)group.hidden=!group.querySelector(".component:not([hidden])");count.textContent=visible+" component"+(visible===1?"":"s");});
 </script>
-</body></html>
+</body>
+</html>
