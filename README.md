@@ -58,7 +58,7 @@ tools/                       Local specification validation
 
 The web components are styled as their own Apple-lookalike controls — there is no second layer and no parallel set of elements. `vl-button`, `vl-switch`, `vl-text-field`, `vl-tabs`, `vl-card`, `vl-dialog`, `vl-select`, `vl-slider` and the rest render with HIG proportions and materials out of the box: a 44pt minimum hit target, 51x31 switches, segmented-control tabs, filled 10px-radius fields, 16px cards and a blurred sheet dialog.
 
-Everything resolves through `--vl-*` tokens, so a host app or a theme such as `specs/tokens/apple-hig.tokens.json` overrides the look without touching the components. Light and dark appearances follow `prefers-color-scheme`, with reduced-transparency and forced-colors fallbacks. Clean-room code: no Apple assets, fonts or stylesheets.
+There is one token document (`specs/tokens/core.tokens.json`) carrying light values and a dark map, and every component reads it directly — no theme layer, no override pass. Light and dark appearances follow `prefers-color-scheme`, with reduced-transparency and forced-colors fallbacks. Clean-room code: no Apple assets, fonts or stylesheets.
 
 ## Implemented
 

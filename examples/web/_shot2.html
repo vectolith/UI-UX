@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vectolith components</title>
+  <link rel="stylesheet" href="/packages/tokens/dist/tokens.css">
+  <style>
+    body { margin: 0; padding: 32px; background: #f2f2f7; font-family: -apple-system, "Segoe UI", Roboto, sans-serif; }
+    @media (prefers-color-scheme: dark) { body { background: #000; } }
+    .grid { display: grid; gap: 20px; max-width: 640px; }
+    .row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+    h1 { font-size: 28px; margin: 0 0 4px; font-weight: 700; letter-spacing: -0.02em; }
+  </style>
+</head>
+<body>
+<div class="grid">
+  <h1>Components</h1>
+  <div class="row">
+    <vl-button>Default</vl-button>
+    <vl-button variant="primary">Continue</vl-button>
+    <vl-button variant="tertiary">Cancel</vl-button>
+    <vl-button variant="danger">Delete</vl-button>
+  </div>
+  <vl-card material="elevated">
+    <vl-text-field label="Full name" placeholder="Ganiyu" description="As it appears on your ID"></vl-text-field>
+  </vl-card>
+  <vl-card>
+    <div class="row"><vl-switch checked>Wi-Fi</vl-switch><vl-checkbox checked>Remember me</vl-checkbox></div>
+  </vl-card>
+  <vl-tabs label="Sections">
+    <button data-tab>Library</button>
+    <button data-tab>Albums</button>
+    <button data-tab>Radio</button>
+    <div data-panel>Library panel</div>
+    <div data-panel>Albums panel</div>
+    <div data-panel>Radio panel</div>
+  </vl-tabs>
+  <div class="row">
+    <vl-badge variant="success">Active</vl-badge>
+    <vl-badge>New</vl-badge>
+    <vl-avatar label="Ganiyu">GS</vl-avatar>
+    <vl-progress value="64" label="Progress"></vl-progress>
+  </div>
+  <vl-alert variant="warning">Your card hold clears in 7 days.</vl-alert>
+  <vl-accordion label="Advanced">Hidden details.</vl-accordion>
+  <vl-select label="Region" placeholder="Choose">
+    <option value="ng">Nigeria</option>
+    <option value="us">United States</option>
+  </vl-select>
+  <vl-slider label="Volume" value="40"></vl-slider>
+  <vl-separator></vl-separator>
+</div>
+<script type="module" src="/packages/web-components/src/index.js"></script>
+</body>
+</html>
