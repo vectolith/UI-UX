@@ -7,7 +7,9 @@
 The document carries two appearances in the same file:
 
 - `tokens` — the light appearance, which is also what `:root` gets.
-- `dark` — the same token names with dark values, which `packages/tokens/src/build.mjs` emits inside `@media (prefers-color-scheme: dark)`.
+- `dark` — the same token names with dark values, which `packages/tokens/src/build.mjs` emits inside `@media (prefers-color-scheme: dark)` and again as an explicit `[data-vl-appearance="dark"]` block.
+
+Light resolves to a white canvas and dark to a black one, and the dark media block is written as `:root:not([data-vl-appearance="light"])` so pinning the light appearance on a dark system still wins. Any host page can pin one appearance with `<html data-vl-appearance="light">` (or `dark`) and every component inside follows, which is how the showcase page keeps its own background and the components on the same ground.
 
 So one stylesheet serves both appearances with no attribute and no second file. A host that wants a different look overrides the custom properties directly on `:root` or a wrapper; nothing has to be re-registered.
 

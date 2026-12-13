@@ -9,10 +9,12 @@ test("exports CSS and native interchange formats from canonical tokens", async (
   const css = await readFile(new URL("../dist/tokens.css", import.meta.url), "utf8");
   const android = JSON.parse(await readFile(new URL("../dist/tokens.android.json", import.meta.url), "utf8"));
   const swift = JSON.parse(await readFile(new URL("../dist/tokens.swift.json", import.meta.url), "utf8"));
-      assert.match(css, /--vl-color-canvas: #FFFFFF;/);
+      assert.match(css, /:root,\n\[data-vl-appearance="light"\] \{\n  color-scheme: light;\n  --vl-color-canvas: #FFFFFF;/);
       assert.match(css, /--vl-color-surface-glass: rgba\(255, 255, 255, 0\.72\);/);
       assert.match(css, /--vl-dimension-material-blur: 20px;/);
-      assert.match(css, /@media \(prefers-color-scheme: dark\) \{\n  :root \{\n    --vl-color-canvas: #000000;/);
+      // Dark follows the system by default, and can be pinned explicitly.
+      assert.match(css, /@media \(prefers-color-scheme: dark\) \{\n  :root:not\(\[data-vl-appearance="light"\]\) \{\n    color-scheme: dark;\n    --vl-color-canvas: #000000;/);
+      assert.match(css, /\[data-vl-appearance="dark"\] \{\n  color-scheme: dark;\n  --vl-color-canvas: #000000;/);
   assert.ok(android.resources.color_canvas);
   assert.ok(android.resources.color_surface_glass);
       assert.equal(android.resources.dimension_material_blur.value, "20px");

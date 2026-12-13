@@ -36,19 +36,30 @@ const cssValue = (token) => {
 
 const entries = Object.entries(document.tokens);
 const darkEntries = Object.entries(document.dark ?? {});
-const block = (selector, list) => [
+const block = (selector, list, scheme) => [
   `${selector} {`,
+  `  color-scheme: ${scheme};`,
   ...list.map(([name, token]) => `  --vl-${kebab(name)}: ${cssValue(token)};`),
   "}"
 ];
 
-// The dark appearance is a plain map of the same token names, emitted as a
-// prefers-color-scheme block over :root. No selector, attribute or theme step.
+// Light is the default on :root. The dark map applies on prefers-color-scheme,
+// and either appearance can be pinned with [data-vl-appearance] on any ancestor
+// so a host page and the components inside it always agree.
+const FORCED_LIGHT = '[data-vl-appearance="light"]';
+const FORCED_DARK = '[data-vl-appearance="dark"]';
 const css = [
   "/* Generated from specs/tokens/core.tokens.json. Do not edit by hand. */",
-  ...block(":root", entries),
+  ...block(`:root,\n${FORCED_LIGHT}`, entries, "light"),
   ...(darkEntries.length > 0
-    ? ["", "@media (prefers-color-scheme: dark) {", ...block(":root", darkEntries).map((line) => (line ? `  ${line}` : line)), "}"]
+    ? [
+        "",
+        "@media (prefers-color-scheme: dark) {",
+        ...block(`:root:not(${FORCED_LIGHT})`, darkEntries, "dark").map((line) => (line ? `  ${line}` : line)),
+        "}",
+        "",
+        ...block(FORCED_DARK, darkEntries, "dark")
+      ]
     : []),
   ""
 ].join("\n");

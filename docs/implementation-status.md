@@ -9,7 +9,7 @@ This document records repository artifacts separately from planned work. UI-UX i
 - Component contracts for button, text field, checkbox, switch, dialog, tabs, tooltip, radio group, select, slider, progress, alert, toast, accordion, breadcrumbs, pagination, badge, card, avatar, and separator.
 - Composite-component contracts for command palette and data table.
 - TypeScript structural validators and type definitions.
-- CSS and native interchange token export from that single document, with the dark map emitted as a `prefers-color-scheme` block.
+- CSS and native interchange token export from that single document, with the dark map emitted as a `prefers-color-scheme` block and either appearance pinnable through `[data-vl-appearance]`.
 - Web Component adapters registered for all 20 foundational contracts. Registration tests cover exports, completeness, idempotency, registry absence, and selected component attributes. Several elements remain semantic/native shells and are not yet contract-complete.
 - Opt-in Card material variants (solid, elevated, glass) backed by semantic tokens, with opaque, reduced-transparency, and forced-colors fallbacks.
 - Web adapter improvements for button loading/disabled/busy semantics, text-field native constraint and autocomplete attributes, checkbox/switch description association, and dialog modal-by-default behavior with accessible naming references.
@@ -19,8 +19,8 @@ This document records repository artifacts separately from planned work. UI-UX i
 - Figma-first component authoring workflow and optional spatial component interaction specifications.
 - Experimental SwiftUI and Android Compose component adapters, manifests, initial implementations, and CI jobs. Both adapters remain incomplete. The SwiftUI adapter now renders its Carbon Glass palette (obsidian canvas, mint accent, 22pt radius, aurora stops), defined in `VLTheme` inside the adapter rather than in a token theme, on native Apple controls, with Apple's glass effect on iOS 26 and later and a system-material fallback before that.
 
-- The web adapters themselves render Apple-lookalike controls: one stylesheet in `packages/web-components/src/index.js` styles every element (buttons, segmented-control tabs, switches, filled fields, cards, sheets, badges, alerts, toasts, disclosure rows, avatars, sliders) with HIG proportions, materials and a light/dark appearance published through `prefers-color-scheme`, all driven by `--vl-*` tokens so the `apple-hig` theme can override it. There is no separate component layer.
-- Dark-appearance support in the token build: a theme document may publish a `dark` map for the same token names, exported as a `prefers-color-scheme: dark` block in CSS and as `dark` maps in the Android and Swift interchange files.
+- The web adapters themselves render Apple-lookalike controls: one stylesheet in `packages/web-components/src/index.js` styles every element (buttons, segmented-control tabs, switches, filled fields, cards, sheets, badges, alerts, toasts, disclosure rows, avatars, sliders) with HIG proportions, materials and a light/dark appearance published through `prefers-color-scheme`, all driven by `--vl-*` tokens. The components read the tokens directly: no theme override, no separate component layer.
+- Dark-appearance support in the token build: the document publishes a `dark` map for the same token names, exported as a `prefers-color-scheme: dark` block plus an explicit `[data-vl-appearance="dark"]` block in CSS, and as `dark` maps in the Android and Swift interchange files. A page that pins `[data-vl-appearance]` on an ancestor pins every component inside it, so components never sit on the opposite ground.
 - `tools/check_platform_parity.py`: the same contract-variant conformance rule the Apple adapter already enforces, applied to the web and Android adapters. It reports by default and fails with `--strict` while the inventory below is being closed.
 
 ## Known incomplete work

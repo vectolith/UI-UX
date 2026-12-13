@@ -1,5 +1,7 @@
 /* Generated from specs/tokens/core.tokens.json. Do not edit by hand. */
-:root {
+:root,
+[data-vl-appearance="light"] {
+  color-scheme: light;
   --vl-color-canvas: #FFFFFF;
   --vl-color-surface: #F2F2F7;
   --vl-color-surface-elevated: #FFFFFF;
@@ -50,7 +52,8 @@
 }
 
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-vl-appearance="light"]) {
+    color-scheme: dark;
     --vl-color-canvas: #000000;
     --vl-color-surface: #1C1C1E;
     --vl-color-surface-elevated: #2C2C2E;
@@ -69,4 +72,25 @@
     --vl-color-border-glass: rgba(255, 255, 255, 0.12);
     --vl-shadow-material-glass: 0 10px 30px rgba(0, 0, 0, 0.5);
   }
+}
+
+[data-vl-appearance="dark"] {
+  color-scheme: dark;
+  --vl-color-canvas: #000000;
+  --vl-color-surface: #1C1C1E;
+  --vl-color-surface-elevated: #2C2C2E;
+  --vl-color-border: rgba(84, 84, 88, 0.6);
+  --vl-color-border-strong: rgba(120, 120, 128, 0.7);
+  --vl-color-text: #FFFFFF;
+  --vl-color-text-muted: rgba(235, 235, 245, 0.6);
+  --vl-color-text-subtle: rgba(235, 235, 245, 0.3);
+  --vl-color-accent: #0A84FF;
+  --vl-color-accent-strong: #409CFF;
+  --vl-color-focus: #0A84FF;
+  --vl-color-success: #30D158;
+  --vl-color-warning: #FF9F0A;
+  --vl-color-danger: #FF453A;
+  --vl-color-surface-glass: rgba(28, 28, 30, 0.72);
+  --vl-color-border-glass: rgba(255, 255, 255, 0.12);
+  --vl-shadow-material-glass: 0 10px 30px rgba(0, 0, 0, 0.5);
 }

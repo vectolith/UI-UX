@@ -13,7 +13,7 @@ const styles = `
   --vl-hig-label-3: var(--vl-color-text-subtle, rgba(60, 60, 67, .3));
   --vl-hig-separator: var(--vl-color-border, rgba(60, 60, 67, .29));
   --vl-hig-fill: var(--vl-color-surface, #F2F2F7);
-  --vl-hig-fill-2: var(--vl-color-surface-sunken, #EFEFF4);
+  --vl-hig-fill-2: var(--vl-color-surface-elevated, #FFFFFF);
   --vl-hig-background: var(--vl-color-canvas, #FFFFFF);
   --vl-hig-elevated: var(--vl-color-surface-elevated, #FFFFFF);
   --vl-hig-material: var(--vl-color-surface-glass, rgba(255, 255, 255, .72));
@@ -43,29 +43,11 @@ const styles = `
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
-@media (prefers-color-scheme: dark) {
-  :host {
-    --vl-hig-blue: var(--vl-color-accent, #0A84FF);
-    --vl-hig-blue-pressed: var(--vl-color-accent-strong, #0A6FD8);
-    --vl-hig-red: var(--vl-color-danger, #FF453A);
-    --vl-hig-green: var(--vl-color-success, #30D158);
-    --vl-hig-orange: var(--vl-color-warning, #FF9F0A);
-    --vl-hig-label: var(--vl-color-text, #FFFFFF);
-    --vl-hig-label-2: var(--vl-color-text-muted, rgba(235, 235, 245, .6));
-    --vl-hig-label-3: var(--vl-color-text-subtle, rgba(235, 235, 245, .3));
-    --vl-hig-separator: var(--vl-color-border, rgba(84, 84, 88, .6));
-    --vl-hig-fill: var(--vl-color-surface, #1C1C1E);
-    --vl-hig-fill-2: var(--vl-color-surface-sunken, #2C2C2E);
-    --vl-hig-background: var(--vl-color-canvas, #000000);
-    --vl-hig-elevated: var(--vl-color-surface-elevated, #1C1C1E);
-    --vl-hig-material: var(--vl-color-surface-glass, rgba(28, 28, 30, .72));
-    --vl-hig-material-line: var(--vl-color-border-glass, rgba(255, 255, 255, .12));
-    --vl-hig-shadow-1: 0 1px 3px rgba(0, 0, 0, .5);
-    --vl-hig-shadow-2: 0 8px 28px rgba(0, 0, 0, .6);
-    --vl-hig-shadow-3: 0 24px 64px rgba(0, 0, 0, .7);
-  }
-}
+/* No dark block here: the --vl-color-* tokens already switch on
+   prefers-color-scheme and on [data-vl-appearance], so the components follow
+   whatever the page picked instead of guessing from the media query alone. */
 *, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
 button, input, select, textarea { font: inherit; color: inherit; }
 :focus-visible { outline: 3px solid color-mix(in srgb, var(--vl-hig-focus) 55%, transparent); outline-offset: 2px; }
 
@@ -104,14 +86,17 @@ button[data-loading="true"] { cursor: progress; }
 button[data-loading="true"]::after { content: ""; display: inline-block; width: 1em; height: 1em; border: 2px solid currentColor; border-inline-end-color: transparent; border-radius: 50%; animation: vl-spin .8s linear infinite; }
 @keyframes vl-spin { to { transform: rotate(360deg); } }
 
-/* Text fields and selects: 44pt row, filled, grouped look. */
+/* Text fields and selects: label stacked above a 44pt control, never beside it. */
+:host(vl-text-field), :host(vl-select) { display: grid; gap: var(--vl-hig-space-1); align-content: start; }
+:host(vl-text-field) label, :host(vl-select) label { display: block; color: var(--vl-hig-label-2); font-size: var(--vl-hig-type-footnote); }
+:host(vl-text-field) input, :host(vl-select) select { width: 100%; }
 input:not([type="checkbox"]):not([type="radio"]):not([type="range"]), select {
   min-height: 44px;
   max-width: 100%;
   padding: 0 var(--vl-hig-space-3);
   color: var(--vl-hig-label);
-  background: var(--vl-hig-fill);
-  border: 1px solid transparent;
+  background: var(--vl-hig-elevated);
+  border: 1px solid var(--vl-hig-separator);
   border-radius: var(--vl-hig-radius-control);
   font-size: var(--vl-hig-type-body);
   transition: background-color var(--vl-hig-fast) var(--vl-hig-ease), border-color var(--vl-hig-fast) var(--vl-hig-ease);
@@ -140,7 +125,9 @@ input[type="checkbox"][role="switch"] {
   padding: 0;
   border: none;
   border-radius: 999px;
-  background: var(--vl-hig-label-3);
+  /* Solid off-track in both appearances: 14% label over the ground, so it reads
+     on white cards and on near-black ones alike. */
+  background: color-mix(in srgb, var(--vl-hig-label) 14%, transparent);
   cursor: pointer;
   vertical-align: middle;
   transition: background-color var(--vl-hig-normal) var(--vl-hig-ease);
