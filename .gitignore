@@ -1,0 +1,19 @@
+# Dependencies
+node_modules/
+
+# Build and test output
+coverage/
+*.tsbuildinfo
+
+# Platform build output
+.gradle/
+build/
+DerivedData/
+.swiftpm/
+*.xcuserstate
+
+# Editor and OS noise
+.DS_Store
+.idea/
+.vscode/
+*.swp

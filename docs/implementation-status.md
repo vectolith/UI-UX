@@ -19,6 +19,10 @@ This document records repository artifacts separately from planned work. UI-UX i
 - Figma-first component authoring workflow and optional spatial component interaction specifications.
 - Experimental SwiftUI and Android Compose component adapters, manifests, initial implementations, and CI jobs. Both adapters remain incomplete. The SwiftUI adapter now renders the Carbon Glass theme (obsidian canvas, mint accent, 22pt radius, aurora stops) on native Apple controls, with Apple's glass effect on iOS 26 and later and a system-material fallback before that.
 
+- An Apple HIG component layer (`packages/web-components/src/apple-hig.js`) rendering buttons, segmented controls, switches, inputs, cards, inset lists, navigation bars and sheets from the new `apple-hig` token theme, with a light and dark appearance published through `prefers-color-scheme`. Covered by `packages/web-components/test/apple-hig.test.js` and documented in `docs/apple-hig.md`.
+- Dark-appearance support in the token build: a theme document may publish a `dark` map for the same token names, exported as a `prefers-color-scheme: dark` block in CSS and as `dark` maps in the Android and Swift interchange files.
+- `tools/check_platform_parity.py`: the same contract-variant conformance rule the Apple adapter already enforces, applied to the web and Android adapters. It reports by default and fails with `--strict` while the inventory below is being closed.
+
 ## Known incomplete work
 
 - The Web Component adapter remains early-stage. Text field, checkbox, and switch declare form-associated custom element support with ElementInternals submission, reset, disabled, state-restore, and validity hooks. Static tests do not establish real browser form submission, constraint validation, autofill, or complete keyboard/assistive-technology behavior. Full component parity, browser compatibility, SSR/hydration, and comprehensive DOM/assistive-technology tests remain incomplete.

@@ -993,3 +993,8 @@ export class VlRadioGroup extends VlSimpleElement {
 
 
 if (globalThis.customElements) defineVectolithElements();
+
+// The Apple HIG layer is part of the same package entry point: importing the
+// adapter gives consumers both the contract-driven elements above and the HIG
+// control set below, with one registration call each.
+export * from "./apple-hig.js";

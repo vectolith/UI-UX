@@ -67,9 +67,20 @@ def validate_tokens():
         if not isinstance(item.get("tokens"), dict) or not item["tokens"]:
             ERRORS.append(f"{relative}: tokens must be a non-empty object")
             continue
-        for name, token in item["tokens"].items():
-            if not isinstance(token, dict) or "type" not in token or "value" not in token:
-                ERRORS.append(f"{relative}: token '{name}' needs type and value")
+            for name, token in item["tokens"].items():
+                if not isinstance(token, dict) or "type" not in token or "value" not in token:
+                    ERRORS.append(f"{relative}: token '{name}' needs type and value")
+            # A theme may publish a dark-appearance map; every dark entry overrides a
+            # token the same document already declares, so the two maps cannot drift.
+            dark = item.get("dark", {})
+            if not isinstance(dark, dict):
+                ERRORS.append(f"{relative}: dark must be an object")
+                continue
+            for name, token in dark.items():
+                if name not in item["tokens"]:
+                    ERRORS.append(f"{relative}: dark token '{name}' has no light counterpart")
+                if not isinstance(token, dict) or "type" not in token or "value" not in token:
+                    ERRORS.append(f"{relative}: dark token '{name}' needs type and value")
 
 
 def validate_all_json():

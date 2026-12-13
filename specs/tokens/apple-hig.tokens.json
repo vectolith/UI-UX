@@ -1,0 +1,441 @@
+{
+  "$schema": "../schemas/design-token.schema.json",
+  "name": "Vectolith",
+  "version": "0.1.0",
+  "description": "Apple HIG theme: the semantic token set above, re-pointed at Apple's platform typography, 8pt spacing grid, continuous corner radii, system colours and blur materials. Selecting data-vl-theme=\"apple-hig\" gives every existing component token a platform-accurate value; the dark map below republishes the same names under prefers-color-scheme: dark.",
+  "tokens": {
+    "color.canvas": {
+      "type": "color",
+      "value": "#FFFFFF",
+      "description": "System background."
+    },
+    "color.surface": {
+      "type": "color",
+      "value": "#F2F2F7",
+      "description": "Secondary system background."
+    },
+    "color.surface-elevated": {
+      "type": "color",
+      "value": "#FFFFFF",
+      "description": "Tertiary system background and raised cards."
+    },
+    "color.border": {
+      "type": "color",
+      "value": "rgba(60, 60, 67, 0.29)",
+      "description": "Separator."
+    },
+    "color.border-strong": {
+      "type": "color",
+      "value": "rgba(60, 60, 67, 0.45)",
+      "description": "Opaque separator."
+    },
+    "color.text": {
+      "type": "color",
+      "value": "#000000",
+      "description": "Label."
+    },
+    "color.text-muted": {
+      "type": "color",
+      "value": "rgba(60, 60, 67, 0.6)",
+      "description": "Secondary label."
+    },
+    "color.text-subtle": {
+      "type": "color",
+      "value": "rgba(60, 60, 67, 0.3)",
+      "description": "Tertiary label."
+    },
+    "color.accent": {
+      "type": "color",
+      "value": "#007AFF",
+      "description": "System blue."
+    },
+    "color.accent-strong": {
+      "type": "color",
+      "value": "#0062CC",
+      "description": "System blue, pressed."
+    },
+    "color.focus": {
+      "type": "color",
+      "value": "#007AFF",
+      "description": "Focus ring."
+    },
+    "color.success": {
+      "type": "color",
+      "value": "#34C759",
+      "description": "System green."
+    },
+    "color.warning": {
+      "type": "color",
+      "value": "#FF9500",
+      "description": "System orange."
+    },
+    "color.danger": {
+      "type": "color",
+      "value": "#FF3B30",
+      "description": "System red."
+    },
+    "color.surface-glass": {
+      "type": "color",
+      "value": "rgba(255, 255, 255, 0.72)",
+      "description": "Regular material, light."
+    },
+    "color.border-glass": {
+      "type": "color",
+      "value": "rgba(0, 0, 0, 0.08)",
+      "description": "Material hairline."
+    },
+    "shadow.material-glass": {
+      "type": "shadow",
+      "value": "0 10px 30px rgba(0, 0, 0, 0.12)",
+      "description": "Material elevation."
+    },
+    "dimension.material-blur": {
+      "type": "dimension",
+      "value": "20px",
+      "description": "Regular material blur radius."
+    },
+    "number.material-opacity": {
+      "type": "number",
+      "value": 0.72,
+      "description": "Material tint opacity."
+    },
+    "space.0": {
+      "type": "dimension",
+      "value": "0px",
+      "description": "No space."
+    },
+    "space.1": {
+      "type": "dimension",
+      "value": "4px",
+      "description": "4pt half step."
+    },
+    "space.2": {
+      "type": "dimension",
+      "value": "8px",
+      "description": "8pt base unit."
+    },
+    "space.3": {
+      "type": "dimension",
+      "value": "16px",
+      "description": "16pt."
+    },
+    "space.4": {
+      "type": "dimension",
+      "value": "24px",
+      "description": "24pt."
+    },
+    "space.5": {
+      "type": "dimension",
+      "value": "32px",
+      "description": "32pt."
+    },
+    "space.6": {
+      "type": "dimension",
+      "value": "40px",
+      "description": "40pt."
+    },
+    "space.8": {
+      "type": "dimension",
+      "value": "48px",
+      "description": "48pt."
+    },
+    "space.10": {
+      "type": "dimension",
+      "value": "64px",
+      "description": "64pt."
+    },
+    "space.12": {
+      "type": "dimension",
+      "value": "80px",
+      "description": "80pt."
+    },
+    "radius.none": {
+      "type": "dimension",
+      "value": "0px",
+      "description": "Square."
+    },
+    "radius.small": {
+      "type": "dimension",
+      "value": "8px",
+      "description": "Small continuous corner."
+    },
+    "radius.medium": {
+      "type": "dimension",
+      "value": "10px",
+      "description": "Control corner."
+    },
+    "radius.large": {
+      "type": "dimension",
+      "value": "14px",
+      "description": "Sheets and popovers."
+    },
+    "radius.pill": {
+      "type": "dimension",
+      "value": "999px",
+      "description": "Capsule."
+    },
+    "radius.card": {
+      "type": "dimension",
+      "value": "16px",
+      "description": "Inset grouped card corner."
+    },
+    "radius.macos-control": {
+      "type": "dimension",
+      "value": "6px",
+      "description": "macOS control corner."
+    },
+    "font.family.interface": {
+      "type": "fontFamily",
+      "value": [
+        "-apple-system",
+        "BlinkMacSystemFont",
+        "SF Pro Text",
+        "Helvetica Neue",
+        "Segoe UI",
+        "Roboto",
+        "sans-serif"
+      ],
+      "description": "Text faces in platform order; no font is downloaded."
+    },
+    "font.family.display": {
+      "type": "fontFamily",
+      "value": [
+        "-apple-system",
+        "BlinkMacSystemFont",
+        "SF Pro Display",
+        "Helvetica Neue",
+        "Segoe UI",
+        "Roboto",
+        "sans-serif"
+      ],
+      "description": "Display faces in platform order."
+    },
+    "font.weight.regular": {
+      "type": "fontWeight",
+      "value": 400,
+      "description": "Regular."
+    },
+    "font.weight.medium": {
+      "type": "fontWeight",
+      "value": 500,
+      "description": "Medium."
+    },
+    "font.weight.semibold": {
+      "type": "fontWeight",
+      "value": 600,
+      "description": "Semibold, used by headline styles."
+    },
+    "font.weight.bold": {
+      "type": "fontWeight",
+      "value": 700,
+      "description": "Bold, used by title styles."
+    },
+    "type.large-title": {
+      "type": "dimension",
+      "value": "34px",
+      "description": "Large title size."
+    },
+    "type.title-1": {
+      "type": "dimension",
+      "value": "28px",
+      "description": "Title 1 size."
+    },
+    "type.title-2": {
+      "type": "dimension",
+      "value": "22px",
+      "description": "Title 2 size."
+    },
+    "type.title-3": {
+      "type": "dimension",
+      "value": "20px",
+      "description": "Title 3 size."
+    },
+    "type.headline": {
+      "type": "dimension",
+      "value": "17px",
+      "description": "Headline size."
+    },
+    "type.body": {
+      "type": "dimension",
+      "value": "17px",
+      "description": "Body size."
+    },
+    "type.callout": {
+      "type": "dimension",
+      "value": "16px",
+      "description": "Callout size."
+    },
+    "type.subheadline": {
+      "type": "dimension",
+      "value": "15px",
+      "description": "Subheadline size."
+    },
+    "type.footnote": {
+      "type": "dimension",
+      "value": "13px",
+      "description": "Footnote size."
+    },
+    "type.caption-1": {
+      "type": "dimension",
+      "value": "12px",
+      "description": "Caption 1 size."
+    },
+    "type.caption-2": {
+      "type": "dimension",
+      "value": "11px",
+      "description": "Caption 2 size."
+    },
+    "line-height.large-title": {
+      "type": "dimension",
+      "value": "41px",
+      "description": "Large title line height."
+    },
+    "line-height.title-1": {
+      "type": "dimension",
+      "value": "34px",
+      "description": "Title 1 line height."
+    },
+    "line-height.title-2": {
+      "type": "dimension",
+      "value": "28px",
+      "description": "Title 2 line height."
+    },
+    "line-height.title-3": {
+      "type": "dimension",
+      "value": "25px",
+      "description": "Title 3 line height."
+    },
+    "line-height.body": {
+      "type": "dimension",
+      "value": "22px",
+      "description": "Body line height."
+    },
+    "line-height.callout": {
+      "type": "dimension",
+      "value": "21px",
+      "description": "Callout line height."
+    },
+    "line-height.subheadline": {
+      "type": "dimension",
+      "value": "20px",
+      "description": "Subheadline line height."
+    },
+    "line-height.footnote": {
+      "type": "dimension",
+      "value": "18px",
+      "description": "Footnote line height."
+    },
+    "line-height.caption-1": {
+      "type": "dimension",
+      "value": "16px",
+      "description": "Caption 1 line height."
+    },
+    "line-height.caption-2": {
+      "type": "dimension",
+      "value": "13px",
+      "description": "Caption 2 line height."
+    },
+    "motion.duration.fast": {
+      "type": "duration",
+      "value": "150ms",
+      "description": "Control feedback."
+    },
+    "motion.duration.normal": {
+      "type": "duration",
+      "value": "250ms",
+      "description": "Sheet and list transitions."
+    },
+    "motion.duration.slow": {
+      "type": "duration",
+      "value": "400ms",
+      "description": "Large surface transitions."
+    }
+  },
+  "dark": {
+    "color.canvas": {
+      "type": "color",
+      "value": "#000000",
+      "description": "System background, dark."
+    },
+    "color.surface": {
+      "type": "color",
+      "value": "#1C1C1E",
+      "description": "Secondary system background, dark."
+    },
+    "color.surface-elevated": {
+      "type": "color",
+      "value": "#2C2C2E",
+      "description": "Tertiary system background, dark."
+    },
+    "color.border": {
+      "type": "color",
+      "value": "rgba(84, 84, 88, 0.6)",
+      "description": "Separator, dark."
+    },
+    "color.border-strong": {
+      "type": "color",
+      "value": "rgba(120, 120, 128, 0.7)",
+      "description": "Opaque separator, dark."
+    },
+    "color.text": {
+      "type": "color",
+      "value": "#FFFFFF",
+      "description": "Label, dark."
+    },
+    "color.text-muted": {
+      "type": "color",
+      "value": "rgba(235, 235, 245, 0.6)",
+      "description": "Secondary label, dark."
+    },
+    "color.text-subtle": {
+      "type": "color",
+      "value": "rgba(235, 235, 245, 0.3)",
+      "description": "Tertiary label, dark."
+    },
+    "color.accent": {
+      "type": "color",
+      "value": "#0A84FF",
+      "description": "System blue, dark."
+    },
+    "color.accent-strong": {
+      "type": "color",
+      "value": "#409CFF",
+      "description": "System blue pressed, dark."
+    },
+    "color.focus": {
+      "type": "color",
+      "value": "#0A84FF",
+      "description": "Focus ring, dark."
+    },
+    "color.success": {
+      "type": "color",
+      "value": "#30D158",
+      "description": "System green, dark."
+    },
+    "color.warning": {
+      "type": "color",
+      "value": "#FF9F0A",
+      "description": "System orange, dark."
+    },
+    "color.danger": {
+      "type": "color",
+      "value": "#FF453A",
+      "description": "System red, dark."
+    },
+    "color.surface-glass": {
+      "type": "color",
+      "value": "rgba(28, 28, 30, 0.72)",
+      "description": "Regular material, dark."
+    },
+    "color.border-glass": {
+      "type": "color",
+      "value": "rgba(255, 255, 255, 0.12)",
+      "description": "Material hairline, dark."
+    },
+    "shadow.material-glass": {
+      "type": "shadow",
+      "value": "0 10px 30px rgba(0, 0, 0, 0.5)",
+      "description": "Material elevation, dark."
+    }
+  }
+}

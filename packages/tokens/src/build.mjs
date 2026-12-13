@@ -41,16 +41,30 @@ const block = (selector, list) => [
   ...list.map(([name, token]) => `  --vl-${kebab(name)}: ${cssValue(token)};`),
   "}"
 ];
-const css = [
-  "/* Generated from specs/tokens/*.tokens.json. Do not edit by hand. */",
-  ...block(":root", entries),
-  ...themes.flatMap(({ slug, document: theme }) => [
-    "",
-    `/* Theme: ${slug}. Apply with data-vl-theme="${slug}" on html or body. */`,
-    ...block(`:root[data-vl-theme="${slug}"]`, Object.entries(theme.tokens))
-  ]),
-  ""
-].join("\n");
+    // A theme may carry a "dark" map: the same token names with values for a
+    // dark appearance. It is emitted as a prefers-color-scheme block so a single
+    // theme selection follows the system appearance without a second attribute.
+    const darkBlock = (slug, dark) =>
+      dark && Object.keys(dark).length > 0
+        ? [
+            "",
+            `@media (prefers-color-scheme: dark) {`,
+            ...block(`:root[data-vl-theme="${slug}"]`, Object.entries(dark)).map((line) => (line ? `  ${line}` : line)),
+            "}"
+          ]
+        : [];
+
+    const css = [
+      "/* Generated from specs/tokens/*.tokens.json. Do not edit by hand. */",
+      ...block(":root", entries),
+      ...themes.flatMap(({ slug, document: theme }) => [
+        "",
+        `/* Theme: ${slug}. Apply with data-vl-theme="${slug}" on html or body. */`,
+        ...block(`:root[data-vl-theme="${slug}"]`, Object.entries(theme.tokens)),
+        ...darkBlock(slug, theme.dark)
+      ]),
+      ""
+    ].join("\n");
 
 const toAndroid = (list) => Object.fromEntries(list.map(([name, token]) => [
   // Android resource names are stable, lowercase, and use underscores.
@@ -64,10 +78,23 @@ const toSwift = (list) => Object.fromEntries(list.map(([name, token]) => [
 
 const android = { resources: toAndroid(entries) };
 const swift = { tokens: toSwift(entries) };
-if (themes.length > 0) {
-  android.themes = Object.fromEntries(themes.map(({ slug, document: theme }) => [slug, { resources: toAndroid(Object.entries(theme.tokens)) }]));
-  swift.themes = Object.fromEntries(themes.map(({ slug, document: theme }) => [slug, { tokens: toSwift(Object.entries(theme.tokens)) }]));
-}
+    const hasDark = (theme) => theme.dark && Object.keys(theme.dark).length > 0;
+    if (themes.length > 0) {
+      android.themes = Object.fromEntries(themes.map(({ slug, document: theme }) => [
+        slug,
+        {
+          resources: toAndroid(Object.entries(theme.tokens)),
+          ...(hasDark(theme) ? { dark: { resources: toAndroid(Object.entries(theme.dark)) } } : {})
+        }
+      ]));
+      swift.themes = Object.fromEntries(themes.map(({ slug, document: theme }) => [
+        slug,
+        {
+          tokens: toSwift(Object.entries(theme.tokens)),
+          ...(hasDark(theme) ? { dark: { tokens: toSwift(Object.entries(theme.dark)) } } : {})
+        }
+      ]));
+    }
 
 await mkdir(output, { recursive: true });
 await writeFile(resolve(output, "tokens.css"), css);

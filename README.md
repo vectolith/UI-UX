@@ -54,6 +54,10 @@ examples/web/               Runnable component lab and visual showcase
 tools/                       Local specification validation
 ```
 
+## Apple HIG layer
+
+A second, opt-in web component layer renders Apple HIG-style controls — buttons, segmented controls, switches, text fields, cards, inset grouped lists, navigation bars and sheets — from the `apple-hig` token theme, with a light and dark appearance, 8pt spacing and platform radii and materials. It is clean-room code: no Apple assets, fonts or stylesheets. See [docs/apple-hig.md](docs/apple-hig.md).
+
 ## Implemented
 
 - Canonical semantic token source, token schema, and CSS/native interchange exporters.
