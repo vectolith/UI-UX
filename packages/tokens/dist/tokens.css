@@ -1,19 +1,19 @@
 /* Generated from specs/tokens/*.tokens.json. Do not edit by hand. */
 :root {
-  --vl-color-canvas: #0B0D12;
-  --vl-color-surface: #141923;
-  --vl-color-surface-elevated: #1B2330;
-  --vl-color-border: #2B3545;
-  --vl-color-border-strong: #46546A;
-  --vl-color-text: #F2F5FA;
-  --vl-color-text-muted: #A4AFBF;
-  --vl-color-text-subtle: #758196;
-  --vl-color-accent: #4D7CFF;
-  --vl-color-accent-strong: #0033CC;
-  --vl-color-focus: #8FB0FF;
-  --vl-color-success: #39B980;
-  --vl-color-warning: #E8B45B;
-  --vl-color-danger: #F06B72;
+  --vl-color-canvas: #FFFFFF;
+  --vl-color-surface: #F2F2F7;
+  --vl-color-surface-elevated: #FFFFFF;
+  --vl-color-border: rgba(60, 60, 67, 0.29);
+  --vl-color-border-strong: rgba(60, 60, 67, 0.45);
+  --vl-color-text: #000000;
+  --vl-color-text-muted: rgba(60, 60, 67, 0.6);
+  --vl-color-text-subtle: rgba(60, 60, 67, 0.3);
+  --vl-color-accent: #007AFF;
+  --vl-color-accent-strong: #0066D6;
+  --vl-color-focus: #007AFF;
+  --vl-color-success: #34C759;
+  --vl-color-warning: #FF9500;
+  --vl-color-danger: #FF3B30;
   --vl-space-0: 0px;
   --vl-space-1: 4px;
   --vl-space-2: 8px;
@@ -26,10 +26,10 @@
   --vl-space-12: 48px;
   --vl-radius-none: 0px;
   --vl-radius-small: 4px;
-  --vl-radius-medium: 8px;
-  --vl-radius-large: 12px;
+  --vl-radius-medium: 10px;
+  --vl-radius-large: 14px;
   --vl-radius-pill: 999px;
-  --vl-font-family-interface: Inter, system-ui, sans-serif;
+  --vl-font-family-interface: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", "Segoe UI", sans-serif;
   --vl-font-family-display: "Space Grotesk", Inter, sans-serif;
   --vl-font-family-code: "JetBrains Mono", monospace;
   --vl-font-weight-regular: 400;
@@ -40,85 +40,17 @@
   --vl-motion-duration-slow: 260ms;
   --vl-motion-easing-standard: cubic-bezier(0.2, 0, 0, 1);
   --vl-motion-easing-exit: cubic-bezier(0.4, 0, 1, 1);
-  --vl-color-surface-glass: rgba(24, 32, 48, 0.68);
-  --vl-color-border-glass: rgba(255, 255, 255, 0.18);
-  --vl-shadow-material-glass: 0 16px 48px rgba(0, 0, 0, 0.24);
-  --vl-dimension-material-blur: 18px;
-  --vl-number-material-opacity: 0.72;
-}
-
-/* Theme: apple-hig. Apply with data-vl-theme="apple-hig" on html or body. */
-:root[data-vl-theme="apple-hig"] {
-  --vl-color-canvas: #FFFFFF;
-  --vl-color-surface: #F2F2F7;
-  --vl-color-surface-elevated: #FFFFFF;
-  --vl-color-border: rgba(60, 60, 67, 0.29);
-  --vl-color-border-strong: rgba(60, 60, 67, 0.45);
-  --vl-color-text: #000000;
-  --vl-color-text-muted: rgba(60, 60, 67, 0.6);
-  --vl-color-text-subtle: rgba(60, 60, 67, 0.3);
-  --vl-color-accent: #007AFF;
-  --vl-color-accent-strong: #0062CC;
-  --vl-color-focus: #007AFF;
-  --vl-color-success: #34C759;
-  --vl-color-warning: #FF9500;
-  --vl-color-danger: #FF3B30;
   --vl-color-surface-glass: rgba(255, 255, 255, 0.72);
   --vl-color-border-glass: rgba(0, 0, 0, 0.08);
-  --vl-shadow-material-glass: 0 10px 30px rgba(0, 0, 0, 0.12);
+  --vl-shadow-material-glass: 0 16px 48px rgba(0, 0, 0, 0.24);
   --vl-dimension-material-blur: 20px;
   --vl-number-material-opacity: 0.72;
-  --vl-space-0: 0px;
-  --vl-space-1: 4px;
-  --vl-space-2: 8px;
-  --vl-space-3: 16px;
-  --vl-space-4: 24px;
-  --vl-space-5: 32px;
-  --vl-space-6: 40px;
-  --vl-space-8: 48px;
-  --vl-space-10: 64px;
-  --vl-space-12: 80px;
-  --vl-radius-none: 0px;
-  --vl-radius-small: 8px;
-  --vl-radius-medium: 10px;
-  --vl-radius-large: 14px;
-  --vl-radius-pill: 999px;
   --vl-radius-card: 16px;
-  --vl-radius-macos-control: 6px;
-  --vl-font-family-interface: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", "Segoe UI", Roboto, sans-serif;
-  --vl-font-family-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", "Segoe UI", Roboto, sans-serif;
-  --vl-font-weight-regular: 400;
-  --vl-font-weight-medium: 500;
-  --vl-font-weight-semibold: 600;
-  --vl-font-weight-bold: 700;
-  --vl-type-large-title: 34px;
-  --vl-type-title-1: 28px;
-  --vl-type-title-2: 22px;
-  --vl-type-title-3: 20px;
-  --vl-type-headline: 17px;
-  --vl-type-body: 17px;
-  --vl-type-callout: 16px;
-  --vl-type-subheadline: 15px;
-  --vl-type-footnote: 13px;
-  --vl-type-caption-1: 12px;
-  --vl-type-caption-2: 11px;
-  --vl-line-height-large-title: 41px;
-  --vl-line-height-title-1: 34px;
-  --vl-line-height-title-2: 28px;
-  --vl-line-height-title-3: 25px;
-  --vl-line-height-body: 22px;
-  --vl-line-height-callout: 21px;
-  --vl-line-height-subheadline: 20px;
-  --vl-line-height-footnote: 18px;
-  --vl-line-height-caption-1: 16px;
-  --vl-line-height-caption-2: 13px;
-  --vl-motion-duration-fast: 150ms;
-  --vl-motion-duration-normal: 250ms;
-  --vl-motion-duration-slow: 400ms;
+  --vl-radius-sheet: 14px;
 }
 
 @media (prefers-color-scheme: dark) {
-  :root[data-vl-theme="apple-hig"] {
+  :root {
     --vl-color-canvas: #000000;
     --vl-color-surface: #1C1C1E;
     --vl-color-surface-elevated: #2C2C2E;

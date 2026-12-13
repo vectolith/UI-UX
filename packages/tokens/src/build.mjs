@@ -54,9 +54,21 @@ const block = (selector, list) => [
           ]
         : [];
 
-    const css = [
-      "/* Generated from specs/tokens/*.tokens.json. Do not edit by hand. */",
-      ...block(":root", entries),
+        // Core tokens may carry a dark map too: the canonical palette ships a light
+        // default and follows the system appearance through the same mechanism.
+        const coreDark = document.dark && Object.keys(document.dark).length > 0
+          ? [
+              "",
+              "@media (prefers-color-scheme: dark) {",
+              ...block(":root", Object.entries(document.dark)).map((line) => (line ? `  ${line}` : line)),
+              "}"
+            ]
+          : [];
+
+        const css = [
+          "/* Generated from specs/tokens/*.tokens.json. Do not edit by hand. */",
+          ...block(":root", entries),
+          ...coreDark,
       ...themes.flatMap(({ slug, document: theme }) => [
         "",
         `/* Theme: ${slug}. Apply with data-vl-theme="${slug}" on html or body. */`,

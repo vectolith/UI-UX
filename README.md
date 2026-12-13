@@ -54,9 +54,11 @@ examples/web/               Runnable component lab and visual showcase
 tools/                       Local specification validation
 ```
 
-## Apple HIG layer
+## Apple appearance
 
-A second, opt-in web component layer renders Apple HIG-style controls — buttons, segmented controls, switches, text fields, cards, inset grouped lists, navigation bars and sheets — from the `apple-hig` token theme, with a light and dark appearance, 8pt spacing and platform radii and materials. It is clean-room code: no Apple assets, fonts or stylesheets. See [docs/apple-hig.md](docs/apple-hig.md).
+The web components are styled as their own Apple-lookalike controls — there is no second layer and no parallel set of elements. `vl-button`, `vl-switch`, `vl-text-field`, `vl-tabs`, `vl-card`, `vl-dialog`, `vl-select`, `vl-slider` and the rest render with HIG proportions and materials out of the box: a 44pt minimum hit target, 51x31 switches, segmented-control tabs, filled 10px-radius fields, 16px cards and a blurred sheet dialog.
+
+Everything resolves through `--vl-*` tokens, so a host app or a theme such as `specs/tokens/apple-hig.tokens.json` overrides the look without touching the components. Light and dark appearances follow `prefers-color-scheme`, with reduced-transparency and forced-colors fallbacks. Clean-room code: no Apple assets, fonts or stylesheets.
 
 ## Implemented
 

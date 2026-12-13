@@ -9,12 +9,13 @@ test("exports CSS and native interchange formats from canonical tokens", async (
   const css = await readFile(new URL("../dist/tokens.css", import.meta.url), "utf8");
   const android = JSON.parse(await readFile(new URL("../dist/tokens.android.json", import.meta.url), "utf8"));
   const swift = JSON.parse(await readFile(new URL("../dist/tokens.swift.json", import.meta.url), "utf8"));
-  assert.match(css, /--vl-color-canvas: #0B0D12;/);
-  assert.match(css, /--vl-color-surface-glass: rgba\(24, 32, 48, 0\.68\);/);
-  assert.match(css, /--vl-dimension-material-blur: 18px;/);
+      assert.match(css, /--vl-color-canvas: #FFFFFF;/);
+      assert.match(css, /--vl-color-surface-glass: rgba\(255, 255, 255, 0\.72\);/);
+      assert.match(css, /--vl-dimension-material-blur: 20px;/);
+      assert.match(css, /@media \(prefers-color-scheme: dark\) \{\n  :root \{\n    --vl-color-canvas: #000000;/);
   assert.ok(android.resources.color_canvas);
   assert.ok(android.resources.color_surface_glass);
-  assert.equal(android.resources.dimension_material_blur.value, "18px");
+      assert.equal(android.resources.dimension_material_blur.value, "20px");
   assert.ok(swift.tokens["color.canvas"]);
   assert.ok(swift.tokens["color.surface-glass"]);
   assert.ok(swift.tokens["shadow.material-glass"]);

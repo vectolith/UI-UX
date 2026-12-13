@@ -1,77 +1,77 @@
 {
   "$schema": "../schemas/design-token.schema.json",
   "name": "Vectolith",
-  "version": "0.1.0",
-  "description": "Semantic design tokens for the Vectolith component system. Material tokens are optional enhancements with opaque and reduced-transparency fallbacks.",
+  "version": "0.2.0",
+  "description": "Canonical Vectolith design tokens, following the Apple Human Interface Guidelines for colour, radii, material and type. Light values are the default; dark holds the dark appearance.",
   "tokens": {
     "color.canvas": {
       "type": "color",
-      "value": "#0B0D12",
+      "value": "#FFFFFF",
       "description": "Primary application canvas."
     },
     "color.surface": {
       "type": "color",
-      "value": "#141923",
+      "value": "#F2F2F7",
       "description": "Raised surface and panel background."
     },
     "color.surface-elevated": {
       "type": "color",
-      "value": "#1B2330",
+      "value": "#FFFFFF",
       "description": "Elevated menus, dialogs, and popovers."
     },
     "color.border": {
       "type": "color",
-      "value": "#2B3545",
+      "value": "rgba(60, 60, 67, 0.29)",
       "description": "Default structural border."
     },
     "color.border-strong": {
       "type": "color",
-      "value": "#46546A",
+      "value": "rgba(60, 60, 67, 0.45)",
       "description": "Emphasized border and divider."
     },
     "color.text": {
       "type": "color",
-      "value": "#F2F5FA",
+      "value": "#000000",
       "description": "Primary text."
     },
     "color.text-muted": {
       "type": "color",
-      "value": "#A4AFBF",
+      "value": "rgba(60, 60, 67, 0.6)",
       "description": "Secondary text."
     },
     "color.text-subtle": {
       "type": "color",
-      "value": "#758196",
+      "value": "rgba(60, 60, 67, 0.3)",
       "description": "Tertiary text; never use for essential information without contrast validation."
     },
     "color.accent": {
       "type": "color",
-      "value": "#4D7CFF",
+      "value": "#007AFF",
       "description": "Primary interactive accent; provisional pending brand verification."
     },
     "color.accent-strong": {
       "type": "color",
-      "value": "#0033CC",
+      "value": "#0066D6",
       "description": "Strong accent and active emphasis; provisional pending brand verification."
     },
     "color.focus": {
       "type": "color",
-      "value": "#8FB0FF",
+      "value": "#007AFF",
       "description": "Visible keyboard focus indicator."
     },
     "color.success": {
       "type": "color",
-      "value": "#39B980",
+      "value": "#34C759",
       "description": "Success state."
     },
     "color.warning": {
       "type": "color",
-      "value": "#E8B45B",
+      "value": "#FF9500",
       "description": "Warning state."
     },
     "color.danger": {
       "type": "color",
-      "value": "#F06B72",
+      "value": "#FF3B30",
       "description": "Error and destructive state."
     },
     "space.0": {
@@ -124,11 +124,11 @@
     },
     "radius.medium": {
       "type": "dimension",
-      "value": "8px"
+      "value": "10px"
     },
     "radius.large": {
       "type": "dimension",
-      "value": "12px"
+      "value": "14px"
     },
     "radius.pill": {
       "type": "dimension",
@@ -137,8 +137,11 @@
     "font.family.interface": {
       "type": "fontFamily",
       "value": [
-        "Inter",
-        "system-ui",
+        "-apple-system",
+        "BlinkMacSystemFont",
+        "SF Pro Text",
+        "Helvetica Neue",
+        "Segoe UI",
         "sans-serif"
       ]
     },
@@ -201,12 +204,12 @@
     },
     "color.surface-glass": {
       "type": "color",
-      "value": "rgba(24, 32, 48, 0.68)",
+      "value": "rgba(255, 255, 255, 0.72)",
       "description": "Translucent surface tint; optional material treatment with an opaque fallback."
     },
     "color.border-glass": {
       "type": "color",
-      "value": "rgba(255, 255, 255, 0.18)",
+      "value": "rgba(0, 0, 0, 0.08)",
       "description": "Subtle edge definition for translucent material surfaces."
     },
     "shadow.material-glass": {
@@ -216,13 +219,110 @@
     },
     "dimension.material-blur": {
       "type": "dimension",
-      "value": "18px",
+      "value": "20px",
       "description": "Backdrop blur for optional glass surfaces; never required for legibility."
     },
     "number.material-opacity": {
       "type": "number",
       "value": 0.72,
       "description": "Reference opacity for material tint; adapters may map to native material strengths."
+    },
+    "radius.card": {
+      "type": "dimension",
+      "value": "16px",
+      "description": "Card and inset group corner radius."
+    },
+    "radius.sheet": {
+      "type": "dimension",
+      "value": "14px",
+      "description": "Sheet and dialog corner radius."
+    }
+  },
+  "dark": {
+    "color.canvas": {
+      "type": "color",
+      "value": "#000000",
+      "description": "System background, dark."
+    },
+    "color.surface": {
+      "type": "color",
+      "value": "#1C1C1E",
+      "description": "Secondary system background, dark."
+    },
+    "color.surface-elevated": {
+      "type": "color",
+      "value": "#2C2C2E",
+      "description": "Tertiary system background, dark."
+    },
+    "color.border": {
+      "type": "color",
+      "value": "rgba(84, 84, 88, 0.6)",
+      "description": "Separator, dark."
+    },
+    "color.border-strong": {
+      "type": "color",
+      "value": "rgba(120, 120, 128, 0.7)",
+      "description": "Opaque separator, dark."
+    },
+    "color.text": {
+      "type": "color",
+      "value": "#FFFFFF",
+      "description": "Label, dark."
+    },
+    "color.text-muted": {
+      "type": "color",
+      "value": "rgba(235, 235, 245, 0.6)",
+      "description": "Secondary label, dark."
+    },
+    "color.text-subtle": {
+      "type": "color",
+      "value": "rgba(235, 235, 245, 0.3)",
+      "description": "Tertiary label, dark."
+    },
+    "color.accent": {
+      "type": "color",
+      "value": "#0A84FF",
+      "description": "System blue, dark."
+    },
+    "color.accent-strong": {
+      "type": "color",
+      "value": "#409CFF",
+      "description": "System blue pressed, dark."
+    },
+    "color.focus": {
+      "type": "color",
+      "value": "#0A84FF",
+      "description": "Focus ring, dark."
+    },
+    "color.success": {
+      "type": "color",
+      "value": "#30D158",
+      "description": "System green, dark."
+    },
+    "color.warning": {
+      "type": "color",
+      "value": "#FF9F0A",
+      "description": "System orange, dark."
+    },
+    "color.danger": {
+      "type": "color",
+      "value": "#FF453A",
+      "description": "System red, dark."
+    },
+    "color.surface-glass": {
+      "type": "color",
+      "value": "rgba(28, 28, 30, 0.72)",
+      "description": "Regular material, dark."
+    },
+    "color.border-glass": {
+      "type": "color",
+      "value": "rgba(255, 255, 255, 0.12)",
+      "description": "Material hairline, dark."
+    },
+    "shadow.material-glass": {
+      "type": "shadow",
+      "value": "0 10px 30px rgba(0, 0, 0, 0.5)",
+      "description": "Material elevation, dark."
     }
   }
 }
