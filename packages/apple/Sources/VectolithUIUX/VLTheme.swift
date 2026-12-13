@@ -128,34 +128,36 @@ public struct VLTheme {
     /// The approved Carbon Glass theme.
     public static let carbonGlass = VLTheme()
 
-    /// The earlier blue palette, kept so a host can opt back in explicitly.
+    /// The canonical palette: the light appearance of the core tokens, which
+    /// follow the Apple Human Interface Guidelines and resolve to the matching
+    /// dark values through the generated token exports.
     public static let core = VLTheme(
-        canvas: hex(0x0B0D12),
-        surface: hex(0x141923),
-        surfaceElevated: hex(0x1B2330),
-        border: hex(0x2B3545),
-        borderStrong: hex(0x46546A),
-        textPrimary: hex(0xF2F5FA),
-        textMuted: hex(0xA4AFBF),
-        textSubtle: hex(0x758196),
-        accent: hex(0x4D7CFF),
-        accentStrong: hex(0x0033CC),
-        focus: hex(0x8FB0FF),
-        success: hex(0x39B980),
-        warning: hex(0xE8B45B),
-        danger: hex(0xF06B72),
-        auroraStart: hex(0x4D7CFF),
-        auroraMid: hex(0x8FB0FF),
-        auroraEnd: hex(0x0033CC),
-        glassSurface: hex(0x182030, opacity: 0.68),
-        glassBorder: hex(0xFFFFFF, opacity: 0.18),
-        glassShadow: hex(0x000000, opacity: 0.24),
-        glassOpacity: 0.68,
-        glassBlur: 18,
-        cornerRadiusSmall: 4,
-        cornerRadiusMedium: 8,
-        cornerRadius: 12,
-        contentSpacing: 12
+        canvas: hex(0xFFFFFF),
+        surface: hex(0xF2F2F7),
+        surfaceElevated: hex(0xFFFFFF),
+        border: hex(0x3C3C43, opacity: 0.29),
+        borderStrong: hex(0x3C3C43, opacity: 0.45),
+        textPrimary: hex(0x000000),
+        textMuted: hex(0x3C3C43, opacity: 0.60),
+        textSubtle: hex(0x3C3C43, opacity: 0.30),
+        accent: hex(0x007AFF),
+        accentStrong: hex(0x0066D6),
+        focus: hex(0x007AFF),
+        success: hex(0x34C759),
+        warning: hex(0xFF9500),
+        danger: hex(0xFF3B30),
+        auroraStart: hex(0x007AFF),
+        auroraMid: hex(0x64D2FF),
+        auroraEnd: hex(0x0066D6),
+        glassSurface: hex(0xFFFFFF, opacity: 0.72),
+        glassBorder: hex(0x000000, opacity: 0.08),
+        glassShadow: hex(0x000000, opacity: 0.12),
+        glassOpacity: 0.72,
+        glassBlur: 20,
+        cornerRadiusSmall: 6,
+        cornerRadiusMedium: 10,
+        cornerRadius: 14,
+        contentSpacing: 16
     )
 }
 

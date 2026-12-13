@@ -56,9 +56,15 @@ def validate_patterns():
 
 
 def validate_tokens():
-    # core.tokens.json is the base; any further file in specs/tokens is a theme
-    # that overrides the same semantic names.
-    for path in sorted((ROOT / "specs" / "tokens").glob("*.json")):
+    # Exactly one token document: components read it directly and there is no
+    # theme layer, so a second .tokens.json file is always a mistake.
+    paths = sorted((ROOT / "specs" / "tokens").glob("*.json"))
+    if len(paths) != 1:
+        ERRORS.append(
+            "specs/tokens: expected exactly core.tokens.json, found "
+            + ", ".join(p.name for p in paths)
+        )
+    for path in paths:
         relative = path.relative_to(ROOT)
         item = load(path)
         if not isinstance(item, dict):
@@ -67,20 +73,23 @@ def validate_tokens():
         if not isinstance(item.get("tokens"), dict) or not item["tokens"]:
             ERRORS.append(f"{relative}: tokens must be a non-empty object")
             continue
-            for name, token in item["tokens"].items():
-                if not isinstance(token, dict) or "type" not in token or "value" not in token:
-                    ERRORS.append(f"{relative}: token '{name}' needs type and value")
-            # A theme may publish a dark-appearance map; every dark entry overrides a
-            # token the same document already declares, so the two maps cannot drift.
-            dark = item.get("dark", {})
-            if not isinstance(dark, dict):
-                ERRORS.append(f"{relative}: dark must be an object")
-                continue
-            for name, token in dark.items():
-                if name not in item["tokens"]:
-                    ERRORS.append(f"{relative}: dark token '{name}' has no light counterpart")
-                if not isinstance(token, dict) or "type" not in token or "value" not in token:
-                    ERRORS.append(f"{relative}: dark token '{name}' needs type and value")
+        for name, token in item["tokens"].items():
+            if not isinstance(token, dict) or "type" not in token or "value" not in token:
+                ERRORS.append(f"{relative}: token '{name}' needs type and value")
+            elif isinstance(token["value"], str) and token["value"].startswith("{"):
+                ERRORS.append(f"{relative}: token '{name}' must carry a literal value, not an alias")
+        # The dark appearance is a map of the same names, so the two cannot drift.
+        dark = item.get("dark", {})
+        if not isinstance(dark, dict):
+            ERRORS.append(f"{relative}: dark must be an object")
+            continue
+        for name, token in dark.items():
+            if name not in item["tokens"]:
+                ERRORS.append(f"{relative}: dark token '{name}' has no light counterpart")
+            if not isinstance(token, dict) or "type" not in token or "value" not in token:
+                ERRORS.append(f"{relative}: dark token '{name}' needs type and value")
+            elif token.get("type") != item["tokens"][name].get("type"):
+                ERRORS.append(f"{relative}: dark token '{name}' changes type")
 
 
 def validate_all_json():

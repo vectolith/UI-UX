@@ -8,6 +8,8 @@ code or renaming a single token.
 `tools/validate_specs.py` validates every token document in that directory, and
 `packages/tokens/src/build.mjs` exports them all.
 
+The core document follows the Apple Human Interface Guidelines: it carries a light appearance as the default and a `dark` map that the build emits inside `@media (prefers-color-scheme: dark)`, so one stylesheet serves both appearances with no theme attribute.
+
 ## Available themes
 
 | Theme | File | Selector |
@@ -30,14 +32,14 @@ unthemed case; nothing breaks if the attribute is absent.
 
 | Token | Core | Carbon Glass |
 |---|---|---|
-| `color.canvas` | `#0B0D12` | `#0A0A0A` |
-| `color.surface-elevated` | `#1B2330` | `#1A1A1A` |
-| `color.accent` | `#4D7CFF` | `#00FF7F` |
-| `color.focus` | `#8FB0FF` | `#00FF7F` |
-| `color.surface-glass` | `rgba(24, 32, 48, 0.68)` | `rgba(26, 26, 26, 0.62)` |
-| `color.border-glass` | `rgba(255, 255, 255, 0.18)` | `rgba(255, 255, 255, 0.10)` |
-| `radius.large` | `12px` | `22px` |
-| `dimension.material-blur` | `18px` | `24px` |
+| `color.canvas` | `#FFFFFF` | `#0A0A0A` |
+| `color.surface-elevated` | `#FFFFFF` | `#1A1A1A` |
+| `color.accent` | `#007AFF` | `#00FF7F` |
+| `color.focus` | `#007AFF` | `#00FF7F` |
+| `color.surface-glass` | `rgba(255, 255, 255, 0.72)` | `rgba(26, 26, 26, 0.62)` |
+| `color.border-glass` | `rgba(0, 0, 0, 0.08)` | `rgba(255, 255, 255, 0.10)` |
+| `radius.large` | `14px` | `22px` |
+| `dimension.material-blur` | `20px` | `24px` |
 | `shadow.material-glass` | `0 16px 48px rgba(0, 0, 0, 0.24)` | `0 24px 64px rgba(0, 0, 0, 0.55)` |
 
 It also adds three aurora stops, `color.aurora-start` (`#00FF7F`),

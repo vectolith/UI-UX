@@ -15,17 +15,16 @@ const load = async (file) => {
   return document;
 };
 
-const themeFiles = (await readdir(tokenDir))
-  .filter((file) => file.endsWith(".tokens.json"))
-  .sort();
-if (!themeFiles.includes(CORE)) throw new Error(`Missing ${CORE} in specs/tokens.`);
+// One token document, no theme layer. Anything else in specs/tokens is either a
+// mistake or a second override layer, and both fail the build.
+const tokenFiles = (await readdir(tokenDir)).filter((file) => file.endsWith(".tokens.json")).sort();
+if (!tokenFiles.includes(CORE)) throw new Error(`Missing ${CORE} in specs/tokens.`);
+const extra = tokenFiles.filter((file) => file !== CORE);
+if (extra.length > 0) {
+  throw new Error(`Unexpected token document(s): ${extra.join(", ")}. Components read ${CORE} directly; there is no theme layer.`);
+}
 
 const document = await load(CORE);
-const themes = [];
-for (const file of themeFiles.filter((file) => file !== CORE)) {
-  const slug = file.replace(/\.tokens\.json$/, "");
-  themes.push({ slug, document: await load(file) });
-}
 
 const kebab = (value) => value.replace(/([a-z0-9])([A-Z])/g, "$1-$2").replace(/[^a-zA-Z0-9]+/g, "-").replace(/^-|-$/g, "").toLowerCase();
 const cssValue = (token) => {
@@ -36,47 +35,23 @@ const cssValue = (token) => {
 };
 
 const entries = Object.entries(document.tokens);
+const darkEntries = Object.entries(document.dark ?? {});
 const block = (selector, list) => [
   `${selector} {`,
   ...list.map(([name, token]) => `  --vl-${kebab(name)}: ${cssValue(token)};`),
   "}"
 ];
-    // A theme may carry a "dark" map: the same token names with values for a
-    // dark appearance. It is emitted as a prefers-color-scheme block so a single
-    // theme selection follows the system appearance without a second attribute.
-    const darkBlock = (slug, dark) =>
-      dark && Object.keys(dark).length > 0
-        ? [
-            "",
-            `@media (prefers-color-scheme: dark) {`,
-            ...block(`:root[data-vl-theme="${slug}"]`, Object.entries(dark)).map((line) => (line ? `  ${line}` : line)),
-            "}"
-          ]
-        : [];
 
-        // Core tokens may carry a dark map too: the canonical palette ships a light
-        // default and follows the system appearance through the same mechanism.
-        const coreDark = document.dark && Object.keys(document.dark).length > 0
-          ? [
-              "",
-              "@media (prefers-color-scheme: dark) {",
-              ...block(":root", Object.entries(document.dark)).map((line) => (line ? `  ${line}` : line)),
-              "}"
-            ]
-          : [];
-
-        const css = [
-          "/* Generated from specs/tokens/*.tokens.json. Do not edit by hand. */",
-          ...block(":root", entries),
-          ...coreDark,
-      ...themes.flatMap(({ slug, document: theme }) => [
-        "",
-        `/* Theme: ${slug}. Apply with data-vl-theme="${slug}" on html or body. */`,
-        ...block(`:root[data-vl-theme="${slug}"]`, Object.entries(theme.tokens)),
-        ...darkBlock(slug, theme.dark)
-      ]),
-      ""
-    ].join("\n");
+// The dark appearance is a plain map of the same token names, emitted as a
+// prefers-color-scheme block over :root. No selector, attribute or theme step.
+const css = [
+  "/* Generated from specs/tokens/core.tokens.json. Do not edit by hand. */",
+  ...block(":root", entries),
+  ...(darkEntries.length > 0
+    ? ["", "@media (prefers-color-scheme: dark) {", ...block(":root", darkEntries).map((line) => (line ? `  ${line}` : line)), "}"]
+    : []),
+  ""
+].join("\n");
 
 const toAndroid = (list) => Object.fromEntries(list.map(([name, token]) => [
   // Android resource names are stable, lowercase, and use underscores.
@@ -90,26 +65,13 @@ const toSwift = (list) => Object.fromEntries(list.map(([name, token]) => [
 
 const android = { resources: toAndroid(entries) };
 const swift = { tokens: toSwift(entries) };
-    const hasDark = (theme) => theme.dark && Object.keys(theme.dark).length > 0;
-    if (themes.length > 0) {
-      android.themes = Object.fromEntries(themes.map(({ slug, document: theme }) => [
-        slug,
-        {
-          resources: toAndroid(Object.entries(theme.tokens)),
-          ...(hasDark(theme) ? { dark: { resources: toAndroid(Object.entries(theme.dark)) } } : {})
-        }
-      ]));
-      swift.themes = Object.fromEntries(themes.map(({ slug, document: theme }) => [
-        slug,
-        {
-          tokens: toSwift(Object.entries(theme.tokens)),
-          ...(hasDark(theme) ? { dark: { tokens: toSwift(Object.entries(theme.dark)) } } : {})
-        }
-      ]));
-    }
+if (darkEntries.length > 0) {
+  android.dark = { resources: toAndroid(darkEntries) };
+  swift.dark = { tokens: toSwift(darkEntries) };
+}
 
 await mkdir(output, { recursive: true });
 await writeFile(resolve(output, "tokens.css"), css);
 await writeFile(resolve(output, "tokens.android.json"), JSON.stringify(android, null, 2) + "\n");
 await writeFile(resolve(output, "tokens.swift.json"), JSON.stringify(swift, null, 2) + "\n");
-console.log(`Exported ${entries.length} base tokens and ${themes.length} theme(s) [${themes.map((t) => t.slug).join(", ") || "none"}] to ${output}`);
+console.log(`Exported ${entries.length} tokens and a ${darkEntries.length}-token dark map to ${output}`);
