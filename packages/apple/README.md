@@ -99,8 +99,8 @@ Replace the reference render above with that capture once it exists.
 
 `VLTheme.carbonGlass` is the default: obsidian canvas (`#0A0A0A`), mint accent
 (`#00FF7F`), 22pt large radius, 24pt glass blur, stronger glass shadow and the
-aurora stops. It mirrors `specs/tokens/carbon-glass.tokens.json`, so the SwiftUI
-renderer and the web renderer describe the same design.
+aurora stops. The values live in the adapter itself, so nothing is loaded from
+`specs/tokens`.
 
 ```swift
 ContentView()
@@ -108,8 +108,8 @@ ContentView()
 ```
 
 `VLTheme.core` keeps the earlier blue palette for hosts that have not adopted
-Carbon Glass. Components read the theme from the SwiftUI environment, so a subtree
-can override it the way `data-vl-theme` does on the web.
+Carbon Glass. The palette lives in `VLTheme` inside the adapter; components read it
+from the SwiftUI environment, and there is no token theme document to load.
 
 `VLCanvasBackground` paints the obsidian base and the mint and violet aurora wash;
 it is hidden from accessibility and drops the wash under reduced transparency.

@@ -39,7 +39,7 @@ A release cannot be marked stable until it has:
 - Platform accessibility automation plus documented manual assistive-technology checks.
 - High-contrast, text-scaling, reduced-motion, and reduced-transparency verification where applicable.
 - Responsive/adaptive layout and localization checks.
-- Visual regression coverage for supported themes and states.
+- Visual regression coverage for both appearances and every state.
 - Documented browser/OS versions, deviations, and known limitations.
 
 ## Material capabilities

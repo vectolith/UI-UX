@@ -4,7 +4,7 @@ A standalone, component-only UI/UX framework by Vectolith Labs.
 
 ![VECTOLITH UI-UX component gallery](assets/component-gallery.svg)
 
-*Visual overview of the component system. The [interactive component showcase](examples/web/showcase.html) lets you try the controls, switch themes, filter components, and inspect markup.*
+*Visual overview of the component system. The [interactive component showcase](examples/web/showcase.html) lets you try the controls, flip between light and dark, filter components, and inspect markup.*
 
 ### Component screenshots
 
@@ -69,7 +69,7 @@ There is one token document (`specs/tokens/core.tokens.json`) carrying light val
 - Optional Card materials (solid, elevated, glass) with semantic tokens and opaque, reduced-transparency, and forced-colors fallbacks.
 - Experimental SwiftUI and Android Compose adapters. Both remain incomplete and have not passed full platform conformance.
 - Button loading/disabled states and associated-form participation hooks for selected web controls.
-- A browser component lab and responsive visual showcase covering the foundational components, themes, materials, and interactive examples.
+- A browser component lab and responsive visual showcase covering the foundational components, materials, both appearances, and interactive examples.
 - Component authoring, accessibility, localization, responsive behavior, motion, and QA guidance.
 
 ## Not yet complete

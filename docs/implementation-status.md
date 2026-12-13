@@ -4,12 +4,12 @@ This document records repository artifacts separately from planned work. UI-UX i
 
 ## Implemented in the repository
 
-- Canonical semantic token JSON document and token schema, plus an additive theme document (`specs/tokens/carbon-glass.tokens.json`) with its own CSS selector and native interchange entries.
+- One canonical semantic token document (`specs/tokens/core.tokens.json`) and its schema. It carries the light values plus a dark map; there is no theme document and no override layer.
 - Component and composite-component schemas.
 - Component contracts for button, text field, checkbox, switch, dialog, tabs, tooltip, radio group, select, slider, progress, alert, toast, accordion, breadcrumbs, pagination, badge, card, avatar, and separator.
 - Composite-component contracts for command palette and data table.
 - TypeScript structural validators and type definitions.
-- CSS and native interchange token export for the base document and every theme, driven by the files in `specs/tokens/`.
+- CSS and native interchange token export from that single document, with the dark map emitted as a `prefers-color-scheme` block.
 - Web Component adapters registered for all 20 foundational contracts. Registration tests cover exports, completeness, idempotency, registry absence, and selected component attributes. Several elements remain semantic/native shells and are not yet contract-complete.
 - Opt-in Card material variants (solid, elevated, glass) backed by semantic tokens, with opaque, reduced-transparency, and forced-colors fallbacks.
 - Web adapter improvements for button loading/disabled/busy semantics, text-field native constraint and autocomplete attributes, checkbox/switch description association, and dialog modal-by-default behavior with accessible naming references.
@@ -17,7 +17,7 @@ This document records repository artifacts separately from planned work. UI-UX i
 - Python structural validation script for JSON specifications.
 - UX methodology, accessibility, responsive, localization, governance, platform, component-authoring, and QA documentation.
 - Figma-first component authoring workflow and optional spatial component interaction specifications.
-- Experimental SwiftUI and Android Compose component adapters, manifests, initial implementations, and CI jobs. Both adapters remain incomplete. The SwiftUI adapter now renders the Carbon Glass theme (obsidian canvas, mint accent, 22pt radius, aurora stops) on native Apple controls, with Apple's glass effect on iOS 26 and later and a system-material fallback before that.
+- Experimental SwiftUI and Android Compose component adapters, manifests, initial implementations, and CI jobs. Both adapters remain incomplete. The SwiftUI adapter now renders its Carbon Glass palette (obsidian canvas, mint accent, 22pt radius, aurora stops), defined in `VLTheme` inside the adapter rather than in a token theme, on native Apple controls, with Apple's glass effect on iOS 26 and later and a system-material fallback before that.
 
 - The web adapters themselves render Apple-lookalike controls: one stylesheet in `packages/web-components/src/index.js` styles every element (buttons, segmented-control tabs, switches, filled fields, cards, sheets, badges, alerts, toasts, disclosure rows, avatars, sliders) with HIG proportions, materials and a light/dark appearance published through `prefers-color-scheme`, all driven by `--vl-*` tokens so the `apple-hig` theme can override it. There is no separate component layer.
 - Dark-appearance support in the token build: a theme document may publish a `dark` map for the same token names, exported as a `prefers-color-scheme: dark` block in CSS and as `dark` maps in the Android and Swift interchange files.
