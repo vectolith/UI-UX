@@ -4,7 +4,7 @@
   "private": true,
   "description": "Standalone component-only UI-UX framework.",
   "engines": {
-    "node": ">=22"
+    "node": ">=26"
   },
   "scripts": {
     "validate:specs": "python3 tools/validate_specs.py",
