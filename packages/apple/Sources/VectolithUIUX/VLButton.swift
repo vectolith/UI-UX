@@ -49,7 +49,7 @@ private struct VLButtonStyle: ButtonStyle {
 
     private var foreground: Color {
         switch variant {
-        case .primary: return theme.canvas
+        case .primary: return theme.onAccentFill   // ink on mint, 14.7:1
         case .secondary, .tertiary: return theme.textPrimary
         case .destructive: return theme.canvas
         }
@@ -60,7 +60,7 @@ private struct VLButtonStyle: ButtonStyle {
         let shape = RoundedRectangle(cornerRadius: theme.cornerRadiusMedium, style: .continuous)
         switch variant {
         case .primary:
-            shape.fill(theme.accent)
+            shape.fill(theme.accentFill)
         case .secondary:
             shape.fill(theme.surfaceElevated)
         case .tertiary:
@@ -72,7 +72,8 @@ private struct VLButtonStyle: ButtonStyle {
 
     private var borderColor: Color {
         switch variant {
-        case .primary, .destructive, .tertiary: return .clear
+        case .primary: return theme.accentStrong   // keeps the mint fill identifiable on white
+        case .destructive, .tertiary: return .clear
         case .secondary: return theme.border
         }
     }

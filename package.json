@@ -14,9 +14,10 @@
     "test:tokens": "npm --prefix packages/tokens test",
     "build:tokens": "npm --prefix packages/tokens run build",
     "test:web": "npm --prefix packages/web-components test",
-    "verify": "npm run validate:specs && npm run install:core && npm run test:core && npm run test:tokens && npm run build:tokens && npm run test:web && npm run check:apple && npm run check:parity",
+    "verify": "npm run validate:specs && npm run install:core && npm run test:core && npm run test:tokens && npm run build:tokens && npm run test:web && npm run check:contrast && npm run check:apple && npm run check:parity",
     "test": "npm run verify",
-        "check:apple": "python3 tools/check_apple_conformance.py",
-        "check:parity": "python3 tools/check_platform_parity.py"
+    "check:apple": "python3 tools/check_apple_conformance.py",
+    "check:parity": "python3 tools/check_platform_parity.py",
+    "check:contrast": "python3 tools/check_theme_contrast.py"
   }
 }

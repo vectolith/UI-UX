@@ -24,7 +24,8 @@
     "dynamicType": "uses system text styles",
     "voiceOver": "requires manual verification",
     "reducedMotion": "honors accessibilityReduceMotion",
-    "reducedTransparency": "glass Card falls back to an opaque surface when accessibilityReduceTransparency is enabled"
+    "reducedTransparency": "glass Card falls back to an opaque surface when accessibilityReduceTransparency is enabled",
+    "contrast": "gated at WCAG AA by tools/check_theme_contrast.py"
   },
   "capabilities": {
     "nativeMaterials": true,
@@ -60,15 +61,11 @@
       "Dialog dismissal policy, navigation relationships, menus, and advanced controls need further conformance work"
     ]
   },
-  "themes": {
-    "default": "carbonGlass",
-    "available": [
-      "carbonGlass",
-      "core"
-    ],
-    "application": "apply with the .vlTheme(_:) modifier; components read the theme from the SwiftUI environment",
-    "tokenSource": "specs/tokens/carbon-glass.tokens.json"
-  },
+  "themes": [
+    "carbonGlassLight (default, white ground)",
+    "carbonGlassDark",
+    "core"
+  ],
   "variants": {
     "button": [
       "variant: primary, secondary, tertiary, danger (implemented as destructive)",

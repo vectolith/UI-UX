@@ -26,35 +26,35 @@
     },
     "color_text_muted": {
       "type": "color",
-      "value": "rgba(60, 60, 67, 0.6)"
+      "value": "rgba(60, 60, 67, 0.80)"
     },
     "color_text_subtle": {
       "type": "color",
-      "value": "rgba(60, 60, 67, 0.3)"
+      "value": "rgba(60, 60, 67, 0.72)"
     },
     "color_accent": {
       "type": "color",
-      "value": "#007AFF"
+      "value": "#067647"
     },
     "color_accent_strong": {
       "type": "color",
-      "value": "#0066D6"
+      "value": "#00563A"
     },
     "color_focus": {
       "type": "color",
-      "value": "#007AFF"
+      "value": "#067647"
     },
     "color_success": {
       "type": "color",
-      "value": "#34C759"
+      "value": "#067A46"
     },
     "color_warning": {
       "type": "color",
-      "value": "#FF9500"
+      "value": "#B45309"
     },
     "color_danger": {
       "type": "color",
-      "value": "#FF3B30"
+      "value": "#B42318"
     },
     "space_0": {
       "type": "dimension",
@@ -211,6 +211,18 @@
     "radius_sheet": {
       "type": "dimension",
       "value": "14px"
+    },
+    "color_accent_fill": {
+      "type": "color",
+      "value": "#00FF7F"
+    },
+    "color_accent_fill_strong": {
+      "type": "color",
+      "value": "#00E07A"
+    },
+    "color_on_accent_fill": {
+      "type": "color",
+      "value": "#0A0A0A"
     }
   },
   "dark": {
@@ -245,19 +257,19 @@
       },
       "color_text_subtle": {
         "type": "color",
-        "value": "rgba(235, 235, 245, 0.3)"
+        "value": "rgba(235, 235, 245, 0.55)"
       },
       "color_accent": {
         "type": "color",
-        "value": "#0A84FF"
+        "value": "#00FF7F"
       },
       "color_accent_strong": {
         "type": "color",
-        "value": "#409CFF"
+        "value": "#00D86B"
       },
       "color_focus": {
         "type": "color",
-        "value": "#0A84FF"
+        "value": "#00FF7F"
       },
       "color_success": {
         "type": "color",
@@ -282,6 +294,18 @@
       "shadow_material_glass": {
         "type": "shadow",
         "value": "0 10px 30px rgba(0, 0, 0, 0.5)"
+      },
+      "color_accent_fill": {
+        "type": "color",
+        "value": "#00FF7F"
+      },
+      "color_accent_fill_strong": {
+        "type": "color",
+        "value": "#00E07A"
+      },
+      "color_on_accent_fill": {
+        "type": "color",
+        "value": "#0A0A0A"
       }
     }
   }

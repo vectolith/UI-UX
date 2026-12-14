@@ -2,8 +2,9 @@ import SwiftUI
 
 /// Semantic theme for the native Apple adapter.
 ///
-/// `carbonGlass` is the default: obsidian canvas, mint accent, aurora gradient
-/// stops, translucent glass panels and 22pt corner radii. `core` keeps the
+/// `carbonGlassLight` is the default: white ground, ink text, a mint fill for
+/// primary actions and a deep green accent that stays readable on light surfaces.
+/// `carbonGlassDark` is the obsidian counterpart. `core` keeps the
 /// earlier blue palette for hosts that have not adopted Carbon Glass yet.
 ///
 /// Every value here mirrors a token in `specs/tokens/`, so the SwiftUI renderer
@@ -24,6 +25,10 @@ public struct VLTheme {
     // Accent and status
     public var accent: Color
     public var accentStrong: Color
+    /// Fill for primary actions; carries `onAccentFill` at AA contrast.
+    public var accentFill: Color
+    /// Label colour that sits on `accentFill`.
+    public var onAccentFill: Color
     public var focus: Color
     public var success: Color
     public var warning: Color
@@ -49,27 +54,29 @@ public struct VLTheme {
     public var contentSpacing: CGFloat
 
     public init(
-        canvas: Color = VLTheme.hex(0x0A0A0A),
-        surface: Color = VLTheme.hex(0x141414),
-        surfaceElevated: Color = VLTheme.hex(0x1A1A1A),
-        border: Color = VLTheme.hex(0x262626),
-        borderStrong: Color = VLTheme.hex(0x3A3A3A),
-        textPrimary: Color = VLTheme.hex(0xF5F5F5),
-        textMuted: Color = VLTheme.hex(0xA3A3A3),
-        textSubtle: Color = VLTheme.hex(0x737373),
-        accent: Color = VLTheme.hex(0x00FF7F),
-        accentStrong: Color = VLTheme.hex(0x00D86B),
-        focus: Color = VLTheme.hex(0x00FF7F),
-        success: Color = VLTheme.hex(0x00FF7F),
-        warning: Color = VLTheme.hex(0xFFB020),
-        danger: Color = VLTheme.hex(0xFF5C5C),
+        canvas: Color = VLTheme.hex(0xFFFFFF),
+        surface: Color = VLTheme.hex(0xF2F2F7),
+        surfaceElevated: Color = VLTheme.hex(0xFFFFFF),
+        border: Color = VLTheme.hex(0x3C3C43, opacity: 0.29),
+        borderStrong: Color = VLTheme.hex(0x3C3C43, opacity: 0.45),
+        textPrimary: Color = VLTheme.hex(0x000000),
+        textMuted: Color = VLTheme.hex(0x3C3C43, opacity: 0.80),
+        textSubtle: Color = VLTheme.hex(0x3C3C43, opacity: 0.72),
+        accent: Color = VLTheme.hex(0x067647),
+        accentStrong: Color = VLTheme.hex(0x00563A),
+        accentFill: Color = VLTheme.hex(0x00FF7F),
+        onAccentFill: Color = VLTheme.hex(0x0A0A0A),
+        focus: Color = VLTheme.hex(0x067647),
+        success: Color = VLTheme.hex(0x067A46),
+        warning: Color = VLTheme.hex(0xB45309),
+        danger: Color = VLTheme.hex(0xB42318),
         auroraStart: Color = VLTheme.hex(0x00FF7F),
-        auroraMid: Color = VLTheme.hex(0x00C2A8),
-        auroraEnd: Color = VLTheme.hex(0x7C3AED),
-        glassSurface: Color = VLTheme.hex(0x1A1A1A, opacity: 0.62),
-        glassBorder: Color = VLTheme.hex(0xFFFFFF, opacity: 0.10),
-        glassShadow: Color = VLTheme.hex(0x000000, opacity: 0.55),
-        glassOpacity: Double = 0.62,
+        auroraMid: Color = VLTheme.hex(0x0E7C86),
+        auroraEnd: Color = VLTheme.hex(0x6D4AD8),
+        glassSurface: Color = VLTheme.hex(0xFFFFFF, opacity: 0.72),
+        glassBorder: Color = VLTheme.hex(0x000000, opacity: 0.08),
+        glassShadow: Color = VLTheme.hex(0x000000, opacity: 0.12),
+        glassOpacity: Double = 0.72,
         glassBlur: CGFloat = 24,
         cornerRadiusSmall: CGFloat = 8,
         cornerRadiusMedium: CGFloat = 14,
@@ -125,8 +132,27 @@ public struct VLTheme {
         )
     }
 
-    /// The approved Carbon Glass theme.
-    public static let carbonGlass = VLTheme()
+    /// The approved Carbon Glass theme: white ground in light.
+    public static let carbonGlassLight = VLTheme()
+
+    /// Kept for hosts that already reference it; resolves to the daylight theme.
+    public static let carbonGlass = carbonGlassLight
+
+    /// The obsidian counterpart, for dark interfaces and OLED surfaces.
+    public static let carbonGlassDark = VLTheme(
+        canvas: hex(0x000000), surface: hex(0x1C1C1E), surfaceElevated: hex(0x2C2C2E),
+        border: hex(0x545458, opacity: 0.6), borderStrong: hex(0x787880, opacity: 0.7),
+        textPrimary: hex(0xFFFFFF), textMuted: hex(0xEBEBF5, opacity: 0.6),
+        textSubtle: hex(0xEBEBF5, opacity: 0.55),
+        accent: hex(0x00FF7F), accentStrong: hex(0x00D86B),
+        accentFill: hex(0x00FF7F), onAccentFill: hex(0x0A0A0A),
+        focus: hex(0x00FF7F), success: hex(0x30D158), warning: hex(0xFF9F0A), danger: hex(0xFF453A),
+        auroraStart: hex(0x00FF7F), auroraMid: hex(0x00C2A8), auroraEnd: hex(0x7C3AED),
+        glassSurface: hex(0x1C1C1E, opacity: 0.72), glassBorder: hex(0xFFFFFF, opacity: 0.12),
+        glassShadow: hex(0x000000, opacity: 0.5),
+        glassOpacity: 0.72, glassBlur: 20,
+        cornerRadiusSmall: 8, cornerRadiusMedium: 14, cornerRadius: 22, contentSpacing: 12
+    )
 
     /// The canonical palette: the light appearance of the core tokens, which
     /// follow the Apple Human Interface Guidelines and resolve to the matching

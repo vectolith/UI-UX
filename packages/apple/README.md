@@ -97,6 +97,12 @@ Replace the reference render above with that capture once it exists.
 
 ## Theming
 
+`VLTheme.carbonGlassLight` is the default: white ground, ink text, a mint fill
+(`accentFill` #00FF7F) carrying near-black labels at 14.7:1, and a deep green accent
+(#067647) for text and icons. `VLTheme.carbonGlassDark` is the obsidian counterpart
+and `VLTheme.core` keeps the earlier blue palette. Every colour mirrors a token in
+`specs/tokens/core.tokens.json`, whose light and dark maps are both gated at WCAG AA.
+
 `VLTheme.carbonGlass` is the default: obsidian canvas (`#0A0A0A`), mint accent
 (`#00FF7F`), 22pt large radius, 24pt glass blur, stronger glass shadow and the
 aurora stops. The values live in the adapter itself, so nothing is loaded from

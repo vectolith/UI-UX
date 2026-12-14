@@ -2,12 +2,12 @@
   "$schema": "../schemas/design-token.schema.json",
   "name": "Vectolith",
   "version": "0.2.0",
-  "description": "Canonical Vectolith design tokens, following the Apple Human Interface Guidelines for colour, radii, material and type. Light values are the default; dark holds the dark appearance.",
+  "description": "Canonical Vectolith design tokens: a near-white canvas with the Carbon Glass mint identity in light, obsidian with the same mint in dark. Light values are the default; dark holds the dark appearance.",
   "tokens": {
     "color.canvas": {
       "type": "color",
       "value": "#FFFFFF",
-      "description": "Primary application canvas."
+      "description": "Primary application canvas: white ground in light, black in dark."
     },
     "color.surface": {
       "type": "color",
@@ -36,43 +36,43 @@
     },
     "color.text-muted": {
       "type": "color",
-      "value": "rgba(60, 60, 67, 0.6)",
-      "description": "Secondary text."
+      "value": "rgba(60, 60, 67, 0.80)",
+      "description": "Secondary text. 6.0:1 on the white canvas."
     },
     "color.text-subtle": {
       "type": "color",
-      "value": "rgba(60, 60, 67, 0.3)",
-      "description": "Tertiary text; never use for essential information without contrast validation."
+      "value": "rgba(60, 60, 67, 0.72)",
+      "description": "Tertiary text. 4.8:1 on the white canvas; never use for essential information without contrast validation."
     },
     "color.accent": {
       "type": "color",
-      "value": "#007AFF",
-      "description": "Primary interactive accent; provisional pending brand verification."
+      "value": "#067647",
+      "description": "Carbon Glass accent for text, icons and links on light surfaces. 5.5:1 on the canvas."
     },
     "color.accent-strong": {
       "type": "color",
-      "value": "#0066D6",
-      "description": "Strong accent and active emphasis; provisional pending brand verification."
+      "value": "#00563A",
+      "description": "Pressed accent and the boundary of a filled control."
     },
     "color.focus": {
       "type": "color",
-      "value": "#007AFF",
-      "description": "Visible keyboard focus indicator."
+      "value": "#067647",
+      "description": "Focus ring."
     },
     "color.success": {
       "type": "color",
-      "value": "#34C759",
-      "description": "Success state."
+      "value": "#067A46",
+      "description": "Success status. 5.2:1 on the canvas."
     },
     "color.warning": {
       "type": "color",
-      "value": "#FF9500",
-      "description": "Warning state."
+      "value": "#B45309",
+      "description": "Warning status. 4.8:1 on the canvas."
     },
     "color.danger": {
       "type": "color",
-      "value": "#FF3B30",
-      "description": "Error and destructive state."
+      "value": "#B42318",
+      "description": "Danger status. 6.3:1 on the canvas."
     },
     "space.0": {
       "type": "dimension",
@@ -236,6 +236,21 @@
       "type": "dimension",
       "value": "14px",
       "description": "Sheet and dialog corner radius."
+    },
+    "color.accent-fill": {
+      "type": "color",
+      "value": "#00FF7F",
+      "description": "Signature mint fill for primary actions; carries on-accent-fill at 14.7:1."
+    },
+    "color.accent-fill-strong": {
+      "type": "color",
+      "value": "#00E07A",
+      "description": "Pressed mint fill."
+    },
+    "color.on-accent-fill": {
+      "type": "color",
+      "value": "#0A0A0A",
+      "description": "Label colour on the mint fill."
     }
   },
   "dark": {
@@ -276,23 +291,23 @@
     },
     "color.text-subtle": {
       "type": "color",
-      "value": "rgba(235, 235, 245, 0.3)",
-      "description": "Tertiary label, dark."
+      "value": "rgba(235, 235, 245, 0.55)",
+      "description": "Tertiary text, raised to clear WCAG AA on black."
     },
     "color.accent": {
       "type": "color",
-      "value": "#0A84FF",
-      "description": "System blue, dark."
+      "value": "#00FF7F",
+      "description": "Carbon Glass accent on dark surfaces."
     },
     "color.accent-strong": {
       "type": "color",
-      "value": "#409CFF",
-      "description": "System blue pressed, dark."
+      "value": "#00D86B",
+      "description": "Pressed accent and filled-control boundary."
     },
     "color.focus": {
       "type": "color",
-      "value": "#0A84FF",
-      "description": "Focus ring, dark."
+      "value": "#00FF7F",
+      "description": "Focus ring."
     },
     "color.success": {
       "type": "color",
@@ -323,6 +338,21 @@
       "type": "shadow",
       "value": "0 10px 30px rgba(0, 0, 0, 0.5)",
       "description": "Material elevation, dark."
+    },
+    "color.accent-fill": {
+      "type": "color",
+      "value": "#00FF7F",
+      "description": "Signature mint fill for primary actions."
+    },
+    "color.accent-fill-strong": {
+      "type": "color",
+      "value": "#00E07A",
+      "description": "Pressed mint fill."
+    },
+    "color.on-accent-fill": {
+      "type": "color",
+      "value": "#0A0A0A",
+      "description": "Label colour on the mint fill."
     }
   }
 }
