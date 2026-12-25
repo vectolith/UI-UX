@@ -10,7 +10,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
@@ -24,6 +23,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
@@ -113,15 +113,32 @@ fun VLBottomNav(items: List<String>, selected: Int, onSelect: (Int) -> Unit) {
     }
 }
 
-/** Round image or initial badge for a person or account. */
+/** Pixel-mosaic avatar: a circle holding a blocky letter built from 5x5 cells. */
 @Composable
 fun VLAvatar(initial: String, size: Int = 32) {
+    val letter = initial.take(1).uppercase()
+    val code = letter.firstOrNull()?.code ?: 65
+    val cell = (size * 0.12f)
     Box(
         Modifier.size(size.dp).clip(CircleShape).background(VLColor.surface2)
             .border(1.dp, VLColor.line, CircleShape),
         contentAlignment = Alignment.Center,
     ) {
-        Text(initial.take(1).uppercase(), color = VLColor.white, fontSize = (size * 0.4).sp)
+        Column(verticalArrangement = Arrangement.spacedBy(cell.dp * 0.25f)) {
+            repeat(5) { row ->
+                Row(horizontalArrangement = Arrangement.spacedBy(cell.dp * 0.25f)) {
+                    repeat(5) { col ->
+                        val on = row == 0 || row == 4 || col == 0 || col == 4 ||
+                            ((code shr ((row * 5 + col) % 7)) and 1) == 1
+                        Box(
+                            Modifier.size(cell.dp)
+                                .background(if (on) VLColor.white.copy(alpha = 0.9f) else Color.Transparent)
+                        )
+                    }
+                }
+            }
+        }
+        Text(letter, color = VLColor.white, fontSize = (size * 0.42).sp, fontWeight = FontWeight.Bold)
     }
 }
 

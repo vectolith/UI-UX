@@ -1,13 +1,13 @@
 import SwiftUI
 
-/// Immersive thin scroll indicator: a slim equal-width line that appears while scrolling
-/// and fades out after it stops, like the Apple scroll indicator.
+/// Line scroller: a strip of vertical tick lines with one bright capsule that moves
+/// along them as the content scrolls.
 public struct VLScroller<Content: View>: View {
     private let content: Content
     @State private var progress: CGFloat = 0
-    @State private var thumb: CGFloat = 0.2
     @State private var visible = false
     @State private var hideTask: Task<Void, Never>?
+    private let ticks = 21
 
     public init(@ViewBuilder content: () -> Content) {
         self.content = content()
@@ -31,24 +31,24 @@ public struct VLScroller<Content: View>: View {
         }
         .coordinateSpace(name: "vl-scroller")
         .onPreferenceChange(VLScrollMetrics.self) { metrics in
-            thumb = max(0.08, min(1, metrics.visibleHeight / max(metrics.contentHeight, 1)))
             let scrollable = max(metrics.contentHeight - metrics.visibleHeight, 1)
             progress = min(1, max(0, -metrics.offset / scrollable))
             show()
         }
-        .overlay(alignment: .trailing) {
-            GeometryReader { proxy in
-                let height = max(proxy.size.height * thumb, 24)
-                Capsule()
-                    .fill(VLColor.white.opacity(0.55))
-                    .frame(width: 3, height: height)
-                    .offset(y: (proxy.size.height - height) * progress)
-                    .opacity(visible ? 1 : 0)
-                    .animation(.easeOut(duration: VLMotion.fast), value: visible)
+        .overlay(alignment: .bottom) {
+            HStack(spacing: 4) {
+                ForEach(0..<ticks, id: \.self) { index in
+                    let position = CGFloat(index) / CGFloat(ticks - 1)
+                    let active = abs(position - progress) < 0.045
+                    Capsule()
+                        .fill(VLColor.white.opacity(active ? 1 : 0.35))
+                        .frame(width: active ? 5 : 1.5, height: active ? 18 : 10)
+                }
             }
-            .padding(.vertical, 4)
-            .padding(.trailing, 2)
-            .frame(width: 6)
+            .frame(height: 20)
+            .padding(.bottom, 10)
+            .opacity(visible ? 1 : 0)
+            .animation(.easeOut(duration: VLMotion.fast), value: visible)
             .allowsHitTesting(false)
         }
     }

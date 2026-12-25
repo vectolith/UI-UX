@@ -1,32 +1,28 @@
 import SwiftUI
 
-/// Immersive lined loading: a row of vertical lines breathing in sequence.
+/// Line loader: a row of dots that brighten in sequence, the leading dot drawn as a short capsule.
 public struct VLLineLoader: View {
-    private let lines: Int
+    private let count: Int
     private let height: CGFloat
-    @State private var phase = false
 
-    public init(lines: Int = 5, height: CGFloat = 24) {
-        self.lines = lines
+    public init(count: Int = 12, height: CGFloat = 8) {
+        self.count = count
         self.height = height
     }
 
     public var body: some View {
-        HStack(alignment: .center, spacing: 4) {
-            ForEach(0..<lines, id: \.self) { index in
-                Capsule()
-                    .fill(VLColor.white)
-                    .frame(width: 3, height: height * (phase ? 1 : 0.35))
-                    .animation(
-                        .easeInOut(duration: VLMotion.normal)
-                        .repeatForever(autoreverses: true)
-                        .delay(Double(index) * 0.08),
-                        value: phase
-                    )
+        TimelineView(.animation(minimumInterval: 1.0 / 30.0)) { timeline in
+            let t = timeline.date.timeIntervalSinceReferenceDate
+            HStack(spacing: 4) {
+                ForEach(0..<count, id: \.self) { index in
+                    let wave = 0.5 + 0.5 * sin(t * 4 - Double(index) * 0.5)
+                    Capsule()
+                        .fill(VLColor.white.opacity(0.18 + 0.82 * wave))
+                        .frame(width: index == 0 ? 12 : 3, height: 3)
+                }
             }
+            .frame(height: height)
         }
-        .frame(height: height)
-        .onAppear { phase = true }
         .accessibilityLabel("Loading")
     }
 }

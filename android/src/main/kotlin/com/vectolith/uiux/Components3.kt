@@ -16,15 +16,12 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Verified
 import androidx.compose.material3.Icon
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 
 /** Seal with a check marking a verified account or asset. */
 @Composable
@@ -37,31 +34,29 @@ fun VLVerifiedMark(size: Int = 14, muted: Boolean = false) {
     )
 }
 
-/** Immersive lined loading: a row of vertical lines breathing in sequence. */
+/** Line loader: a row of dots that brighten in sequence, the leading dot drawn as a short capsule. */
 @Composable
-fun VLLineLoader(lines: Int = 5, height: Int = 24) {
+fun VLLineLoader(count: Int = 12, height: Int = 8) {
     val transition = rememberInfiniteTransition()
     Row(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(4.dp),
         modifier = Modifier.height(height.dp),
     ) {
-        repeat(lines) { index ->
-            val scale by transition.animateFloat(
-                initialValue = 0.35f,
+        repeat(count) { index ->
+            val wave by transition.animateFloat(
+                initialValue = 0.18f,
                 targetValue = 1f,
                 animationSpec = infiniteRepeatable(
-                    animation = tween(durationMillis = VLMotion.normal, delayMillis = index * 80),
+                    animation = tween(durationMillis = VLMotion.normal * 3, delayMillis = index * 60),
                     repeatMode = RepeatMode.Reverse,
                 ),
             )
             Box(
                 Modifier
-                    .width(3.dp)
-                    .height(height.dp)
-                    .graphicsLayer { scaleY = scale }
-                    .clip(RoundedCornerShape(50))
-                    .background(VLColor.white)
+                    .width(if (index == 0) 12.dp else 3.dp)
+                    .height(3.dp)
+                    .background(VLColor.white.copy(alpha = wave), RoundedCornerShape(50)),
             )
         }
     }
