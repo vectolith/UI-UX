@@ -35,13 +35,14 @@
   .thumb { width: 62px; height: 62px; border-radius: 10px; background: linear-gradient(135deg, #3a3a3c, #8c8c8a); flex: none; }
   .card p { margin: 0; font-size: 10.5px; line-height: 1.5; color: var(--mute); }
 
-  .composer { display: flex; align-items: center; gap: 10px; padding: 6px 6px 6px 16px; border-radius: 999px; }
-  .composer .clip { color: var(--mute); font-size: 15px; }
-  .composer input { flex: 1; min-width: 0; background: transparent; border: 0; outline: 0; color: var(--ink); font-size: 13px; }
+  /* 04 TextField */
+  .composer { display: flex; align-items: center; gap: 8px; padding: 5px 5px 5px 14px; border-radius: 999px; height: 48px; }
+  .composer .clip { display: grid; place-items: center; color: var(--mute); flex: none; }
+  .composer input { flex: 1; min-width: 0; background: transparent; border: 0; outline: 0; color: var(--ink); font-size: 13px; letter-spacing: -0.005em; }
   .composer input::placeholder { color: var(--mute); }
-  .composer .send { width: 30px; height: 30px; border-radius: 999px; border: 0; background: var(--ink); color: var(--paper);
-    display: grid; place-items: center; font-size: 13px; cursor: pointer; flex: none; transition: transform 120ms; }
-  .composer .send:active { transform: scale(0.92); }
+  .composer .send { width: 34px; height: 34px; border-radius: 999px; border: 0; background: var(--ink); color: var(--paper);
+    display: grid; place-items: center; cursor: pointer; flex: none; transition: transform 120ms, opacity 120ms; }
+  .composer .send:active { transform: scale(0.92); opacity: 0.85; }
 
   .track { width: 62px; height: 34px; border-radius: 999px; border: 1px solid var(--glass-edge); background: var(--glass-fill);
     box-shadow: var(--glass-sheen); padding: 3px; display: flex; align-items: center; cursor: pointer; }
@@ -54,33 +55,44 @@
     border-bottom: 2px solid transparent; }
   .tabs button.on { color: var(--ink); border-bottom-color: var(--ink); }
 
-  .nav { display: inline-flex; gap: 4px; padding: 6px; border-radius: 999px; width: max-content; max-width: 100%; }
-  .nav button { background: none; border: 0; font-size: 9.5px; color: var(--mute); padding: 7px 10px; border-radius: 999px; cursor: pointer; }
+  /* 07 BottomNav: icons only */
+  .nav { display: inline-flex; gap: 2px; padding: 5px; border-radius: 999px; width: max-content; max-width: 100%; }
+  .nav button { width: 44px; height: 36px; display: grid; place-items: center; background: none; border: 0;
+    border-radius: 999px; color: var(--mute); cursor: pointer; transition: background 160ms, color 160ms; }
   .nav button.on { color: var(--ink); background: rgba(255,255,255,0.10); }
+  .nav svg { width: 18px; height: 18px; display: block; }
 
+  /* 08 Avatar: mosaic of shapes, no letter */
   .avatar { width: 84px; height: 84px; border-radius: 999px; border: 1px solid var(--glass-edge); background: var(--glass-fill);
-    box-shadow: var(--glass-sheen); display: grid; place-items: center; font-size: 34px; font-weight: 600; cursor: pointer; }
+    box-shadow: var(--glass-sheen); overflow: hidden; display: grid; grid-template-columns: repeat(5, 1fr); grid-template-rows: repeat(5, 1fr); cursor: pointer; }
+  .avatar i { display: block; }
+  .avatar i.r { border-radius: 999px; }
 
   .badges { display: flex; gap: 6px; align-items: center; }
   .badge-new { padding: 4px 10px; border-radius: 999px; background: var(--ink); color: var(--paper); font-size: 9.5px; font-weight: 700; letter-spacing: 0.08em; }
   .badge-num { min-width: 26px; height: 22px; padding: 0 6px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--line);
     display: grid; place-items: center; font-size: 9.5px; color: var(--mute); }
 
-  .seal { width: 64px; height: 64px; background: var(--ink); display: grid; place-items: center; color: var(--paper); font-size: 26px; font-weight: 700;
-    clip-path: path("M32 1 L39 6 L48 5 L52 13 L60 17 L60 26 L65 32 L60 38 L60 47 L52 51 L48 59 L39 58 L32 63 L25 58 L16 59 L12 51 L4 47 L4 38 L-1 32 L4 26 L4 17 L12 13 L16 5 L25 6 Z"); }
+  /* 10 VerifiedMark: real seal */
+  .seal { width: 64px; height: 64px; display: grid; place-items: center; }
+  .seal svg { width: 64px; height: 64px; display: block; }
 
-  .loader { display: flex; align-items: center; gap: 4px; height: 30px; }
-  .loader i { display: block; width: 4px; border-radius: 999px; background: var(--ink); animation: bar 1.2s ease-in-out infinite; }
-  @keyframes bar { 0%, 100% { height: 8px; opacity: 0.45; } 50% { height: 26px; opacity: 1; } }
+  /* 11 LineLoader: small, quiet */
+  .loader { display: flex; align-items: center; gap: 4px; height: 12px; }
+  .loader i { display: block; width: 3px; height: 3px; border-radius: 999px; background: var(--ink); animation: dot 1.4s ease-in-out infinite; }
+  @keyframes dot { 0%, 100% { opacity: 0.2; } 50% { opacity: 1; } }
 
-  .progress { height: 4px; border-radius: 999px; background: var(--line); overflow: hidden; }
-  .progress b { display: block; height: 100%; width: 0; background: var(--ink); border-radius: 999px; transition: width 600ms cubic-bezier(0.2,0,0,1); }
+  /* 12 ProgressLine: keeps moving, never jumps */
+  .progress { height: 4px; border-radius: 999px; background: var(--line); overflow: hidden; position: relative; }
+  .progress b { position: absolute; top: 0; bottom: 0; width: 34%; border-radius: 999px; background: var(--ink);
+    animation: stream 1.4s cubic-bezier(0.45,0,0.25,1) infinite; }
+  @keyframes stream { 0% { left: -34%; } 100% { left: 100%; } }
 
-  .scroller-frame { position: relative; height: 150px; border-radius: 14px; }
-  .scroller-frame .pill { position: absolute; right: 8px; top: 8px; width: 5px; height: 46px; border-radius: 999px; background: var(--ink);
-    transition: top 180ms cubic-bezier(0.2,0,0,1); }
-  .scroller-frame .body { position: absolute; inset: 14px 24px 14px 14px; display: flex; flex-direction: column; gap: 8px; opacity: 0.5; }
-  .scroller-frame .body span { height: 8px; border-radius: 4px; background: rgba(255,255,255,0.14); }
+  /* 13 LineScroller: vertical tick strip with one bright pill */
+  .scroller { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; height: 150px; }
+  .scroller i { display: block; width: 10px; height: 1.5px; border-radius: 999px; background: rgba(255,255,255,0.32);
+    transition: height 160ms cubic-bezier(0.2,0,0,1), width 160ms cubic-bezier(0.2,0,0,1), background 160ms; }
+  .scroller i.on { height: 5px; width: 18px; background: var(--ink); }
 
   .row { display: flex; align-items: center; gap: 10px; padding: 8px 12px; border-radius: 14px; }
   .row .sq { width: 34px; height: 34px; border-radius: 8px; background: linear-gradient(135deg, #3a3a3c, #8c8c8a); flex: none; }
@@ -106,27 +118,43 @@
 
     <div class="cell"><span class="label">03. Card</span><div class="glass card"><div class="thumb"></div><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p></div></div>
 
-    <div class="cell"><span class="label">04. TextField</span><div class="glass composer"><span class="clip">&#128206;</span><input id="field" placeholder="Write a message..." /><button class="send" id="send">&#10148;</button></div><span class="hint" id="fieldHint"></span></div>
+    <div class="cell"><span class="label">04. TextField</span>
+      <div class="glass composer">
+        <span class="clip"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.5l-8.5 8.5a5 5 0 01-7-7l9-9a3.5 3.5 0 015 5l-9 9a2 2 0 01-3-3l8-8"/></svg></span>
+        <input id="field" placeholder="Write a message..." />
+        <button class="send" id="send" aria-label="Send"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M12 5l7 7-7 7"/></svg></button>
+      </div>
+      <span class="hint" id="fieldHint"></span>
+    </div>
 
     <div class="cell"><span class="label">05. Toggle</span><div class="track" id="toggle"><span class="knob"></span></div></div>
 
     <div class="cell"><span class="label">06. SegmentedTabs</span><div class="tabs" id="tabs"><button class="on">TABS</button><button>LISTS</button><button>SETS</button></div></div>
 
-    <div class="cell"><span class="label">07. BottomNav</span><div class="glass nav" id="nav"><button class="on">Home</button><button>Feed</button><button>Explore</button><button>Portfolio</button></div></div>
+    <div class="cell"><span class="label">07. BottomNav</span>
+      <div class="glass nav" id="nav">
+        <button class="on" aria-label="Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"/><path d="M5.5 9.5V20h13V9.5"/></svg></button>
+        <button aria-label="Feed"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3 19c0-3 2.7-5 6-5s6 2 6 5"/><path d="M16 6.5a2.8 2.8 0 010 5"/><path d="M18.5 19c0-2-1-3.5-3-4"/></svg></button>
+        <button aria-label="Explore"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg></button>
+        <button aria-label="Wallet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18"/><circle cx="16.5" cy="14.5" r="1.2" fill="currentColor" stroke="none"/></svg></button>
+      </div>
+    </div>
 
-    <div class="cell"><span class="label">08. Avatar</span><div class="avatar" id="avatar">A</div></div>
+    <div class="cell"><span class="label">08. Avatar</span><div class="avatar" id="avatar"></div></div>
 
     <div class="cell"><span class="label">09. Badge</span><div class="badges"><span class="badge-new">NEW</span><span class="badge-num">12</span></div></div>
 
-    <div class="cell"><span class="label">10. VerifiedMark</span><div class="seal">&#10003;</div></div>
+    <div class="cell"><span class="label">10. VerifiedMark</span>
+      <div class="seal">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M23 12l-2.44-2.79.34-3.69-3.61-.82-1.89-3.2L12 2.96 8.6 1.5 6.71 4.69 3.1 5.5l.34 3.7L1 12l2.44 2.79-.34 3.7 3.61.82L8.6 22.5l3.4-1.47 3.4 1.46 1.89-3.19 3.61-.82-.34-3.69L23 12zm-12.91 4.72l-3.8-3.81 1.48-1.48 2.32 2.33 5.85-5.87 1.48 1.48-7.33 7.35z"/></svg>
+      </div>
+    </div>
 
     <div class="cell"><span class="label">11. LineLoader</span><div class="loader" id="loader"></div></div>
 
-    <div class="cell"><span class="label">12. ProgressLine</span><div class="progress"><b id="bar"></b></div><span class="hint">Fills on its own</span></div>
+    <div class="cell"><span class="label">12. ProgressLine</span><div class="progress"><b></b></div></div>
 
-    <div class="cell"><span class="label">13. LineScroller</span>
-      <div class="glass scroller-frame" id="scroller"><div class="body"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div><div class="pill" id="pill"></div></div>
-    </div>
+    <div class="cell"><span class="label">13. LineScroller</span><div class="scroller" id="scroller"></div></div>
 
     <div class="cell"><span class="label">14. ListRow</span><div class="glass row"><span class="sq"></span><span class="meta"><b>Item Title</b><small>&#8593; 12%</small></span><span class="val">$142</span></div></div>
 
@@ -157,31 +185,43 @@
     b.classList.add("on");
   }));
 
-  const letters = "ABCDEFGH".split("");
-  let avatarIndex = 0;
-  q("#avatar").addEventListener("click", () => {
-    avatarIndex = (avatarIndex + 1) % letters.length;
-    q("#avatar").textContent = letters[avatarIndex];
-  });
+  // Avatar: mosaic of shapes and fills, reshuffled on tap; no letters.
+  const avatar = q("#avatar");
+  function hash(n) {
+    let x = Math.sin(n * 12.9898) * 43758.5453;
+    return x - Math.floor(x);
+  }
+  let seed = 1;
+  function drawAvatar() {
+    avatar.innerHTML = "";
+    for (let i = 0; i < 25; i++) {
+      const r = hash(i + seed * 31);
+      const cell = document.createElement("i");
+      if (r > 0.62) {
+        cell.style.background = "rgba(245,245,243," + (0.55 + r * 0.45).toFixed(2) + ")";
+        if (r > 0.85) cell.className = "r";
+      }
+      avatar.appendChild(cell);
+    }
+  }
+  drawAvatar();
+  avatar.addEventListener("click", () => { seed += 1; drawAvatar(); });
 
   const loader = q("#loader");
-  [8, 20, 10, 26, 12, 22, 9, 16].forEach((h, i) => {
-    const el = document.createElement("i");
-    el.style.height = h + "px";
-    el.style.animationDelay = (i * 90) + "ms";
-    loader.appendChild(el);
-  });
+  for (let i = 0; i < 12; i++) {
+    const d = document.createElement("i");
+    d.style.animationDelay = (i * 70) + "ms";
+    loader.appendChild(d);
+  }
 
-  let p = 0;
-  setInterval(() => { p = (p + 1) % 11; q("#bar").style.width = (p * 10) + "%"; }, 700);
-
-  const pill = q("#pill");
+  // LineScroller: vertical strip of tick lines, the bright pill follows page scroll.
+  const scroller = q("#scroller");
+  for (let i = 0; i < 21; i++) scroller.appendChild(document.createElement("i"));
   function movePill() {
-    const frame = q("#scroller");
     const max = document.documentElement.scrollHeight - window.innerHeight;
     const progress = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
-    const travel = frame.clientHeight - 46 - 16;
-    pill.style.top = (8 + progress * travel) + "px";
+    const active = Math.round(progress * 20);
+    [...scroller.children].forEach((el, i) => el.classList.toggle("on", i === active));
   }
   window.addEventListener("scroll", movePill, { passive: true });
   movePill();
