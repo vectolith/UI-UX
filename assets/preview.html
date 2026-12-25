@@ -4,80 +4,89 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Vectolith UI-UX — components preview</title>
-<link rel="stylesheet" href="./tokens.css" />
 <style>
+  :root {
+    --vl-ink: #050505; --vl-paper: #f5f5f3; --vl-surface: #ffffff; --vl-surface-2: #ececeb;
+    --vl-color-white: #050505; --vl-mute: #6b6b6a;
+    --vl-line: rgba(0,0,0,0.10);
+    --vl-glass-fill: linear-gradient(180deg, rgba(0,0,0,0.045), rgba(0,0,0,0.015));
+    --vl-glass-edge: rgba(0,0,0,0.12);
+    --vl-glass-sheen: inset 0 1px 0 rgba(255,255,255,0.60);
+    --vl-glass-shadow: 0 6px 18px rgba(0,0,0,0.10);
+    --vl-glass-blur: 14px;
+  }
   * { box-sizing: border-box; }
-  body { margin: 0; padding: 28px; background: var(--vl-color-black); color: var(--vl-color-white);
+  body { margin: 0; padding: 28px; background: var(--vl-paper); color: var(--vl-ink);
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
   h1 { font-size: 18px; font-weight: 600; letter-spacing: -0.02em; margin: 0 0 4px; }
-  p.sub { color: var(--vl-color-mute); font-size: 12px; margin: 0 0 22px; }
-  .grid { display: grid; grid-template-columns: 1fr; gap: 1px; background: var(--vl-color-line); border: 1px solid var(--vl-color-line); }
+  p.sub { color: var(--vl-mute); font-size: 12px; margin: 0 0 22px; }
+  .grid { display: grid; grid-template-columns: 1fr; gap: 1px; background: var(--vl-line); border: 1px solid var(--vl-line); }
   @media (min-width: 700px) { .grid { grid-template-columns: repeat(2, 1fr); } }
   @media (min-width: 1100px) { .grid { grid-template-columns: repeat(4, 1fr); } }
-  .cell { background: var(--vl-color-black); padding: 18px; min-height: 150px; display: flex; flex-direction: column; gap: 14px; }
-  .label { font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--vl-color-body); }
-  .glass { background: var(--vl-glass-fill); border: 1px solid var(--vl-glass-edge); border-radius: var(--vl-radius-card);
+  .cell { background: var(--vl-paper); padding: 18px; min-height: 150px; display: flex; flex-direction: column; gap: 14px; }
+  .label { font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--vl-mute); }
+  .glass { background: var(--vl-glass-fill); border: 1px solid var(--vl-glass-edge); border-radius: 16px;
     box-shadow: var(--vl-glass-sheen), var(--vl-glass-shadow); backdrop-filter: blur(var(--vl-glass-blur));
     -webkit-backdrop-filter: blur(var(--vl-glass-blur)); }
   .btn { display: inline-flex; align-items: center; justify-content: center; height: 40px; padding: 0 22px;
-    border: 0; border-radius: 999px; background: var(--vl-color-white); color: var(--vl-color-black);
+    border: 0; border-radius: 999px; background: var(--vl-ink); color: var(--vl-paper);
     font-size: 13px; font-weight: 600; width: max-content; cursor: pointer;
     transition: transform 120ms cubic-bezier(0.2,0,0,1), opacity 120ms; }
   .btn:active { transform: scale(0.96); opacity: 0.82; }
-  .card { display: flex; gap: 10px; padding: 10px; border-radius: var(--vl-radius-large); }
-  .thumb { width: 54px; height: 54px; border-radius: 10px; background: linear-gradient(135deg, #2a2a2c, #6d6d6c); flex: none; }
-  .card p { margin: 0; font-size: 11px; line-height: 1.5; color: var(--vl-color-body); }
+  .card { display: flex; gap: 10px; padding: 10px; border-radius: 14px; }
+  .thumb { width: 54px; height: 54px; border-radius: 10px; background: linear-gradient(135deg, #cfcfcd, #8f8f8d); flex: none; }
+  .card p { margin: 0; font-size: 11px; line-height: 1.5; color: var(--vl-mute); }
   .composer { display: flex; align-items: center; gap: 8px; padding: 5px 6px; border-radius: 999px; }
   .composer .clip, .composer .send { width: 32px; height: 32px; border-radius: 999px; display: grid; place-items: center; font-size: 13px; flex: none; }
-  .composer .clip { background: rgba(255,255,255,0.08); color: var(--vl-color-mute); cursor: pointer; }
-  .composer .send { background: var(--vl-color-white); color: var(--vl-color-black); cursor: pointer; transition: transform 120ms; }
+  .composer .clip { background: rgba(0,0,0,0.06); color: var(--vl-mute); cursor: pointer; }
+  .composer .send { background: var(--vl-ink); color: var(--vl-paper); cursor: pointer; transition: transform 120ms; }
   .composer .send:active { transform: scale(0.92); }
-  .composer input { flex: 1; min-width: 0; background: transparent; border: 0; outline: 0; color: var(--vl-color-white); font-size: 12px; }
-  .composer input::placeholder { color: var(--vl-color-mute); }
+  .composer input { flex: 1; min-width: 0; background: transparent; border: 0; outline: 0; color: var(--vl-ink); font-size: 12px; }
+  .composer input::placeholder { color: var(--vl-mute); }
   .toggle { display: inline-flex; align-items: center; gap: 8px; padding: 5px 6px 5px 14px; border-radius: 999px; border: 0;
-    background: var(--vl-color-white); color: var(--vl-color-black); font-size: 12px; width: max-content; cursor: pointer; }
-  .toggle .knob { width: 22px; height: 22px; border-radius: 999px; background: #1c1c1e; transition: transform 160ms cubic-bezier(0.2,0,0,1); }
-  .toggle.off { background: rgba(255,255,255,0.14); color: var(--vl-color-body); }
+    background: var(--vl-ink); color: var(--vl-paper); font-size: 12px; width: max-content; cursor: pointer; }
+  .toggle .knob { width: 22px; height: 22px; border-radius: 999px; background: #f5f5f3; transition: transform 160ms cubic-bezier(0.2,0,0,1); }
+  .toggle.off { background: rgba(0,0,0,0.10); color: var(--vl-mute); }
   .toggle.off .knob { background: #8d8d8c; transform: translateX(-14px); }
   .tabs { display: flex; gap: 18px; }
-  .tabs button { background: none; border: 0; padding: 0 0 8px; font-size: 12px; color: var(--vl-color-mute); cursor: pointer;
+  .tabs button { background: none; border: 0; padding: 0 0 8px; font-size: 12px; color: var(--vl-mute); cursor: pointer;
     border-bottom: 2px solid transparent; transition: color 140ms, border-color 140ms; }
-  .tabs button.on { color: var(--vl-color-white); border-bottom-color: var(--vl-color-white); }
+  .tabs button.on { color: var(--vl-ink); border-bottom-color: var(--vl-ink); }
   .nav { display: inline-flex; gap: 4px; padding: 6px; border-radius: 999px; width: max-content; max-width: 100%; }
-  .nav button { background: none; border: 0; font-size: 10px; color: var(--vl-color-mute); padding: 8px 11px; border-radius: 999px; cursor: pointer;
+  .nav button { background: none; border: 0; font-size: 10px; color: var(--vl-mute); padding: 8px 11px; border-radius: 999px; cursor: pointer;
     transition: background 160ms, color 160ms; }
-  .nav button.on { color: var(--vl-color-white); background: rgba(255,255,255,0.10); }
-  .avatar { width: 46px; height: 46px; border-radius: 999px; background: var(--vl-color-surface-2);
-    border: 1px solid var(--vl-color-line); display: grid; place-items: center; position: relative; overflow: hidden; cursor: pointer; }
+  .nav button.on { color: var(--vl-ink); background: rgba(0,0,0,0.08); }
+  .avatar { width: 46px; height: 46px; border-radius: 999px; background: var(--vl-surface-2);
+    border: 1px solid var(--vl-line); display: grid; place-items: center; position: relative; overflow: hidden; cursor: pointer; }
   .avatar .cells { display: grid; grid-template-columns: repeat(5, 5px); grid-template-rows: repeat(5, 5px); gap: 1px; }
-  .avatar .cells i { display: block; width: 5px; height: 5px; };
-  .avatar b { position: absolute; font: 700 19px ui-monospace, monospace; color: var(--vl-color-white); }
-  .badge { display: inline-block; padding: 2px 7px; border-radius: 999px; border: 1px solid var(--vl-color-line);
-    background: var(--vl-color-surface-2); font-size: 10px; width: max-content; }
-  .seal { width: 52px; height: 52px; border-radius: 999px; border: 1px solid var(--vl-color-line);
-    background: radial-gradient(circle at 30% 25%, rgba(255,255,255,0.20), rgba(255,255,255,0.05));
+  .avatar .cells i { display: block; width: 5px; height: 5px; }
+  .avatar b { position: absolute; font: 700 19px ui-monospace, monospace; color: var(--vl-ink); }
+  .badge { display: inline-block; padding: 2px 7px; border-radius: 999px; border: 1px solid var(--vl-line);
+    background: var(--vl-surface-2); font-size: 10px; width: max-content; }
+  .seal { width: 52px; height: 52px; border-radius: 999px; border: 1px solid var(--vl-line);
+    background: radial-gradient(circle at 30% 25%, rgba(0,0,0,0.10), rgba(0,0,0,0.02));
     display: grid; place-items: center; font-size: 22px; }
   .loader { display: flex; align-items: center; gap: 4px; height: 12px; }
-  .loader i { display: block; width: 3px; height: 3px; border-radius: 999px; background: var(--vl-color-white); animation: dot 1.4s ease-in-out infinite; }
+  .loader i { display: block; width: 3px; height: 3px; border-radius: 999px; background: var(--vl-ink); animation: dot 1.4s ease-in-out infinite; }
   .loader i:first-child { width: 12px; }
   @keyframes dot { 0%, 100% { opacity: 0.18; } 50% { opacity: 1; } }
-  .progress { height: 3px; border-radius: 999px; background: var(--vl-color-line); position: relative; overflow: hidden; }
-  .progress b { position: absolute; inset: 0 auto 0 0; width: 0; background: var(--vl-color-white); border-radius: 999px; transition: width 600ms cubic-bezier(0.2,0,0,1); }
+  .progress { height: 3px; border-radius: 999px; background: var(--vl-line); position: relative; overflow: hidden; }
+  .progress b { position: absolute; inset: 0 auto 0 0; width: 0; background: var(--vl-ink); border-radius: 999px; transition: width 600ms cubic-bezier(0.2,0,0,1); }
   .scroller { display: flex; align-items: center; gap: 4px; height: 22px; }
-  .scroller i { display: block; width: 1.5px; height: 10px; border-radius: 999px; background: rgba(255,255,255,0.35);
+  .scroller i { display: block; width: 1.5px; height: 10px; border-radius: 999px; background: rgba(0,0,0,0.28);
     transition: width 160ms cubic-bezier(0.2,0,0,1), height 160ms cubic-bezier(0.2,0,0,1), background 160ms; }
-  .scroller i.on { width: 5px; height: 18px; background: var(--vl-color-white); }
-  .row { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: var(--vl-radius-medium); }
-  .row .sq { width: 34px; height: 34px; border-radius: 8px; background: linear-gradient(135deg, #2a2a2c, #6d6d6c); }
+  .scroller i.on { width: 5px; height: 18px; background: var(--vl-ink); }
+  .row { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 10px; }
+  .row .sq { width: 34px; height: 34px; border-radius: 8px; background: linear-gradient(135deg, #cfcfcd, #8f8f8d); }
   .row .meta { flex: 1; font-size: 12px; }
-  .row .meta small { display: block; color: var(--vl-color-mute); font-size: 10px; }
+  .row .meta small { display: block; color: var(--vl-mute); font-size: 10px; }
   .row .val { font-size: 11px; text-align: right; }
-  .tile { width: 96px; height: 96px; border-radius: 16px; background: linear-gradient(135deg, #242426, #8a8a88); border: 1px solid var(--vl-glass-edge); cursor: pointer;
+  .tile { width: 96px; height: 96px; border-radius: 16px; background: linear-gradient(135deg, #dedddb, #a9a9a7); border: 1px solid var(--vl-glass-edge); cursor: pointer;
     transition: transform 160ms cubic-bezier(0.2,0,0,1); }
   .tile:active { transform: scale(0.97); }
   .sheet { height: 78px; border-radius: 18px 18px 0 0; position: relative; }
-  .sheet i { position: absolute; top: 8px; left: 50%; transform: translateX(-50%); width: 32px; height: 4px; border-radius: 999px; background: rgba(255,255,255,0.35); }
-  .hint { font-size: 10px; color: var(--vl-color-faint); }
+  .sheet i { position: absolute; top: 8px; left: 50%; transform: translateX(-50%); width: 32px; height: 4px; border-radius: 999px; background: rgba(0,0,0,0.25); }
+  .hint { font-size: 10px; color: #8a8a88; }
 </style>
 </head>
 <body>
@@ -104,36 +113,30 @@
 <script>
   const q = (s) => document.querySelector(s);
 
-  // Button press state
   q("#btn").addEventListener("click", () => { q("#btnHint").textContent = "Pressed"; });
 
-  // Composer: send adds the text and clears the field
   q("#send").addEventListener("click", () => {
     const f = q("#field");
     q("#fieldHint").textContent = f.value.trim() ? "Sent: " + f.value.trim() : "Nothing to send";
     f.value = "";
   });
 
-  // Toggle
   q("#toggle").addEventListener("click", (e) => {
     const t = e.currentTarget;
     t.classList.toggle("off");
     t.firstChild.textContent = t.classList.contains("off") ? "Off" : "On";
   });
 
-  // Segmented tabs
   document.querySelectorAll("#tabs button").forEach((b) => b.addEventListener("click", () => {
     document.querySelectorAll("#tabs button").forEach((x) => x.classList.remove("on"));
     b.classList.add("on");
   }));
 
-  // Bottom nav
   document.querySelectorAll("#nav button").forEach((b) => b.addEventListener("click", () => {
     document.querySelectorAll("#nav button").forEach((x) => x.classList.remove("on"));
     b.classList.add("on");
   }));
 
-  // Pixel avatar: 5x5 cells from the letter code; tap cycles letters
   const letters = "ABCDEFGH".split("");
   let avatarIndex = 0;
   function drawAvatar(letter) {
@@ -144,7 +147,7 @@
       const row = Math.floor(i / 5), col = i % 5;
       const on = row === 0 || row === 4 || col === 0 || col === 4 || ((code >> ((row * 5 + col) % 7)) & 1) === 1;
       const el = document.createElement("i");
-      el.style.background = on ? "rgba(255,255,255,0.9)" : "transparent";
+      el.style.background = on ? "rgba(5,5,5,0.88)" : "transparent";
       cells.appendChild(el);
     }
     q("#avatarLetter").textContent = letter;
@@ -155,7 +158,6 @@
     drawAvatar(letters[avatarIndex]);
   });
 
-  // Dot loader: staggered opacity wave
   const loader = q("#loader");
   for (let i = 0; i < 12; i++) {
     const d = document.createElement("i");
@@ -163,14 +165,12 @@
     loader.appendChild(d);
   }
 
-  // Progress line fills in a loop
   let p = 0;
   setInterval(() => {
     p = (p + 1) % 11;
     q("#bar").style.width = (p * 10) + "%";
   }, 700);
 
-  // Line scroller: 21 ticks, the bright pill moves with page scroll
   const scroller = q("#scroller");
   for (let i = 0; i < 21; i++) scroller.appendChild(document.createElement("i"));
   function movePill() {
