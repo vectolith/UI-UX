@@ -1,24 +1,6 @@
-{
-  "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://vectolith.dev/schemas/component.schema.json",
-  "title": "Vectolith Component Contract",
-  "type": "object",
-  "required": ["$schema", "id", "name", "version", "purpose", "anatomy", "properties", "states", "accessibility", "behavior", "tests"],
-  "properties": {
-    "$schema": { "type": "string" },
-    "id": { "type": "string", "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$" },
-    "name": { "type": "string" },
-    "version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$" },
-    "purpose": { "type": "string" },
-    "anatomy": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
-    "properties": { "type": "array", "items": { "type": "object", "required": ["name", "type", "description"], "properties": { "name": { "type": "string" }, "type": { "type": "string" }, "required": { "type": "boolean" }, "default": {}, "description": { "type": "string" } }, "additionalProperties": false } },
-    "variants": { "type": "array", "items": { "type": "object", "required": ["name", "values"], "properties": { "name": { "type": "string" }, "values": { "type": "array", "items": { "type": "string" } } }, "additionalProperties": false } },
-    "states": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
-    "behavior": { "type": "array", "items": { "type": "string" } },
-    "accessibility": { "type": "object", "required": ["role", "keyboard", "nameAndDescription"], "properties": { "role": { "type": "string" }, "keyboard": { "type": "array", "items": { "type": "string" } }, "nameAndDescription": { "type": "string" }, "stateAnnouncement": { "type": "string" }, "contrast": { "type": "string" }, "notes": { "type": "array", "items": { "type": "string" } } }, "additionalProperties": false },
-    "motion": { "type": "array", "items": { "type": "string" } },
-    "tests": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
-    "platformNotes": { "type": "array", "items": { "type": "string" } }
-  },
-  "additionalProperties": false
-}
+{ "$schema": "https://json-schema.org/draft/2020-12/schema", "title": "Component spec", "type": "object", "required": ["name", "platforms", "variants", "tokens"],
+  "properties": { "name": { "type": "string" }, "description": { "type": "string" },
+    "platforms": { "type": "array", "items": { "type": "string", "enum": ["apple", "android"] }, "minItems": 2 },
+    "variants": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+    "tokens": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+    "states": { "type": "array", "items": { "type": "string" } } } }

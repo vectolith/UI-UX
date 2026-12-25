@@ -1,0 +1,1 @@
+{ "name": "GlassSurface", "description": "Liquid Glass panel: translucent fill, blurred backdrop, specular hairline edge, inner highlight.", "platforms": ["apple", "android"], "variants": ["surface", "bar", "pill"], "tokens": ["glass.fill", "glass.edge", "glass.sheen", "glass.shadow", "glass.blur", "radius.card", "radius.pill"], "states": ["default", "hover", "pressed"] }

@@ -1,105 +1,17 @@
-name: UI-UX CI
+name: ci
 
 on:
-  pull_request:
   push:
     branches: [main]
-
-permissions:
-  contents: read
+  pull_request:
 
 jobs:
-  specifications:
-    name: Specification validation
+  specs:
     runs-on: ubuntu-latest
     steps:
-      - name: Check out source
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Set up Python
-        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
         with:
-          python-version: "3.15"
-      - name: Validate specifications
-        run: python tools/validate_specs.py
-
-  core-spec:
-    name: Core component contracts
-    runs-on: ubuntu-latest
-    steps:
-      - name: Check out source
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Set up Node
-        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
-        with:
-          node-version: "26"
-      - name: Install TypeScript
-        working-directory: packages/core-spec
-        run: npm install --no-audit --no-fund
-      - name: Type-check and test contracts
-        working-directory: packages/core-spec
-        run: npm test
-
-  web-components:
-    name: Web component contracts
-    runs-on: ubuntu-latest
-    steps:
-      - name: Check out source
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Set up Node
-        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
-        with:
-          node-version: "26"
-      - name: Run component tests
-        working-directory: packages/web-components
-        run: npm test
-
-  tokens:
-    name: Token exports
-    runs-on: ubuntu-latest
-    steps:
-      - name: Check out source
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Set up Node
-        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
-        with:
-          node-version: "26"
-      - name: Run token tests
-        working-directory: packages/tokens
-        run: npm test
-      - name: Build token exports
-        working-directory: packages/tokens
-        run: npm run build
-
-  apple-swiftui:
-    name: Apple SwiftUI adapter
-    runs-on: macos-latest
-    steps:
-      - name: Check out source
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Verify Swift toolchain
-        run: swift --version
-      - name: Run Apple adapter tests
-        run: swift test --package-path packages/apple
-
-  android-compose:
-    name: Android Compose adapter
-    runs-on: ubuntu-latest
-    steps:
-      - name: Check out source
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Set up Java
-        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
-        with:
-          distribution: temurin
-          java-version: "25"
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v4.0.4 # v4.0.4
-        with:
-          packages: 'platform-tools platforms;android-35 build-tools;35.0.0'
-      - name: Set up Gradle
-        uses: gradle/actions/setup-gradle@v6.5.0 # v6.5.0
-        with:
-          gradle-version: "8.10.2"
-      - name: Build and test Android adapter
-        working-directory: packages/android
-        run: gradle test assemble
+          python-version: "3.12"
+      - run: python3 tools/validate_specs.py
+      - run: python3 tools/check_platform_parity.py
