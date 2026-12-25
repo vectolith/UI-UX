@@ -1,4 +1,4 @@
-# UI-UX
+# GLÆR
 
 Apple-style components for Vectolith apps: Liquid Glass surfaces, black and white palette, one contract shared by the Apple and Android implementations.
 
@@ -9,6 +9,7 @@ Apple-style components for Vectolith apps: Liquid Glass surfaces, black and whit
 - `specs/schemas/`: JSON schemas the specs validate against.
 - `apple/`: SwiftUI implementation.
 - `android/`: Jetpack Compose implementation.
+- `assets/`: `tokens.css` and an interactive `preview.html` of all 16 components.
 - `tools/`: validation and parity checks.
 
 ## Checks
