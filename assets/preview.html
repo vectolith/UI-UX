@@ -28,6 +28,7 @@
 
   .top { display: flex; align-items: center; justify-content: space-between; }
   .mark { font-family: var(--font-heading); font-size: 18px; font-weight: 700; letter-spacing: -0.01em; }
+  .num { font-family: var(--font-heading); font-variant-numeric: tabular-nums; font-feature-settings: "tnum" 1; font-weight: 600; }
 
   .profile { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 20px; }
   .avatar { width: 46px; height: 46px; border-radius: 999px; border: 1px solid var(--glass-edge); background: var(--glass-fill); overflow: hidden;
@@ -43,7 +44,7 @@
   .chips { display: flex; gap: 6px; align-items: center; }
   .chip-new { padding: 4px 10px; border-radius: 999px; background: var(--ink); color: var(--paper); font-size: 9.5px; font-weight: 700; letter-spacing: 0.08em; }
   .chip-num { min-width: 26px; height: 22px; padding: 0 6px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--line);
-    display: grid; place-items: center; font-size: 9.5px; color: var(--mute); }
+    display: grid; place-items: center; font-family: var(--font-heading); font-variant-numeric: tabular-nums; font-size: 9.5px; color: var(--mute); }
 
   .surface { height: 92px; border-radius: 20px; }
 
@@ -52,8 +53,8 @@
   .row .sq { width: 34px; height: 34px; border-radius: 8px; background: linear-gradient(135deg, #3a3a3c, #8c8c8a); flex: none; }
   .row .meta { flex: 1; line-height: 1.25; }
   .row .meta b { display: block; font-size: 12px; font-weight: 600; }
-  .row .meta small { font-size: 10.5px; color: var(--mute); }
-  .row .val { font-size: 12px; font-weight: 500; }
+  .row .meta small { font-family: var(--font-heading); font-variant-numeric: tabular-nums; font-feature-settings: "tnum" 1; font-size: 10.5px; color: var(--mute); }
+  .row .val { font-family: var(--font-heading); font-variant-numeric: tabular-nums; font-feature-settings: "tnum" 1; font-size: 12px; font-weight: 600; }
 
   .card { display: flex; gap: 12px; padding: 12px; border-radius: 16px; align-items: center; }
   .thumb { width: 62px; height: 62px; border-radius: 10px; background: linear-gradient(135deg, #3a3a3c, #8c8c8a); flex: none; }
@@ -140,9 +141,9 @@
     <div class="tabs" id="tabs"><button class="on">TABS</button><button>LISTS</button><button>SETS</button></div>
 
     <div class="list">
-      <div class="glass row"><span class="sq"></span><span class="meta"><b>Item Title</b><small>&#8593; 12%</small></span><span class="val">$142</span></div>
-      <div class="glass row"><span class="sq"></span><span class="meta"><b>Night Harbor</b><small>&#8595; 4%</small></span><span class="val">$86</span></div>
-      <div class="glass row"><span class="sq"></span><span class="meta"><b>Salt &amp; Glass</b><small>&#8593; 9%</small></span><span class="val">$230</span></div>
+      <div class="glass row"><span class="sq"></span><span class="meta"><b>Item Title</b><small class="num">&#8593; 12%</small></span><span class="val num">$142</span></div>
+      <div class="glass row"><span class="sq"></span><span class="meta"><b>Night Harbor</b><small class="num">&#8595; 4%</small></span><span class="val num">$86</span></div>
+      <div class="glass row"><span class="sq"></span><span class="meta"><b>Salt &amp; Glass</b><small class="num">&#8593; 9%</small></span><span class="val num">$230</span></div>
     </div>
 
     <div class="stream">
@@ -153,7 +154,7 @@
 
     <div class="toggle-wrap"><span>Live updates</span><div class="track" id="toggle"><span class="knob"></span></div></div>
 
-    <button class="btn" id="btn">Continue</button>
+    <button class="btn num" id="btn">Continue</button>
 
     <div class="glass composer">
       <span class="clip"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.5l-8.5 8.5a5 5 0 01-7-7l9-9a3.5 3.5 0 015 5l-9 9a2 2 0 01-3-3l8-8"/></svg></span>
