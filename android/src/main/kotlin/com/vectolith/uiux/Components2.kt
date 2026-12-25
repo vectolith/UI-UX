@@ -6,11 +6,16 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.filled.ArrowUpward
+import androidx.compose.material3.Icon
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -22,23 +27,45 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
-/** Single-line input on the dark surface. */
+/** Floating composer capsule the size of a search bar: glass surface, attachment button, input, send button. */
 @Composable
-fun VLTextField(placeholder: String, value: String, onValueChange: (String) -> Unit) {
-    val shape = RoundedCornerShape(VLRadius.medium.dp)
-    Box(
-        Modifier.clip(shape).background(VLColor.surface).border(1.dp, VLColor.lineStrong, shape)
-            .padding(horizontal = 12.dp, vertical = 10.dp).size(width = 280.dp, height = 40.dp)
-    ) {
-        BasicTextField(
-            value = value,
-            onValueChange = onValueChange,
-            textStyle = TextStyle(color = VLColor.white, fontSize = 13.sp),
-            decorationBox = { inner ->
-                if (value.isEmpty()) Text(placeholder, color = VLColor.mute, fontSize = 13.sp)
-                inner()
-            },
-        )
+fun VLTextField(
+    placeholder: String,
+    value: String,
+    onValueChange: (String) -> Unit,
+    onAttach: (() -> Unit)? = null,
+    onSend: (() -> Unit)? = null,
+) {
+    VLGlassSurface(VLGlassStyle.Pill, Modifier.fillMaxWidth()) {
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(10.dp),
+            modifier = Modifier.padding(6.dp),
+        ) {
+            Box(
+                Modifier.size(36.dp).clip(CircleShape)
+                    .background(Color(0x14FFFFFF)),
+                contentAlignment = Alignment.Center,
+            ) {
+                Icon(Icons.Filled.Add, contentDescription = "Attach", tint = VLColor.mute)
+            }
+            BasicTextField(
+                value = value,
+                onValueChange = onValueChange,
+                modifier = Modifier.weight(1f),
+                textStyle = TextStyle(color = VLColor.white, fontSize = 14.sp),
+                decorationBox = { inner ->
+                    if (value.isEmpty()) Text(placeholder, color = VLColor.mute, fontSize = 14.sp)
+                    inner()
+                },
+            )
+            Box(
+                Modifier.size(36.dp).clip(CircleShape).background(VLColor.white),
+                contentAlignment = Alignment.Center,
+            ) {
+                Icon(Icons.Filled.ArrowUpward, contentDescription = "Send", tint = VLColor.black)
+            }
+        }
     }
 }
 
@@ -57,11 +84,7 @@ fun VLSegmentedTabs(items: List<String>, selected: Int, onSelect: (Int) -> Unit)
     Row(horizontalArrangement = Arrangement.spacedBy(20.dp)) {
         items.forEachIndexed { index, title ->
             Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                Text(
-                    title,
-                    color = if (index == selected) VLColor.white else VLColor.mute,
-                    fontSize = 13.sp,
-                )
+                Text(title, color = if (index == selected) VLColor.white else VLColor.mute, fontSize = 13.sp)
                 Box(
                     Modifier.padding(top = 8.dp).size(width = 24.dp, height = 2.dp)
                         .background(if (index == selected) VLColor.white else Color.Transparent)
