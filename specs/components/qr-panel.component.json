@@ -1,0 +1,1 @@
+{"name":"QRPanel","description":"Receive panel: a QR block in a rounded light square, the short address in monospace below, and two glass buttons with share and copy icons.","platforms":["apple","android"],"variants":["default"],"tokens":["glass.fill","glass.edge","radius.card","radius.pill","color.white","color.mute"],"states":["default"]}

@@ -1,0 +1,1 @@
+{"name":"CopyField","description":"Glass capsule holding a monospaced value with a circular copy button; copying shows the Copied toast with its check icon.","platforms":["apple","android"],"variants":["idle","copied"],"tokens":["glass.fill","glass.edge","radius.pill","color.white","color.black","icon.small"],"states":["idle","copied"]}
