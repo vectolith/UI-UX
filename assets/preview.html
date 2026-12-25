@@ -27,7 +27,8 @@
   .screen { max-width: 420px; margin: 0 auto; min-height: 100vh; padding: 22px 18px 120px; display: flex; flex-direction: column; gap: 18px; }
 
   .top { display: flex; align-items: center; justify-content: space-between; }
-  .mark { font-family: var(--font-heading); font-size: 18px; font-weight: 700; letter-spacing: -0.01em; }
+  .mark { display: inline-flex; align-items: center; gap: 6px; font-family: var(--font-heading); font-size: 18px; font-weight: 700; letter-spacing: -0.01em; }
+  .mark svg { width: 15px; height: 15px; display: block; color: var(--ink); }
   .num { font-family: var(--font-heading); font-variant-numeric: tabular-nums; font-feature-settings: "tnum" 1; font-weight: 600; }
 
   .profile { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 20px; }
@@ -115,7 +116,7 @@
 <body>
   <div class="screen">
     <div class="top">
-      <span class="mark">GLÆ</span>
+      <span class="mark">GLÆ<svg viewBox="0 0 24 24" fill="currentColor" aria-label="Verified"><path d="M23 12l-2.44-2.79.34-3.69-3.61-.82-1.89-3.2L12 2.96 8.6 1.5 6.71 4.69 3.1 5.5l.34 3.7L1 12l2.44 2.79-.34 3.7 3.61.82L8.6 22.5l3.4-1.47 3.4 1.46 1.89-3.19 3.61-.82-.34-3.69L23 12zm-12.91 4.72l-3.8-3.81 1.48-1.48 2.32 2.33 5.85-5.87 1.48 1.48-7.33 7.35z"/></svg></span>
       <div class="chips"><span class="chip-new">NEW</span><span class="chip-num">12</span></div>
     </div>
 
