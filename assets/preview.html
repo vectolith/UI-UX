@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Vectolith UI-UX — components preview</title>
+<link rel="stylesheet" href="./tokens.css" />
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 32px; background: var(--vl-color-black); color: var(--vl-color-white);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+  h1 { font-size: 18px; font-weight: 600; letter-spacing: -0.02em; margin: 0 0 4px; }
+  p.sub { color: var(--vl-color-mute); font-size: 12px; margin: 0 0 24px; }
+  .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--vl-color-line); border: 1px solid var(--vl-color-line); }
+  .cell { background: var(--vl-color-black); padding: 18px; min-height: 150px; display: flex; flex-direction: column; gap: 14px; }
+  .label { font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--vl-color-body); }
+  .glass {
+    background: var(--vl-glass-fill); border: 1px solid var(--vl-glass-edge); border-radius: var(--vl-radius-card);
+    box-shadow: var(--vl-glass-sheen), var(--vl-glass-shadow); backdrop-filter: blur(var(--vl-glass-blur));
+    -webkit-backdrop-filter: blur(var(--vl-glass-blur));
+  }
+  .btn { display: inline-flex; align-items: center; justify-content: center; height: 40px; padding: 0 22px;
+    border-radius: 999px; background: var(--vl-color-white); color: var(--vl-color-black); font-size: 13px; font-weight: 600; }
+  .card { display: flex; gap: 10px; padding: 10px; border-radius: var(--vl-radius-large); }
+  .thumb { width: 54px; height: 54px; border-radius: 10px; background: linear-gradient(135deg, #2a2a2c, #6d6d6c); flex: none; }
+  .card p { margin: 0; font-size: 11px; line-height: 1.5; color: var(--vl-color-body); }
+  .composer { display: flex; align-items: center; gap: 8px; padding: 5px 6px; border-radius: 999px; }
+  .composer .clip, .composer .send { width: 32px; height: 32px; border-radius: 999px; display: grid; place-items: center; font-size: 13px; }
+  .composer .clip { background: rgba(255,255,255,0.08); color: var(--vl-color-mute); }
+  .composer .send { background: var(--vl-color-white); color: var(--vl-color-black); }
+  .composer input { flex: 1; background: transparent; border: 0; outline: 0; color: var(--vl-color-white); font-size: 12px; }
+  .composer input::placeholder { color: var(--vl-color-mute); }
+  .toggle { display: inline-flex; align-items: center; gap: 6px; padding: 5px 6px 5px 14px; border-radius: 999px; background: var(--vl-color-white); color: var(--vl-color-black); font-size: 12px; width: max-content; }
+  .toggle .knob { width: 22px; height: 22px; border-radius: 999px; background: #1c1c1e; }
+  .tabs { display: flex; gap: 18px; }
+  .tabs span { font-size: 12px; color: var(--vl-color-mute); padding-bottom: 8px; }
+  .tabs .on { color: var(--vl-color-white); border-bottom: 2px solid var(--vl-color-white); }
+  .nav { display: inline-flex; gap: 6px; padding: 6px; border-radius: 999px; width: max-content; }
+  .nav span { font-size: 10px; color: var(--vl-color-mute); padding: 8px 12px; }
+  .nav .on { color: var(--vl-color-white); background: rgba(255,255,255,0.10); border-radius: 999px; }
+  .avatar { width: 46px; height: 46px; border-radius: 999px; background: var(--vl-color-surface-2);
+    border: 1px solid var(--vl-color-line); display: grid; place-items: center; position: relative; overflow: hidden; }
+  .avatar .cells { display: grid; grid-template-columns: repeat(5, 5px); grid-template-rows: repeat(5, 5px); gap: 1px; }
+  .avatar .cells i { display: block; width: 5px; height: 5px; }
+  .avatar b { position: absolute; font: 700 19px ui-monospace, monospace; color: var(--vl-color-white); }
+  .badge { display: inline-block; padding: 2px 7px; border-radius: 999px; border: 1px solid var(--vl-color-line);
+    background: var(--vl-color-surface-2); font-size: 10px; width: max-content; }
+  .seal { width: 52px; height: 52px; border-radius: 999px; border: 1px solid var(--vl-color-line);
+    background: radial-gradient(circle at 30% 25%, rgba(255,255,255,0.22), rgba(255,255,255,0.05));
+    display: grid; place-items: center; font-size: 22px; }
+  .loader { display: flex; align-items: center; gap: 4px; height: 10px; }
+  .loader i { display: block; width: 3px; height: 3px; border-radius: 999px; background: var(--vl-color-white); }
+  .loader i:first-child { width: 12px; }
+  .progress { height: 3px; border-radius: 999px; background: var(--vl-color-line); position: relative; }
+  .progress b { position: absolute; inset: 0 auto 0 0; width: 60%; background: var(--vl-color-white); border-radius: 999px; }
+  .scroller { display: flex; align-items: center; gap: 4px; height: 22px; }
+  .scroller i { display: block; width: 1.5px; height: 10px; border-radius: 999px; background: rgba(255,255,255,0.35); }
+  .scroller i.on { width: 5px; height: 18px; background: var(--vl-color-white); }
+  .row { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: var(--vl-radius-medium); }
+  .row .sq { width: 34px; height: 34px; border-radius: 8px; background: linear-gradient(135deg, #2a2a2c, #6d6d6c); }
+  .row .meta { flex: 1; font-size: 12px; }
+  .row .meta small { display: block; color: var(--vl-color-mute); font-size: 10px; }
+  .row .val { font-size: 11px; text-align: right; }
+  .tile { width: 96px; height: 96px; border-radius: 16px; background: linear-gradient(135deg, #242426, #8a8a88); border: 1px solid var(--vl-glass-edge); }
+  .sheet { height: 78px; border-radius: 18px 18px 0 0; position: relative; }
+  .sheet i { position: absolute; top: 8px; left: 50%; transform: translateX(-50%); width: 32px; height: 4px; border-radius: 999px; background: rgba(255,255,255,0.35); }
+</style>
+</head>
+<body>
+  <h1>Vectolith UI-UX</h1>
+  <p class="sub">16 components, rendered from the tokens — black and white, calmer glass.</p>
+  <div class="grid">
+    <div class="cell"><span class="label">Glass surface</span><div class="glass" style="height:74px"></div></div>
+    <div class="cell"><span class="label">Button</span><span class="btn">Action</span></div>
+    <div class="cell"><span class="label">Card</span><div class="glass card"><div class="thumb"></div><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p></div></div>
+    <div class="cell"><span class="label">Text field</span><div class="glass composer"><span class="clip">&#128206;</span><input placeholder="Search or type..." /><span class="send">&#8594;</span></div></div>
+
+    <div class="cell"><span class="label">Toggle</span><span class="toggle">On<span class="knob"></span></span></div>
+    <div class="cell"><span class="label">Segmented tabs</span><div class="tabs"><span class="on">Tab 1</span><span>Tab 2</span><span>Tab 3</span></div></div>
+    <div class="cell"><span class="label">Bottom nav</span><div class="glass nav"><span class="on">Home</span><span>Feed</span><span>Explore</span><span>Portfolio</span></div></div>
+    <div class="cell"><span class="label">Avatar</span><div class="avatar"><span class="cells" id="cells"></span><b>A</b></div></div>
+
+    <div class="cell"><span class="label">Badge</span><span class="badge">NEW</span></div>
+    <div class="cell"><span class="label">Verified mark</span><div class="seal">&#10003;</div></div>
+    <div class="cell"><span class="label">Line loader</span><div class="loader" id="loader"></div></div>
+    <div class="cell"><span class="label">Progress line</span><div class="progress"><b></b></div></div>
+
+    <div class="cell"><span class="label">Line scroller</span><div class="scroller" id="scroller"></div></div>
+    <div class="cell"><span class="label">List row</span><div class="glass row"><span class="sq"></span><span class="meta">Item Name<small>Subtitle</small></span><span class="val">&#9650; 15.4%<br />$42.00</span></div></div>
+    <div class="cell"><span class="label">Image tile</span><div class="tile"></div></div>
+    <div class="cell"><span class="label">Sheet</span><div class="glass sheet"><i></i></div></div>
+  </div>
+<script>
+  // Pixel-mosaic avatar: 5x5 cells from the letter code, same rule as VLAvatar.
+  const code = "A".charCodeAt(0);
+  const cells = document.getElementById("cells");
+  for (let i = 0; i < 25; i++) {
+    const row = Math.floor(i / 5), col = i % 5;
+    const on = row === 0 || row === 4 || col === 0 || col === 4 || ((code >> ((row * 5 + col) % 7)) & 1) === 1;
+    const el = document.createElement("i");
+    el.style.background = on ? "rgba(255,255,255,0.9)" : "transparent";
+    cells.appendChild(el);
+  }
+  // Line loader dots
+  const loader = document.getElementById("loader");
+  for (let i = 0; i < 12; i++) loader.appendChild(document.createElement("i"));
+  // Line scroller ticks with the active pill near the start
+  const scroller = document.getElementById("scroller");
+  for (let i = 0; i < 21; i++) {
+    const el = document.createElement("i");
+    if (i === 9) el.className = "on";
+    scroller.appendChild(el);
+  }
+</script>
+</body>
+</html>
