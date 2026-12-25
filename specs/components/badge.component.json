@@ -1,0 +1,1 @@
+{ "name": "Badge", "description": "Small count or status pill over a dark edge.", "platforms": ["apple", "android"], "variants": ["count", "status", "chain"], "tokens": ["color.surface2", "color.white", "color.danger", "radius.pill"], "states": ["default"] }

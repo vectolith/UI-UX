@@ -1,0 +1,115 @@
+package com.vectolith.uiux
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.material3.Switch
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+
+/** Single-line input on the dark surface. */
+@Composable
+fun VLTextField(placeholder: String, value: String, onValueChange: (String) -> Unit) {
+    val shape = RoundedCornerShape(VLRadius.medium.dp)
+    Box(
+        Modifier.clip(shape).background(VLColor.surface).border(1.dp, VLColor.lineStrong, shape)
+            .padding(horizontal = 12.dp, vertical = 10.dp).size(width = 280.dp, height = 40.dp)
+    ) {
+        BasicTextField(
+            value = value,
+            onValueChange = onValueChange,
+            textStyle = TextStyle(color = VLColor.white, fontSize = 13.sp),
+            decorationBox = { inner ->
+                if (value.isEmpty()) Text(placeholder, color = VLColor.mute, fontSize = 13.sp)
+                inner()
+            },
+        )
+    }
+}
+
+/** On/off switch in the black and white palette. */
+@Composable
+fun VLToggle(label: String, checked: Boolean, onCheckedChange: (Boolean) -> Unit) {
+    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        Text(label, color = VLColor.white, fontSize = 13.sp)
+        Switch(checked = checked, onCheckedChange = onCheckedChange)
+    }
+}
+
+/** Row of tabs with an underline marking the active one. */
+@Composable
+fun VLSegmentedTabs(items: List<String>, selected: Int, onSelect: (Int) -> Unit) {
+    Row(horizontalArrangement = Arrangement.spacedBy(20.dp)) {
+        items.forEachIndexed { index, title ->
+            Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                Text(
+                    title,
+                    color = if (index == selected) VLColor.white else VLColor.mute,
+                    fontSize = 13.sp,
+                )
+                Box(
+                    Modifier.padding(top = 8.dp).size(width = 24.dp, height = 2.dp)
+                        .background(if (index == selected) VLColor.white else Color.Transparent)
+                )
+            }
+        }
+    }
+}
+
+/** Floating Liquid Glass pill of destinations with one active item. */
+@Composable
+fun VLBottomNav(items: List<String>, selected: Int, onSelect: (Int) -> Unit) {
+    VLGlassSurface(VLGlassStyle.Pill) {
+        Row(horizontalArrangement = Arrangement.spacedBy(4.dp), modifier = Modifier.padding(6.dp)) {
+            items.forEachIndexed { index, title ->
+                Box(
+                    Modifier
+                        .clip(CircleShape)
+                        .background(if (index == selected) Color(0x1AFFFFFF) else Color.Transparent)
+                        .padding(horizontal = 14.dp, vertical = 8.dp)
+                ) {
+                    Text(title, color = if (index == selected) VLColor.white else VLColor.mute, fontSize = 10.sp)
+                }
+            }
+        }
+    }
+}
+
+/** Round image or initial badge for a person or account. */
+@Composable
+fun VLAvatar(initial: String, size: Int = 32) {
+    Box(
+        Modifier.size(size.dp).clip(CircleShape).background(VLColor.surface2)
+            .border(1.dp, VLColor.line, CircleShape),
+        contentAlignment = Alignment.Center,
+    ) {
+        Text(initial.take(1).uppercase(), color = VLColor.white, fontSize = (size * 0.4).sp)
+    }
+}
+
+/** Small count or status pill over a dark edge. */
+@Composable
+fun VLBadge(text: String, danger: Boolean = false) {
+    Box(
+        Modifier.clip(CircleShape).background(VLColor.surface2)
+            .border(1.dp, VLColor.line, CircleShape)
+            .padding(horizontal = 6.dp, vertical = 2.dp)
+    ) {
+        Text(text, color = if (danger) VLColor.danger else VLColor.white, fontSize = 10.sp)
+    }
+}

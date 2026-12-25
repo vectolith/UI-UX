@@ -5,6 +5,12 @@
   "components": {
     "GlassSurface": "Sources/VectolithUIUX/VLGlass.swift",
     "Button": "Sources/VectolithUIUX/VLButton.swift",
-    "Card": "Sources/VectolithUIUX/VLCard.swift"
+    "Card": "Sources/VectolithUIUX/VLCard.swift",
+    "TextField": "Sources/VectolithUIUX/VLTextField.swift",
+    "Toggle": "Sources/VectolithUIUX/VLToggle.swift",
+    "SegmentedTabs": "Sources/VectolithUIUX/VLSegmentedTabs.swift",
+    "BottomNav": "Sources/VectolithUIUX/VLBottomNav.swift",
+    "Avatar": "Sources/VectolithUIUX/VLAvatar.swift",
+    "Badge": "Sources/VectolithUIUX/VLBadge.swift"
   }
 }

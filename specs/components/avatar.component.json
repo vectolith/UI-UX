@@ -1,0 +1,1 @@
+{ "name": "Avatar", "description": "Round image or initial badge for a person or account.", "platforms": ["apple", "android"], "variants": ["image", "initial"], "tokens": ["color.surface2", "color.line", "color.white"], "states": ["default", "with-badge"] }

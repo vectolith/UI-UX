@@ -1,0 +1,1 @@
+{ "name": "SegmentedTabs", "description": "Row of tabs with an underline marking the active one.", "platforms": ["apple", "android"], "variants": ["underline", "glass"], "tokens": ["color.white", "color.mute", "color.line", "glass.fill", "radius.pill"], "states": ["default", "selected", "pressed"] }

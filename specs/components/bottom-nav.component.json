@@ -1,0 +1,1 @@
+{ "name": "BottomNav", "description": "Floating Liquid Glass pill of destinations with one active item.", "platforms": ["apple", "android"], "variants": ["pill"], "tokens": ["glass.fill", "glass.edge", "glass.sheen", "glass.shadow", "glass.blur", "color.white", "color.mute", "radius.pill"], "states": ["default", "selected"] }

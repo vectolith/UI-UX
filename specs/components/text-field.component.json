@@ -1,0 +1,1 @@
+{ "name": "TextField", "description": "Single-line input on the dark surface with a hairline border and focus ring.", "platforms": ["apple", "android"], "variants": ["default", "glass"], "tokens": ["color.surface", "color.line", "color.lineStrong", "color.white", "color.mute", "radius.medium"], "states": ["default", "focused", "disabled", "error"] }

@@ -5,6 +5,12 @@
   "components": {
     "GlassSurface": "src/main/kotlin/com/vectolith/uiux/Components.kt",
     "Button": "src/main/kotlin/com/vectolith/uiux/Components.kt",
-    "Card": "src/main/kotlin/com/vectolith/uiux/Components.kt"
+    "Card": "src/main/kotlin/com/vectolith/uiux/Components.kt",
+    "TextField": "src/main/kotlin/com/vectolith/uiux/Components2.kt",
+    "Toggle": "src/main/kotlin/com/vectolith/uiux/Components2.kt",
+    "SegmentedTabs": "src/main/kotlin/com/vectolith/uiux/Components2.kt",
+    "BottomNav": "src/main/kotlin/com/vectolith/uiux/Components2.kt",
+    "Avatar": "src/main/kotlin/com/vectolith/uiux/Components2.kt",
+    "Badge": "src/main/kotlin/com/vectolith/uiux/Components2.kt"
   }
 }

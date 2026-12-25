@@ -1,0 +1,1 @@
+{ "name": "Toggle", "description": "On/off switch in the black and white palette.", "platforms": ["apple", "android"], "variants": ["default"], "tokens": ["color.white", "color.surface2", "color.line", "motion.fast"], "states": ["off", "on", "disabled"] }
