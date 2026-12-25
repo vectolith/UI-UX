@@ -1,0 +1,29 @@
+/* Vectolith tokens for web. Mirrors specs/tokens/core.tokens.json. */
+:root {
+  --vl-color-black: #050505;
+  --vl-color-surface: #0b0b0c;
+  --vl-color-surface-2: #141416;
+  --vl-color-white: #f5f5f3;
+  --vl-color-body: #d0d0ce;
+  --vl-color-mute: #a1a1a0;
+  --vl-color-faint: #777776;
+  --vl-color-line: rgba(255, 255, 255, 0.10);
+  --vl-color-line-strong: rgba(255, 255, 255, 0.22);
+  --vl-color-danger: #ff7777;
+
+  --vl-glass-fill: linear-gradient(180deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.055));
+  --vl-glass-fill-hover: linear-gradient(180deg, rgba(255, 255, 255, 0.20), rgba(255, 255, 255, 0.085));
+  --vl-glass-edge: rgba(255, 255, 255, 0.20);
+  --vl-glass-sheen: inset 0 1px 0 rgba(255, 255, 255, 0.30), inset 0 -1px 0 rgba(255, 255, 255, 0.07);
+  --vl-glass-shadow: 0 10px 30px rgba(0, 0, 0, 0.42);
+  --vl-glass-blur: 20px;
+
+  --vl-radius-small: 4px;
+  --vl-radius-medium: 10px;
+  --vl-radius-large: 14px;
+  --vl-radius-card: 16px;
+  --vl-radius-pill: 999px;
+
+  --vl-motion-fast: 120ms;
+  --vl-motion-normal: 180ms;
+}
