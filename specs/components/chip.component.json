@@ -1,0 +1,1 @@
+{"name":"Chip","description":"Filter pill with a small leading icon and a short label: filled white when selected, glass outline when not.","platforms":["apple","android"],"variants":["selected","unselected"],"tokens":["color.white","color.black","glass.fill","glass.edge","radius.pill","icon.small"],"states":["selected","unselected"]}

@@ -1,0 +1,1 @@
+{"name":"Skeleton","description":"Loading placeholder rows: outlined glass cards holding a square block and two bars of uneven length, gently pulsing.","platforms":["apple","android"],"variants":["row","card"],"tokens":["glass.fill","glass.edge","color.line","radius.large","motion.normal"],"states":["loading"]}
