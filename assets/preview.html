@@ -3,112 +3,136 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Vectolith UI-UX — components preview</title>
+<title>GLÆ — components</title>
 <style>
   :root {
-    --vl-ink: #050505; --vl-paper: #f5f5f3; --vl-surface: #ffffff; --vl-surface-2: #ececeb;
-    --vl-color-white: #050505; --vl-mute: #6b6b6a;
-    --vl-line: rgba(0,0,0,0.10);
-    --vl-glass-fill: linear-gradient(180deg, rgba(0,0,0,0.045), rgba(0,0,0,0.015));
-    --vl-glass-edge: rgba(0,0,0,0.12);
-    --vl-glass-sheen: inset 0 1px 0 rgba(255,255,255,0.60);
-    --vl-glass-shadow: 0 6px 18px rgba(0,0,0,0.10);
-    --vl-glass-blur: 14px;
+    --ink: #f5f5f3; --paper: #050505; --surface: #0b0b0c; --surface-2: #141416; --mute: #a1a1a0;
+    --line: rgba(255,255,255,0.10);
+    --glass-fill: linear-gradient(180deg, rgba(255,255,255,0.07), rgba(255,255,255,0.03));
+    --glass-edge: rgba(255,255,255,0.12);
+    --glass-sheen: inset 0 1px 0 rgba(255,255,255,0.14);
+    --glass-shadow: 0 6px 18px rgba(0,0,0,0.32);
   }
   * { box-sizing: border-box; }
-  body { margin: 0; padding: 28px; background: var(--vl-paper); color: var(--vl-ink);
+  body { margin: 0; padding: 24px; background: var(--paper); color: var(--ink);
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-  h1 { font-size: 18px; font-weight: 600; letter-spacing: -0.02em; margin: 0 0 4px; }
-  p.sub { color: var(--vl-mute); font-size: 12px; margin: 0 0 22px; }
-  .grid { display: grid; grid-template-columns: 1fr; gap: 1px; background: var(--vl-line); border: 1px solid var(--vl-line); }
+  .grid { display: grid; grid-template-columns: 1fr; gap: 1px; background: var(--line); border: 1px solid var(--line); }
   @media (min-width: 700px) { .grid { grid-template-columns: repeat(2, 1fr); } }
   @media (min-width: 1100px) { .grid { grid-template-columns: repeat(4, 1fr); } }
-  .cell { background: var(--vl-paper); padding: 18px; min-height: 150px; display: flex; flex-direction: column; gap: 14px; }
-  .label { font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--vl-mute); }
-  .glass { background: var(--vl-glass-fill); border: 1px solid var(--vl-glass-edge); border-radius: 16px;
-    box-shadow: var(--vl-glass-sheen), var(--vl-glass-shadow); backdrop-filter: blur(var(--vl-glass-blur));
-    -webkit-backdrop-filter: blur(var(--vl-glass-blur)); }
-  .btn { display: inline-flex; align-items: center; justify-content: center; height: 40px; padding: 0 22px;
-    border: 0; border-radius: 999px; background: var(--vl-ink); color: var(--vl-paper);
-    font-size: 13px; font-weight: 600; width: max-content; cursor: pointer;
-    transition: transform 120ms cubic-bezier(0.2,0,0,1), opacity 120ms; }
-  .btn:active { transform: scale(0.96); opacity: 0.82; }
-  .card { display: flex; gap: 10px; padding: 10px; border-radius: 14px; }
-  .thumb { width: 54px; height: 54px; border-radius: 10px; background: linear-gradient(135deg, #cfcfcd, #8f8f8d); flex: none; }
-  .card p { margin: 0; font-size: 11px; line-height: 1.5; color: var(--vl-mute); }
-  .composer { display: flex; align-items: center; gap: 8px; padding: 5px 6px; border-radius: 999px; }
-  .composer .clip, .composer .send { width: 32px; height: 32px; border-radius: 999px; display: grid; place-items: center; font-size: 13px; flex: none; }
-  .composer .clip { background: rgba(0,0,0,0.06); color: var(--vl-mute); cursor: pointer; }
-  .composer .send { background: var(--vl-ink); color: var(--vl-paper); cursor: pointer; transition: transform 120ms; }
+  .cell { background: var(--paper); padding: 18px; min-height: 190px; display: flex; flex-direction: column; gap: 12px; }
+  .label { font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--mute); }
+  .glass { background: var(--glass-fill); border: 1px solid var(--glass-edge); border-radius: 18px;
+    box-shadow: var(--glass-sheen), var(--glass-shadow); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+
+  .surface { height: 96px; }
+
+  .btn { height: 46px; min-width: 190px; padding: 0 28px; border-radius: 999px; border: 1px solid var(--glass-edge);
+    background: var(--glass-fill); color: var(--ink); font-size: 14px; font-weight: 600; cursor: pointer;
+    box-shadow: var(--glass-sheen); transition: transform 120ms cubic-bezier(0.2,0,0,1), opacity 120ms; }
+  .btn:active { transform: scale(0.97); opacity: 0.85; }
+
+  .card { display: flex; gap: 12px; padding: 12px; border-radius: 16px; align-items: center; }
+  .thumb { width: 62px; height: 62px; border-radius: 10px; background: linear-gradient(135deg, #3a3a3c, #8c8c8a); flex: none; }
+  .card p { margin: 0; font-size: 10.5px; line-height: 1.5; color: var(--mute); }
+
+  .composer { display: flex; align-items: center; gap: 10px; padding: 6px 6px 6px 16px; border-radius: 999px; }
+  .composer .clip { color: var(--mute); font-size: 15px; }
+  .composer input { flex: 1; min-width: 0; background: transparent; border: 0; outline: 0; color: var(--ink); font-size: 13px; }
+  .composer input::placeholder { color: var(--mute); }
+  .composer .send { width: 30px; height: 30px; border-radius: 999px; border: 0; background: var(--ink); color: var(--paper);
+    display: grid; place-items: center; font-size: 13px; cursor: pointer; flex: none; transition: transform 120ms; }
   .composer .send:active { transform: scale(0.92); }
-  .composer input { flex: 1; min-width: 0; background: transparent; border: 0; outline: 0; color: var(--vl-ink); font-size: 12px; }
-  .composer input::placeholder { color: var(--vl-mute); }
-  .toggle { display: inline-flex; align-items: center; gap: 8px; padding: 5px 6px 5px 14px; border-radius: 999px; border: 0;
-    background: var(--vl-ink); color: var(--vl-paper); font-size: 12px; width: max-content; cursor: pointer; }
-  .toggle .knob { width: 22px; height: 22px; border-radius: 999px; background: #f5f5f3; transition: transform 160ms cubic-bezier(0.2,0,0,1); }
-  .toggle.off { background: rgba(0,0,0,0.10); color: var(--vl-mute); }
-  .toggle.off .knob { background: #8d8d8c; transform: translateX(-14px); }
-  .tabs { display: flex; gap: 18px; }
-  .tabs button { background: none; border: 0; padding: 0 0 8px; font-size: 12px; color: var(--vl-mute); cursor: pointer;
-    border-bottom: 2px solid transparent; transition: color 140ms, border-color 140ms; }
-  .tabs button.on { color: var(--vl-ink); border-bottom-color: var(--vl-ink); }
+
+  .track { width: 62px; height: 34px; border-radius: 999px; border: 1px solid var(--glass-edge); background: var(--glass-fill);
+    box-shadow: var(--glass-sheen); padding: 3px; display: flex; align-items: center; cursor: pointer; }
+  .track .knob { width: 26px; height: 26px; border-radius: 999px; background: var(--ink); margin-left: 28px;
+    transition: margin 160ms cubic-bezier(0.2,0,0,1); }
+  .track.off .knob { margin-left: 0; background: #6d6d6c; }
+
+  .tabs { display: flex; gap: 22px; }
+  .tabs button { background: none; border: 0; padding: 0 0 9px; font-size: 11px; letter-spacing: 0.14em; color: var(--mute); cursor: pointer;
+    border-bottom: 2px solid transparent; }
+  .tabs button.on { color: var(--ink); border-bottom-color: var(--ink); }
+
   .nav { display: inline-flex; gap: 4px; padding: 6px; border-radius: 999px; width: max-content; max-width: 100%; }
-  .nav button { background: none; border: 0; font-size: 10px; color: var(--vl-mute); padding: 8px 11px; border-radius: 999px; cursor: pointer;
-    transition: background 160ms, color 160ms; }
-  .nav button.on { color: var(--vl-ink); background: rgba(0,0,0,0.08); }
-  .avatar { width: 46px; height: 46px; border-radius: 999px; background: var(--vl-surface-2);
-    border: 1px solid var(--vl-line); display: grid; place-items: center; position: relative; overflow: hidden; cursor: pointer; }
-  .avatar .cells { display: grid; grid-template-columns: repeat(5, 5px); grid-template-rows: repeat(5, 5px); gap: 1px; }
-  .avatar .cells i { display: block; width: 5px; height: 5px; }
-  .avatar b { position: absolute; font: 700 19px ui-monospace, monospace; color: var(--vl-ink); }
-  .badge { display: inline-block; padding: 2px 7px; border-radius: 999px; border: 1px solid var(--vl-line);
-    background: var(--vl-surface-2); font-size: 10px; width: max-content; }
-  .seal { width: 52px; height: 52px; border-radius: 999px; border: 1px solid var(--vl-line);
-    background: radial-gradient(circle at 30% 25%, rgba(0,0,0,0.10), rgba(0,0,0,0.02));
-    display: grid; place-items: center; font-size: 22px; }
-  .loader { display: flex; align-items: center; gap: 4px; height: 12px; }
-  .loader i { display: block; width: 3px; height: 3px; border-radius: 999px; background: var(--vl-ink); animation: dot 1.4s ease-in-out infinite; }
-  .loader i:first-child { width: 12px; }
-  @keyframes dot { 0%, 100% { opacity: 0.18; } 50% { opacity: 1; } }
-  .progress { height: 3px; border-radius: 999px; background: var(--vl-line); position: relative; overflow: hidden; }
-  .progress b { position: absolute; inset: 0 auto 0 0; width: 0; background: var(--vl-ink); border-radius: 999px; transition: width 600ms cubic-bezier(0.2,0,0,1); }
-  .scroller { display: flex; align-items: center; gap: 4px; height: 22px; }
-  .scroller i { display: block; width: 1.5px; height: 10px; border-radius: 999px; background: rgba(0,0,0,0.28);
-    transition: width 160ms cubic-bezier(0.2,0,0,1), height 160ms cubic-bezier(0.2,0,0,1), background 160ms; }
-  .scroller i.on { width: 5px; height: 18px; background: var(--vl-ink); }
-  .row { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 10px; }
-  .row .sq { width: 34px; height: 34px; border-radius: 8px; background: linear-gradient(135deg, #cfcfcd, #8f8f8d); }
-  .row .meta { flex: 1; font-size: 12px; }
-  .row .meta small { display: block; color: var(--vl-mute); font-size: 10px; }
-  .row .val { font-size: 11px; text-align: right; }
-  .tile { width: 96px; height: 96px; border-radius: 16px; background: linear-gradient(135deg, #dedddb, #a9a9a7); border: 1px solid var(--vl-glass-edge); cursor: pointer;
-    transition: transform 160ms cubic-bezier(0.2,0,0,1); }
+  .nav button { background: none; border: 0; font-size: 9.5px; color: var(--mute); padding: 7px 10px; border-radius: 999px; cursor: pointer; }
+  .nav button.on { color: var(--ink); background: rgba(255,255,255,0.10); }
+
+  .avatar { width: 84px; height: 84px; border-radius: 999px; border: 1px solid var(--glass-edge); background: var(--glass-fill);
+    box-shadow: var(--glass-sheen); display: grid; place-items: center; font-size: 34px; font-weight: 600; cursor: pointer; }
+
+  .badges { display: flex; gap: 6px; align-items: center; }
+  .badge-new { padding: 4px 10px; border-radius: 999px; background: var(--ink); color: var(--paper); font-size: 9.5px; font-weight: 700; letter-spacing: 0.08em; }
+  .badge-num { min-width: 26px; height: 22px; padding: 0 6px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--line);
+    display: grid; place-items: center; font-size: 9.5px; color: var(--mute); }
+
+  .seal { width: 64px; height: 64px; background: var(--ink); display: grid; place-items: center; color: var(--paper); font-size: 26px; font-weight: 700;
+    clip-path: path("M32 1 L39 6 L48 5 L52 13 L60 17 L60 26 L65 32 L60 38 L60 47 L52 51 L48 59 L39 58 L32 63 L25 58 L16 59 L12 51 L4 47 L4 38 L-1 32 L4 26 L4 17 L12 13 L16 5 L25 6 Z"); }
+
+  .loader { display: flex; align-items: center; gap: 4px; height: 30px; }
+  .loader i { display: block; width: 4px; border-radius: 999px; background: var(--ink); animation: bar 1.2s ease-in-out infinite; }
+  @keyframes bar { 0%, 100% { height: 8px; opacity: 0.45; } 50% { height: 26px; opacity: 1; } }
+
+  .progress { height: 4px; border-radius: 999px; background: var(--line); overflow: hidden; }
+  .progress b { display: block; height: 100%; width: 0; background: var(--ink); border-radius: 999px; transition: width 600ms cubic-bezier(0.2,0,0,1); }
+
+  .scroller-frame { position: relative; height: 150px; border-radius: 14px; }
+  .scroller-frame .pill { position: absolute; right: 8px; top: 8px; width: 5px; height: 46px; border-radius: 999px; background: var(--ink);
+    transition: top 180ms cubic-bezier(0.2,0,0,1); }
+  .scroller-frame .body { position: absolute; inset: 14px 24px 14px 14px; display: flex; flex-direction: column; gap: 8px; opacity: 0.5; }
+  .scroller-frame .body span { height: 8px; border-radius: 4px; background: rgba(255,255,255,0.14); }
+
+  .row { display: flex; align-items: center; gap: 10px; padding: 8px 12px; border-radius: 14px; }
+  .row .sq { width: 34px; height: 34px; border-radius: 8px; background: linear-gradient(135deg, #3a3a3c, #8c8c8a); flex: none; }
+  .row .meta { flex: 1; line-height: 1.25; }
+  .row .meta b { display: block; font-size: 12px; font-weight: 600; }
+  .row .meta small { font-size: 10.5px; color: var(--mute); }
+  .row .val { font-size: 12px; font-weight: 500; }
+
+  .tile { width: 92px; height: 92px; border-radius: 16px; background: linear-gradient(135deg, #3a3a3c, #8c8c8a); border: 1px solid var(--glass-edge);
+    cursor: pointer; transition: transform 160ms cubic-bezier(0.2,0,0,1); }
   .tile:active { transform: scale(0.97); }
-  .sheet { height: 78px; border-radius: 18px 18px 0 0; position: relative; }
-  .sheet i { position: absolute; top: 8px; left: 50%; transform: translateX(-50%); width: 32px; height: 4px; border-radius: 999px; background: rgba(0,0,0,0.25); }
-  .hint { font-size: 10px; color: #8a8a88; }
+
+  .sheet { height: 92px; border-radius: 20px 20px 0 0; position: relative; }
+  .sheet i { position: absolute; top: 9px; left: 50%; transform: translateX(-50%); width: 34px; height: 4px; border-radius: 999px; background: rgba(255,255,255,0.35); }
+  .hint { font-size: 10px; color: #777776; }
 </style>
 </head>
 <body>
-  <h1>Vectolith UI-UX</h1>
-  <p class="sub">16 components, rendered from the tokens — tap around.</p>
   <div class="grid">
-    <div class="cell"><span class="label">Glass surface</span><div class="glass" style="height:74px"></div></div>
-    <div class="cell"><span class="label">Button</span><button class="btn" id="btn">Action</button><span class="hint" id="btnHint">Press me</span></div>
-    <div class="cell"><span class="label">Card</span><div class="glass card"><div class="thumb"></div><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p></div></div>
-    <div class="cell"><span class="label">Text field</span><div class="glass composer"><span class="clip">&#128206;</span><input id="field" placeholder="Search or type..." /><button class="send" id="send">&#8594;</button></div><span class="hint" id="fieldHint"></span></div>
-    <div class="cell"><span class="label">Toggle</span><button class="toggle" id="toggle">On<span class="knob"></span></button></div>
-    <div class="cell"><span class="label">Segmented tabs</span><div class="tabs" id="tabs"><button class="on">Tab 1</button><button>Tab 2</button><button>Tab 3</button></div></div>
-    <div class="cell"><span class="label">Bottom nav</span><div class="glass nav" id="nav"><button class="on">Home</button><button>Feed</button><button>Explore</button><button>Wallet</button></div></div>
-    <div class="cell"><span class="label">Avatar</span><div class="avatar" id="avatar"><span class="cells" id="cells"></span><b id="avatarLetter">A</b></div></div>
-    <div class="cell"><span class="label">Badge</span><span class="badge">NEW</span></div>
-    <div class="cell"><span class="label">Verified mark</span><div class="seal">&#10003;</div></div>
-    <div class="cell"><span class="label">Line loader</span><div class="loader" id="loader"></div></div>
-    <div class="cell"><span class="label">Progress line</span><div class="progress"><b id="bar"></b></div><span class="hint">Fills in on its own</span></div>
-    <div class="cell"><span class="label">Line scroller</span><div class="scroller" id="scroller"></div><span class="hint">Pill moves with scroll</span></div>
-    <div class="cell"><span class="label">List row</span><div class="glass row"><span class="sq"></span><span class="meta">Item Name<small>Subtitle</small></span><span class="val">&#9650; 15.4%<br />$42.00</span></div></div>
-    <div class="cell"><span class="label">Image tile</span><div class="tile"></div></div>
-    <div class="cell"><span class="label">Sheet</span><div class="glass sheet"><i></i></div></div>
+    <div class="cell"><span class="label">01. GlassSurface</span><div class="glass surface"></div></div>
+
+    <div class="cell"><span class="label">02. Button</span><button class="btn" id="btn">Continue</button><span class="hint" id="btnHint"></span></div>
+
+    <div class="cell"><span class="label">03. Card</span><div class="glass card"><div class="thumb"></div><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p></div></div>
+
+    <div class="cell"><span class="label">04. TextField</span><div class="glass composer"><span class="clip">&#128206;</span><input id="field" placeholder="Write a message..." /><button class="send" id="send">&#10148;</button></div><span class="hint" id="fieldHint"></span></div>
+
+    <div class="cell"><span class="label">05. Toggle</span><div class="track" id="toggle"><span class="knob"></span></div></div>
+
+    <div class="cell"><span class="label">06. SegmentedTabs</span><div class="tabs" id="tabs"><button class="on">TABS</button><button>LISTS</button><button>SETS</button></div></div>
+
+    <div class="cell"><span class="label">07. BottomNav</span><div class="glass nav" id="nav"><button class="on">Home</button><button>Feed</button><button>Explore</button><button>Portfolio</button></div></div>
+
+    <div class="cell"><span class="label">08. Avatar</span><div class="avatar" id="avatar">A</div></div>
+
+    <div class="cell"><span class="label">09. Badge</span><div class="badges"><span class="badge-new">NEW</span><span class="badge-num">12</span></div></div>
+
+    <div class="cell"><span class="label">10. VerifiedMark</span><div class="seal">&#10003;</div></div>
+
+    <div class="cell"><span class="label">11. LineLoader</span><div class="loader" id="loader"></div></div>
+
+    <div class="cell"><span class="label">12. ProgressLine</span><div class="progress"><b id="bar"></b></div><span class="hint">Fills on its own</span></div>
+
+    <div class="cell"><span class="label">13. LineScroller</span>
+      <div class="glass scroller-frame" id="scroller"><div class="body"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div><div class="pill" id="pill"></div></div>
+    </div>
+
+    <div class="cell"><span class="label">14. ListRow</span><div class="glass row"><span class="sq"></span><span class="meta"><b>Item Title</b><small>&#8593; 12%</small></span><span class="val">$142</span></div></div>
+
+    <div class="cell"><span class="label">15. ImageTile</span><div class="tile"></div></div>
+
+    <div class="cell"><span class="label">16. Sheet</span><div class="glass sheet"><i></i></div></div>
   </div>
 <script>
   const q = (s) => document.querySelector(s);
@@ -117,15 +141,11 @@
 
   q("#send").addEventListener("click", () => {
     const f = q("#field");
-    q("#fieldHint").textContent = f.value.trim() ? "Sent: " + f.value.trim() : "Nothing to send";
+    q("#fieldHint").textContent = f.value.trim() ? "Sent: " + f.value.trim() : "";
     f.value = "";
   });
 
-  q("#toggle").addEventListener("click", (e) => {
-    const t = e.currentTarget;
-    t.classList.toggle("off");
-    t.firstChild.textContent = t.classList.contains("off") ? "Off" : "On";
-  });
+  q("#toggle").addEventListener("click", (e) => e.currentTarget.classList.toggle("off"));
 
   document.querySelectorAll("#tabs button").forEach((b) => b.addEventListener("click", () => {
     document.querySelectorAll("#tabs button").forEach((x) => x.classList.remove("on"));
@@ -139,45 +159,29 @@
 
   const letters = "ABCDEFGH".split("");
   let avatarIndex = 0;
-  function drawAvatar(letter) {
-    const code = letter.charCodeAt(0);
-    const cells = q("#cells");
-    cells.innerHTML = "";
-    for (let i = 0; i < 25; i++) {
-      const row = Math.floor(i / 5), col = i % 5;
-      const on = row === 0 || row === 4 || col === 0 || col === 4 || ((code >> ((row * 5 + col) % 7)) & 1) === 1;
-      const el = document.createElement("i");
-      el.style.background = on ? "rgba(5,5,5,0.88)" : "transparent";
-      cells.appendChild(el);
-    }
-    q("#avatarLetter").textContent = letter;
-  }
-  drawAvatar(letters[0]);
   q("#avatar").addEventListener("click", () => {
     avatarIndex = (avatarIndex + 1) % letters.length;
-    drawAvatar(letters[avatarIndex]);
+    q("#avatar").textContent = letters[avatarIndex];
   });
 
   const loader = q("#loader");
-  for (let i = 0; i < 12; i++) {
-    const d = document.createElement("i");
-    d.style.animationDelay = (i * 70) + "ms";
-    loader.appendChild(d);
-  }
+  [8, 20, 10, 26, 12, 22, 9, 16].forEach((h, i) => {
+    const el = document.createElement("i");
+    el.style.height = h + "px";
+    el.style.animationDelay = (i * 90) + "ms";
+    loader.appendChild(el);
+  });
 
   let p = 0;
-  setInterval(() => {
-    p = (p + 1) % 11;
-    q("#bar").style.width = (p * 10) + "%";
-  }, 700);
+  setInterval(() => { p = (p + 1) % 11; q("#bar").style.width = (p * 10) + "%"; }, 700);
 
-  const scroller = q("#scroller");
-  for (let i = 0; i < 21; i++) scroller.appendChild(document.createElement("i"));
+  const pill = q("#pill");
   function movePill() {
+    const frame = q("#scroller");
     const max = document.documentElement.scrollHeight - window.innerHeight;
     const progress = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
-    const active = Math.round(progress * 20);
-    [...scroller.children].forEach((el, i) => el.classList.toggle("on", i === active));
+    const travel = frame.clientHeight - 46 - 16;
+    pill.style.top = (8 + progress * travel) + "px";
   }
   window.addEventListener("scroll", movePill, { passive: true });
   movePill();
