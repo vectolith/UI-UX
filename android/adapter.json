@@ -15,6 +15,9 @@
     "VerifiedMark": "src/main/kotlin/com/vectolith/uiux/Components3.kt",
     "LineLoader": "src/main/kotlin/com/vectolith/uiux/Components3.kt",
     "ProgressLine": "src/main/kotlin/com/vectolith/uiux/Components3.kt",
-    "LineScroller": "src/main/kotlin/com/vectolith/uiux/LineScroller.kt"
+    "LineScroller": "src/main/kotlin/com/vectolith/uiux/LineScroller.kt",
+    "ListRow": "src/main/kotlin/com/vectolith/uiux/Components4.kt",
+    "ImageTile": "src/main/kotlin/com/vectolith/uiux/Components4.kt",
+    "Sheet": "src/main/kotlin/com/vectolith/uiux/Components4.kt"
   }
 }

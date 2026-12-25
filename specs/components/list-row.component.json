@@ -1,0 +1,1 @@
+{ "name": "ListRow", "description": "Row for a token, collection or setting: leading icon, name, subtitle and trailing value.", "platforms": ["apple", "android"], "variants": ["default", "glass"], "tokens": ["color.white", "color.mute", "color.line", "radius.large", "typography.body", "typography.caption"], "states": ["default", "pressed", "selected", "disabled"] }

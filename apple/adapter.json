@@ -15,6 +15,9 @@
     "VerifiedMark": "Sources/VectolithUIUX/VLVerifiedMark.swift",
     "LineLoader": "Sources/VectolithUIUX/VLLineLoader.swift",
     "ProgressLine": "Sources/VectolithUIUX/VLProgressLine.swift",
-    "LineScroller": "Sources/VectolithUIUX/VLScroller.swift"
+    "LineScroller": "Sources/VectolithUIUX/VLScroller.swift",
+    "ListRow": "Sources/VectolithUIUX/VLListRow.swift",
+    "ImageTile": "Sources/VectolithUIUX/VLImageTile.swift",
+    "Sheet": "Sources/VectolithUIUX/VLSheet.swift"
   }
 }

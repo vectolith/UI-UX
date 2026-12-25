@@ -1,0 +1,1 @@
+{ "name": "Sheet", "description": "Liquid Glass bottom sheet over a scrim, with a grabber and a title row.", "platforms": ["apple", "android"], "variants": ["default"], "tokens": ["glass.fill", "glass.edge", "glass.sheen", "glass.shadow", "glass.blur", "opacity.scrim", "radius.card", "z.sheet", "z.sheetScrim"], "states": ["closed", "open"] }

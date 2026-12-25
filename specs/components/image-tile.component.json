@@ -1,0 +1,1 @@
+{ "name": "ImageTile", "description": "Square artwork tile with rounded edges and a hairline border.", "platforms": ["apple", "android"], "variants": ["square", "with-badge"], "tokens": ["color.surface2", "color.line", "radius.large", "color.white"], "states": ["default", "loading", "empty"] }
