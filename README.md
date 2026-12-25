@@ -1,4 +1,4 @@
-# GLÆR
+# GLÆ
 
 Apple-style components for Vectolith apps: Liquid Glass surfaces, black and white palette, one contract shared by the Apple and Android implementations.
 
