@@ -11,6 +11,9 @@
     "SegmentedTabs": "src/main/kotlin/com/vectolith/uiux/Components2.kt",
     "BottomNav": "src/main/kotlin/com/vectolith/uiux/Components2.kt",
     "Avatar": "src/main/kotlin/com/vectolith/uiux/Components2.kt",
-    "Badge": "src/main/kotlin/com/vectolith/uiux/Components2.kt"
+    "Badge": "src/main/kotlin/com/vectolith/uiux/Components2.kt",
+    "VerifiedMark": "src/main/kotlin/com/vectolith/uiux/Components3.kt",
+    "LineLoader": "src/main/kotlin/com/vectolith/uiux/Components3.kt",
+    "ProgressLine": "src/main/kotlin/com/vectolith/uiux/Components3.kt"
   }
 }

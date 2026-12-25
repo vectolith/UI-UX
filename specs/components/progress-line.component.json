@@ -1,0 +1,1 @@
+{ "name": "ProgressLine", "description": "Thin determinate progress line with a white fill on a hairline track.", "platforms": ["apple", "android"], "variants": ["line", "glass"], "tokens": ["color.white", "color.line", "radius.pill", "motion.normal"], "states": ["empty", "partial", "complete", "indeterminate"] }

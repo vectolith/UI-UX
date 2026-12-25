@@ -1,0 +1,1 @@
+{ "name": "VerifiedMark", "description": "Seal with a check marking a verified account or asset.", "platforms": ["apple", "android"], "variants": ["solid", "outline"], "tokens": ["color.white", "color.black", "color.mute"], "states": ["default", "muted"] }
