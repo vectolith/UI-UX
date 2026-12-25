@@ -7,8 +7,8 @@ import sys
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SPECS = ROOT / "specs" / "components"
 ADAPTERS = {
-    "apple": ROOT / "packages" / "apple",
-    "android": ROOT / "packages" / "android",
+    "apple": ROOT / "apple",
+    "android": ROOT / "android",
 }
 
 

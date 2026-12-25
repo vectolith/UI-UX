@@ -7,8 +7,8 @@ Apple-style components for Vectolith apps: Liquid Glass surfaces, black and whit
 - `specs/tokens/core.tokens.json`: the design tokens (colour, radius, motion, glass).
 - `specs/components/*.json`: the component contract.
 - `specs/schemas/`: JSON schemas the specs validate against.
-- `packages/apple/`: SwiftUI implementation.
-- `packages/android/`: Jetpack Compose implementation.
+- `apple/`: SwiftUI implementation.
+- `android/`: Jetpack Compose implementation.
 - `tools/`: validation and parity checks.
 
 ## Checks
