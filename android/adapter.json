@@ -14,6 +14,7 @@
     "Badge": "src/main/kotlin/com/vectolith/uiux/Components2.kt",
     "VerifiedMark": "src/main/kotlin/com/vectolith/uiux/Components3.kt",
     "LineLoader": "src/main/kotlin/com/vectolith/uiux/Components3.kt",
-    "ProgressLine": "src/main/kotlin/com/vectolith/uiux/Components3.kt"
+    "ProgressLine": "src/main/kotlin/com/vectolith/uiux/Components3.kt",
+    "LineScroller": "src/main/kotlin/com/vectolith/uiux/LineScroller.kt"
   }
 }

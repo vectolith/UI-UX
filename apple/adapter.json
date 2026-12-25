@@ -14,6 +14,7 @@
     "Badge": "Sources/VectolithUIUX/VLBadge.swift",
     "VerifiedMark": "Sources/VectolithUIUX/VLVerifiedMark.swift",
     "LineLoader": "Sources/VectolithUIUX/VLLineLoader.swift",
-    "ProgressLine": "Sources/VectolithUIUX/VLProgressLine.swift"
+    "ProgressLine": "Sources/VectolithUIUX/VLProgressLine.swift",
+    "LineScroller": "Sources/VectolithUIUX/VLScroller.swift"
   }
 }

@@ -35,3 +35,49 @@ public enum VLMotion {
     public static let fast: Double = 0.12
     public static let normal: Double = 0.18
 }
+
+public enum VLTypography {
+    public static let display: CGFloat = 28
+    public static let title: CGFloat = 20
+    public static let body: CGFloat = 14
+    public static let caption: CGFloat = 12
+    public static let numeric: CGFloat = 14
+}
+
+public enum VLIcon {
+    public static let small: CGFloat = 12
+    public static let medium: CGFloat = 16
+    public static let large: CGFloat = 20
+    public static let xlarge: CGFloat = 24
+}
+
+public enum VLOpacity {
+    public static let disabled: Double = 0.45
+    public static let scrim: Double = 0.65
+    public static let thumb: Double = 0.55
+}
+
+public enum VLStroke {
+    public static let hairline: CGFloat = 1
+    public static let underline: CGFloat = 2
+}
+
+public enum VLElevation {
+    public static let s0: CGFloat = 0
+    public static let s1: CGFloat = 4
+    public static let s2: CGFloat = 10
+    public static let s3: CGFloat = 16
+}
+
+public enum VLFocus {
+    public static let width: CGFloat = 2
+    public static let offset: CGFloat = 3
+}
+
+public enum VLZ {
+    public static let header = 50
+    public static let bottomNav = 40
+    public static let sheetScrim = 60
+    public static let sheet = 61
+    public static let dialog = 70
+}

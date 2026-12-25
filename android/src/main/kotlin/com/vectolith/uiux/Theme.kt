@@ -38,8 +38,55 @@ object VLMotion {
     const val normal = 180
 }
 
+object VLTypography {
+    const val display = 28
+    const val title = 20
+    const val body = 14
+    const val caption = 12
+    const val numeric = 14
+}
+
+object VLIcon {
+    const val small = 12
+    const val medium = 16
+    const val large = 20
+    const val xlarge = 24
+}
+
+object VLOpacity {
+    const val disabled = 0.45f
+    const val scrim = 0.65f
+    const val thumb = 0.55f
+}
+
+object VLStroke {
+    const val hairline = 1
+    const val underline = 2
+}
+
+object VLElevation {
+    const val s0 = 0
+    const val s1 = 4
+    const val s2 = 10
+    const val s3 = 16
+}
+
+object VLFocus {
+    const val width = 2
+    const val offset = 3
+}
+
+object VLZ {
+    const val header = 50
+    const val bottomNav = 40
+    const val sheetScrim = 60
+    const val sheet = 61
+    const val dialog = 70
+}
+
 object VLGlass {
     const val blur = 20
+    const val scrollThumbAlpha = 0.55f
     val fill: List<Color> = listOf(Color(0x24FFFFFF), Color(0x0EFFFFFF))
     val edge = Color(0x33FFFFFF)
     val sheen = Color(0x4DFFFFFF)
