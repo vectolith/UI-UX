@@ -3,47 +3,74 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>GLÆ — components</title>
+<title>GLÆ</title>
 <style>
   :root {
-    --ink: #f5f5f3; --paper: #050505; --surface: #0b0b0c; --surface-2: #141416; --mute: #a1a1a0;
+    --ink: #f5f5f3; --paper: #050505; --surface: #0b0b0c; --surface-2: #141416; --mute: #a1a1a0; --faint: #777776;
     --line: rgba(255,255,255,0.10);
     --glass-fill: linear-gradient(180deg, rgba(255,255,255,0.07), rgba(255,255,255,0.03));
     --glass-edge: rgba(255,255,255,0.12);
     --glass-sheen: inset 0 1px 0 rgba(255,255,255,0.14);
     --glass-shadow: 0 6px 18px rgba(0,0,0,0.32);
   }
-  * { box-sizing: border-box; }
-  body { margin: 0; padding: 24px; background: var(--paper); color: var(--ink);
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-  .grid { display: grid; grid-template-columns: 1fr; gap: 1px; background: var(--line); border: 1px solid var(--line); }
-  @media (min-width: 700px) { .grid { grid-template-columns: repeat(2, 1fr); } }
-  @media (min-width: 1100px) { .grid { grid-template-columns: repeat(4, 1fr); } }
-  .cell { background: var(--paper); padding: 18px; min-height: 190px; display: flex; flex-direction: column; gap: 12px; }
-  .label { font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--mute); }
-  .glass { background: var(--glass-fill); border: 1px solid var(--glass-edge); border-radius: 18px;
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; background: var(--paper); color: var(--ink); }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; min-height: 100vh; }
+  .glass { background: var(--glass-fill); border: 1px solid var(--glass-edge);
     box-shadow: var(--glass-sheen), var(--glass-shadow); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
 
-  .surface { height: 96px; }
+  .screen { max-width: 420px; margin: 0 auto; min-height: 100vh; padding: 22px 18px 120px; display: flex; flex-direction: column; gap: 18px; }
 
-  .btn { height: 46px; min-width: 190px; padding: 0 28px; border-radius: 999px; border: 1px solid var(--glass-edge);
-    background: var(--glass-fill); color: var(--ink); font-size: 14px; font-weight: 600; cursor: pointer;
-    box-shadow: var(--glass-sheen); transition: transform 120ms cubic-bezier(0.2,0,0,1), opacity 120ms; }
-  .btn:active { transform: scale(0.97); opacity: 0.85; }
+  .top { display: flex; align-items: center; justify-content: space-between; }
+  .mark { font-size: 15px; font-weight: 700; letter-spacing: 0.30em; }
+
+  .profile { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 20px; }
+  .avatar { width: 46px; height: 46px; border-radius: 999px; border: 1px solid var(--glass-edge); background: var(--glass-fill); overflow: hidden;
+    display: grid; grid-template-columns: repeat(5, 1fr); grid-template-rows: repeat(5, 1fr); flex: none; cursor: pointer; }
+  .avatar i { display: block; }
+  .avatar i.r { border-radius: 999px; }
+  .who { flex: 1; min-width: 0; }
+  .who .name { display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; }
+  .seal { width: 15px; height: 15px; flex: none; color: var(--ink); }
+  .seal svg { width: 15px; height: 15px; display: block; }
+  .who .sub { font-size: 11px; color: var(--mute); margin-top: 2px; }
+
+  .chips { display: flex; gap: 6px; align-items: center; }
+  .chip-new { padding: 4px 10px; border-radius: 999px; background: var(--ink); color: var(--paper); font-size: 9.5px; font-weight: 700; letter-spacing: 0.08em; }
+  .chip-num { min-width: 26px; height: 22px; padding: 0 6px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--line);
+    display: grid; place-items: center; font-size: 9.5px; color: var(--mute); }
+
+  .surface { height: 92px; border-radius: 20px; }
+
+  .list { display: flex; flex-direction: column; gap: 8px; }
+  .row { display: flex; align-items: center; gap: 10px; padding: 8px 12px; border-radius: 14px; }
+  .row .sq { width: 34px; height: 34px; border-radius: 8px; background: linear-gradient(135deg, #3a3a3c, #8c8c8a); flex: none; }
+  .row .meta { flex: 1; line-height: 1.25; }
+  .row .meta b { display: block; font-size: 12px; font-weight: 600; }
+  .row .meta small { font-size: 10.5px; color: var(--mute); }
+  .row .val { font-size: 12px; font-weight: 500; }
 
   .card { display: flex; gap: 12px; padding: 12px; border-radius: 16px; align-items: center; }
   .thumb { width: 62px; height: 62px; border-radius: 10px; background: linear-gradient(135deg, #3a3a3c, #8c8c8a); flex: none; }
   .card p { margin: 0; font-size: 10.5px; line-height: 1.5; color: var(--mute); }
 
-  /* 04 TextField */
-  .composer { display: flex; align-items: center; gap: 8px; padding: 5px 5px 5px 14px; border-radius: 999px; height: 48px; }
-  .composer .clip { display: grid; place-items: center; color: var(--mute); flex: none; }
-  .composer input { flex: 1; min-width: 0; background: transparent; border: 0; outline: 0; color: var(--ink); font-size: 13px; letter-spacing: -0.005em; }
-  .composer input::placeholder { color: var(--mute); }
-  .composer .send { width: 34px; height: 34px; border-radius: 999px; border: 0; background: var(--ink); color: var(--paper);
-    display: grid; place-items: center; cursor: pointer; flex: none; transition: transform 120ms, opacity 120ms; }
-  .composer .send:active { transform: scale(0.92); opacity: 0.85; }
+  .stream { display: flex; flex-direction: column; gap: 10px; }
 
+  .progress { height: 4px; border-radius: 999px; background: var(--line); overflow: hidden; position: relative; }
+  .progress b { position: absolute; top: 0; bottom: 0; width: 34%; border-radius: 999px; background: var(--ink);
+    animation: stream 1.4s cubic-bezier(0.45,0,0.25,1) infinite; }
+  @keyframes stream { 0% { left: -34%; } 100% { left: 100%; } }
+
+  .loader { display: flex; align-items: center; gap: 4px; height: 12px; }
+  .loader i { display: block; width: 3px; height: 3px; border-radius: 999px; background: var(--ink); animation: dot 1.4s ease-in-out infinite; }
+  @keyframes dot { 0%, 100% { opacity: 0.2; } 50% { opacity: 1; } }
+
+  .scroller { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; height: 70px; }
+  .scroller i { display: block; width: 10px; height: 1.5px; border-radius: 999px; background: rgba(255,255,255,0.32);
+    transition: height 160ms cubic-bezier(0.2,0,0,1), width 160ms cubic-bezier(0.2,0,0,1), background 160ms; }
+  .scroller i.on { height: 5px; width: 18px; background: var(--ink); }
+
+  .toggle-wrap { display: flex; align-items: center; justify-content: space-between; font-size: 12px; }
   .track { width: 62px; height: 34px; border-radius: 999px; border: 1px solid var(--glass-edge); background: var(--glass-fill);
     box-shadow: var(--glass-sheen); padding: 3px; display: flex; align-items: center; cursor: pointer; }
   .track .knob { width: 26px; height: 26px; border-radius: 999px; background: var(--ink); margin-left: 28px;
@@ -55,123 +82,92 @@
     border-bottom: 2px solid transparent; }
   .tabs button.on { color: var(--ink); border-bottom-color: var(--ink); }
 
-  /* 07 BottomNav: icons only */
-  .nav { display: inline-flex; gap: 2px; padding: 5px; border-radius: 999px; width: max-content; max-width: 100%; }
+  .btn { height: 46px; padding: 0 28px; border-radius: 999px; border: 1px solid var(--glass-edge);
+    background: var(--glass-fill); color: var(--ink); font-size: 14px; font-weight: 600; cursor: pointer;
+    box-shadow: var(--glass-sheen); transition: transform 120ms cubic-bezier(0.2,0,0,1), opacity 120ms; }
+  .btn:active { transform: scale(0.97); opacity: 0.85; }
+
+  .composer { display: flex; align-items: center; gap: 8px; padding: 5px 5px 5px 14px; border-radius: 999px; height: 48px; }
+  .composer .clip { display: grid; place-items: center; color: var(--mute); flex: none; }
+  .composer input { flex: 1; min-width: 0; background: transparent; border: 0; outline: 0; color: var(--ink); font-size: 13px; }
+  .composer input::placeholder { color: var(--mute); }
+  .composer .send { width: 34px; height: 34px; border-radius: 999px; border: 0; background: var(--ink); color: var(--paper);
+    display: grid; place-items: center; cursor: pointer; flex: none; transition: transform 120ms, opacity 120ms; }
+  .composer .send:active { transform: scale(0.92); opacity: 0.85; }
+
+  .nav { position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%); display: inline-flex; gap: 2px; padding: 5px;
+    border-radius: 999px; z-index: 5; }
   .nav button { width: 44px; height: 36px; display: grid; place-items: center; background: none; border: 0;
-    border-radius: 999px; color: var(--mute); cursor: pointer; transition: background 160ms, color 160ms; }
+    border-radius: 999px; color: var(--mute); cursor: pointer; }
   .nav button.on { color: var(--ink); background: rgba(255,255,255,0.10); }
   .nav svg { width: 18px; height: 18px; display: block; }
 
-  /* 08 Avatar: mosaic of shapes, no letter */
-  .avatar { width: 84px; height: 84px; border-radius: 999px; border: 1px solid var(--glass-edge); background: var(--glass-fill);
-    box-shadow: var(--glass-sheen); overflow: hidden; display: grid; grid-template-columns: repeat(5, 1fr); grid-template-rows: repeat(5, 1fr); cursor: pointer; }
-  .avatar i { display: block; }
-  .avatar i.r { border-radius: 999px; }
-
-  .badges { display: flex; gap: 6px; align-items: center; }
-  .badge-new { padding: 4px 10px; border-radius: 999px; background: var(--ink); color: var(--paper); font-size: 9.5px; font-weight: 700; letter-spacing: 0.08em; }
-  .badge-num { min-width: 26px; height: 22px; padding: 0 6px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--line);
-    display: grid; place-items: center; font-size: 9.5px; color: var(--mute); }
-
-  /* 10 VerifiedMark: real seal */
-  .seal { width: 64px; height: 64px; display: grid; place-items: center; }
-  .seal svg { width: 64px; height: 64px; display: block; }
-
-  /* 11 LineLoader: small, quiet */
-  .loader { display: flex; align-items: center; gap: 4px; height: 12px; }
-  .loader i { display: block; width: 3px; height: 3px; border-radius: 999px; background: var(--ink); animation: dot 1.4s ease-in-out infinite; }
-  @keyframes dot { 0%, 100% { opacity: 0.2; } 50% { opacity: 1; } }
-
-  /* 12 ProgressLine: keeps moving, never jumps */
-  .progress { height: 4px; border-radius: 999px; background: var(--line); overflow: hidden; position: relative; }
-  .progress b { position: absolute; top: 0; bottom: 0; width: 34%; border-radius: 999px; background: var(--ink);
-    animation: stream 1.4s cubic-bezier(0.45,0,0.25,1) infinite; }
-  @keyframes stream { 0% { left: -34%; } 100% { left: 100%; } }
-
-  /* 13 LineScroller: vertical tick strip with one bright pill */
-  .scroller { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; height: 150px; }
-  .scroller i { display: block; width: 10px; height: 1.5px; border-radius: 999px; background: rgba(255,255,255,0.32);
-    transition: height 160ms cubic-bezier(0.2,0,0,1), width 160ms cubic-bezier(0.2,0,0,1), background 160ms; }
-  .scroller i.on { height: 5px; width: 18px; background: var(--ink); }
-
-  .row { display: flex; align-items: center; gap: 10px; padding: 8px 12px; border-radius: 14px; }
-  .row .sq { width: 34px; height: 34px; border-radius: 8px; background: linear-gradient(135deg, #3a3a3c, #8c8c8a); flex: none; }
-  .row .meta { flex: 1; line-height: 1.25; }
-  .row .meta b { display: block; font-size: 12px; font-weight: 600; }
-  .row .meta small { font-size: 10.5px; color: var(--mute); }
-  .row .val { font-size: 12px; font-weight: 500; }
-
-  .tile { width: 92px; height: 92px; border-radius: 16px; background: linear-gradient(135deg, #3a3a3c, #8c8c8a); border: 1px solid var(--glass-edge);
-    cursor: pointer; transition: transform 160ms cubic-bezier(0.2,0,0,1); }
-  .tile:active { transform: scale(0.97); }
-
   .sheet { height: 92px; border-radius: 20px 20px 0 0; position: relative; }
   .sheet i { position: absolute; top: 9px; left: 50%; transform: translateX(-50%); width: 34px; height: 4px; border-radius: 999px; background: rgba(255,255,255,0.35); }
-  .hint { font-size: 10px; color: #777776; }
 </style>
 </head>
 <body>
-  <div class="grid">
-    <div class="cell"><span class="label">01. GlassSurface</span><div class="glass surface"></div></div>
-
-    <div class="cell"><span class="label">02. Button</span><button class="btn" id="btn">Continue</button><span class="hint" id="btnHint"></span></div>
-
-    <div class="cell"><span class="label">03. Card</span><div class="glass card"><div class="thumb"></div><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p></div></div>
-
-    <div class="cell"><span class="label">04. TextField</span>
-      <div class="glass composer">
-        <span class="clip"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.5l-8.5 8.5a5 5 0 01-7-7l9-9a3.5 3.5 0 015 5l-9 9a2 2 0 01-3-3l8-8"/></svg></span>
-        <input id="field" placeholder="Write a message..." />
-        <button class="send" id="send" aria-label="Send"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M12 5l7 7-7 7"/></svg></button>
-      </div>
-      <span class="hint" id="fieldHint"></span>
+  <div class="screen">
+    <div class="top">
+      <span class="mark">GLÆ</span>
+      <div class="chips"><span class="chip-new">NEW</span><span class="chip-num">12</span></div>
     </div>
 
-    <div class="cell"><span class="label">05. Toggle</span><div class="track" id="toggle"><span class="knob"></span></div></div>
-
-    <div class="cell"><span class="label">06. SegmentedTabs</span><div class="tabs" id="tabs"><button class="on">TABS</button><button>LISTS</button><button>SETS</button></div></div>
-
-    <div class="cell"><span class="label">07. BottomNav</span>
-      <div class="glass nav" id="nav">
-        <button class="on" aria-label="Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"/><path d="M5.5 9.5V20h13V9.5"/></svg></button>
-        <button aria-label="Feed"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3 19c0-3 2.7-5 6-5s6 2 6 5"/><path d="M16 6.5a2.8 2.8 0 010 5"/><path d="M18.5 19c0-2-1-3.5-3-4"/></svg></button>
-        <button aria-label="Explore"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg></button>
-        <button aria-label="Wallet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18"/><circle cx="16.5" cy="14.5" r="1.2" fill="currentColor" stroke="none"/></svg></button>
+    <div class="glass profile">
+      <div class="avatar" id="avatar"></div>
+      <div class="who">
+        <div class="name">Aurora Studio
+          <span class="seal" aria-label="Verified">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M23 12l-2.44-2.79.34-3.69-3.61-.82-1.89-3.2L12 2.96 8.6 1.5 6.71 4.69 3.1 5.5l.34 3.7L1 12l2.44 2.79-.34 3.7 3.61.82L8.6 22.5l3.4-1.47 3.4 1.46 1.89-3.19 3.61-.82-.34-3.69L23 12zm-12.91 4.72l-3.8-3.81 1.48-1.48 2.32 2.33 5.85-5.87 1.48 1.48-7.33 7.35z"/></svg>
+          </span>
+        </div>
+        <div class="sub">On this device</div>
       </div>
     </div>
 
-    <div class="cell"><span class="label">08. Avatar</span><div class="avatar" id="avatar"></div></div>
+    <div class="glass surface"></div>
 
-    <div class="cell"><span class="label">09. Badge</span><div class="badges"><span class="badge-new">NEW</span><span class="badge-num">12</span></div></div>
-
-    <div class="cell"><span class="label">10. VerifiedMark</span>
-      <div class="seal">
-        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M23 12l-2.44-2.79.34-3.69-3.61-.82-1.89-3.2L12 2.96 8.6 1.5 6.71 4.69 3.1 5.5l.34 3.7L1 12l2.44 2.79-.34 3.7 3.61.82L8.6 22.5l3.4-1.47 3.4 1.46 1.89-3.19 3.61-.82-.34-3.69L23 12zm-12.91 4.72l-3.8-3.81 1.48-1.48 2.32 2.33 5.85-5.87 1.48 1.48-7.33 7.35z"/></svg>
-      </div>
+    <div class="glass card">
+      <div class="thumb"></div>
+      <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
     </div>
 
-    <div class="cell"><span class="label">11. LineLoader</span><div class="loader" id="loader"></div></div>
+    <div class="tabs" id="tabs"><button class="on">TABS</button><button>LISTS</button><button>SETS</button></div>
 
-    <div class="cell"><span class="label">12. ProgressLine</span><div class="progress"><b></b></div></div>
+    <div class="list">
+      <div class="glass row"><span class="sq"></span><span class="meta"><b>Item Title</b><small>&#8593; 12%</small></span><span class="val">$142</span></div>
+      <div class="glass row"><span class="sq"></span><span class="meta"><b>Night Harbor</b><small>&#8595; 4%</small></span><span class="val">$86</span></div>
+      <div class="glass row"><span class="sq"></span><span class="meta"><b>Salt &amp; Glass</b><small>&#8593; 9%</small></span><span class="val">$230</span></div>
+    </div>
 
-    <div class="cell"><span class="label">13. LineScroller</span><div class="scroller" id="scroller"></div></div>
+    <div class="stream">
+      <div class="progress"><b></b></div>
+      <div class="loader" id="loader"></div>
+      <div class="scroller" id="scroller"></div>
+    </div>
 
-    <div class="cell"><span class="label">14. ListRow</span><div class="glass row"><span class="sq"></span><span class="meta"><b>Item Title</b><small>&#8593; 12%</small></span><span class="val">$142</span></div></div>
+    <div class="toggle-wrap"><span>Live updates</span><div class="track" id="toggle"><span class="knob"></span></div></div>
 
-    <div class="cell"><span class="label">15. ImageTile</span><div class="tile"></div></div>
+    <button class="btn" id="btn">Continue</button>
 
-    <div class="cell"><span class="label">16. Sheet</span><div class="glass sheet"><i></i></div></div>
+    <div class="glass composer">
+      <span class="clip"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.5l-8.5 8.5a5 5 0 01-7-7l9-9a3.5 3.5 0 015 5l-9 9a2 2 0 01-3-3l8-8"/></svg></span>
+      <input id="field" placeholder="Write a message..." />
+      <button class="send" id="send" aria-label="Send"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M12 5l7 7-7 7"/></svg></button>
+    </div>
+
+    <div class="glass sheet"><i></i></div>
   </div>
+
+  <div class="glass nav" id="nav">
+    <button class="on" aria-label="Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"/><path d="M5.5 9.5V20h13V9.5"/></svg></button>
+    <button aria-label="Feed"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3 19c0-3 2.7-5 6-5s6 2 6 5"/><path d="M16 6.5a2.8 2.8 0 010 5"/><path d="M18.5 19c0-2-1-3.5-3-4"/></svg></button>
+    <button aria-label="Explore"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg></button>
+    <button aria-label="Wallet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18"/><circle cx="16.5" cy="14.5" r="1.2" fill="currentColor" stroke="none"/></svg></button>
+  </div>
+
 <script>
   const q = (s) => document.querySelector(s);
-
-  q("#btn").addEventListener("click", () => { q("#btnHint").textContent = "Pressed"; });
-
-  q("#send").addEventListener("click", () => {
-    const f = q("#field");
-    q("#fieldHint").textContent = f.value.trim() ? "Sent: " + f.value.trim() : "";
-    f.value = "";
-  });
 
   q("#toggle").addEventListener("click", (e) => e.currentTarget.classList.toggle("off"));
 
@@ -185,12 +181,8 @@
     b.classList.add("on");
   }));
 
-  // Avatar: mosaic of shapes and fills, reshuffled on tap; no letters.
   const avatar = q("#avatar");
-  function hash(n) {
-    let x = Math.sin(n * 12.9898) * 43758.5453;
-    return x - Math.floor(x);
-  }
+  function hash(n) { let x = Math.sin(n * 12.9898) * 43758.5453; return x - Math.floor(x); }
   let seed = 1;
   function drawAvatar() {
     avatar.innerHTML = "";
@@ -214,7 +206,6 @@
     loader.appendChild(d);
   }
 
-  // LineScroller: vertical strip of tick lines, the bright pill follows page scroll.
   const scroller = q("#scroller");
   for (let i = 0; i < 21; i++) scroller.appendChild(document.createElement("i"));
   function movePill() {
