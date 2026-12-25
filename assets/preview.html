@@ -25,7 +25,6 @@
     box-shadow: var(--glass-sheen), var(--glass-shadow); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
 
   .screen { max-width: 420px; margin: 0 auto; min-height: 100vh; padding: 22px 18px 140px; display: flex; flex-direction: column; gap: 18px; }
-
   .top { display: flex; align-items: center; justify-content: space-between; }
   .mark { display: inline-flex; align-items: center; gap: 6px; font-family: var(--font-heading); font-size: 18px; font-weight: 700; letter-spacing: -0.01em; }
   .mark svg { width: 15px; height: 15px; display: block; color: var(--ink); }
@@ -50,6 +49,15 @@
 
   .surface { height: 92px; border-radius: 20px; }
 
+  /* Chart: dotted grid as the rectangle, no outline */
+  .chart { position: relative; height: 132px;
+    background-image: radial-gradient(rgba(255,255,255,0.30) 1px, transparent 1px); background-size: 12px 12px; background-position: 6px 6px; }
+  .chart svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .ranges { display: flex; gap: 8px; }
+  .ranges button { height: 30px; padding: 0 13px; border-radius: 999px; background: var(--glass-fill); border: 1px solid var(--line);
+    color: var(--mute); font-family: var(--font-heading); font-size: 12px; font-weight: 600; cursor: pointer; }
+  .ranges button.on { color: var(--ink); border-color: rgba(255,255,255,0.6); }
+
   .list { display: flex; flex-direction: column; gap: 8px; }
   .row { display: flex; align-items: center; gap: 10px; padding: 8px 12px; border-radius: 14px; }
   .row .sq { width: 34px; height: 34px; border-radius: 8px; background: linear-gradient(135deg, #3a3a3c, #8c8c8a); flex: none; }
@@ -63,24 +71,20 @@
   .card p { margin: 0; font-size: 10.5px; line-height: 1.5; color: var(--mute); }
 
   .stream { display: flex; flex-direction: column; gap: 10px; }
-
   .progress { height: 4px; border-radius: 999px; background: var(--line); overflow: hidden; position: relative; }
   .progress b { position: absolute; top: 0; bottom: 0; width: 34%; border-radius: 999px; background: var(--ink);
     animation: stream 1.4s cubic-bezier(0.45,0,0.25,1) infinite; }
   @keyframes stream { 0% { left: -34%; } 100% { left: 100%; } }
-
   .loader { display: flex; align-items: center; gap: 4px; height: 12px; }
   .loader i { display: block; width: 3px; height: 3px; border-radius: 999px; background: var(--ink); animation: dot 1.4s ease-in-out infinite; }
   @keyframes dot { 0%, 100% { opacity: 0.2; } 50% { opacity: 1; } }
 
-  /* Chips */
   .filters { display: flex; gap: 6px; flex-wrap: wrap; }
   .fchip { display: inline-flex; align-items: center; gap: 5px; height: 30px; padding: 0 12px; border-radius: 999px;
     background: var(--surface-2); border: 1px solid var(--line); color: var(--ink); font-family: var(--font-heading); font-size: 12px; font-weight: 600; cursor: pointer; }
   .fchip svg { width: 11px; height: 11px; }
   .fchip.on { background: var(--ink); border-color: transparent; color: var(--paper); }
 
-  /* Skeleton */
   .skeleton { display: flex; flex-direction: column; gap: 8px; }
   .skrow { display: flex; align-items: center; gap: 10px; padding: 8px; border-radius: 14px;
     background: var(--glass-fill); border: 1px solid var(--line); animation: breathe 1.8s ease-in-out infinite; }
@@ -89,7 +93,6 @@
   .skrow .bars span { display: block; height: 8px; border-radius: 999px; background: var(--line); }
   @keyframes breathe { 0%, 100% { opacity: 1; } 50% { opacity: 0.65; } }
 
-  /* EmptyState */
   .empty { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 22px 0; }
   .empty svg.reason { width: 24px; height: 24px; color: var(--mute); }
   .empty p { margin: 0; font-size: 12px; color: var(--mute); }
@@ -98,7 +101,6 @@
     font-family: var(--font-heading); font-size: 13px; font-weight: 600; cursor: pointer; }
   .empty .cta svg { width: 12px; height: 12px; }
 
-  /* Toast */
   .toasts { display: flex; gap: 8px; flex-wrap: wrap; }
   .toast { display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 16px; border-radius: 999px;
     background: var(--glass-fill); border: 1px solid var(--glass-edge); box-shadow: var(--glass-sheen), var(--glass-shadow);
@@ -161,7 +163,8 @@
       </div>
     </div>
 
-    <div class="glass surface"></div>
+    <div class="chart" id="chart"></div>
+    <div class="ranges" id="ranges"><button class="on">1D</button><button>1W</button><button>1M</button></div>
 
     <div class="glass card">
       <div class="thumb"></div>
@@ -233,6 +236,11 @@
     b.classList.add("on");
   }));
 
+  document.querySelectorAll("#ranges button").forEach((b) => b.addEventListener("click", () => {
+    document.querySelectorAll("#ranges button").forEach((x) => x.classList.remove("on"));
+    b.classList.add("on");
+  }));
+
   document.querySelectorAll("#tabs button").forEach((b) => b.addEventListener("click", () => {
     document.querySelectorAll("#tabs button").forEach((x) => x.classList.remove("on"));
     b.classList.add("on");
@@ -242,6 +250,23 @@
     document.querySelectorAll("#nav button").forEach((x) => x.classList.remove("on"));
     b.classList.add("on");
   }));
+
+  // Chart: white line with soft fill over the dotted grid (the grid is the rectangle, no outline).
+  (function drawChart() {
+    const host = q("#chart");
+    const series = [0.22, 0.30, 0.26, 0.38, 0.34, 0.46, 0.42, 0.55, 0.50, 0.64, 0.60, 0.72, 0.68, 0.82];
+    const w = 100, h = 100;
+    const pts = series.map((v, i) => [i / (series.length - 1) * w, h - v * 82 - 9]);
+    const line = pts.map((p, i) => (i ? "L" : "M") + p[0].toFixed(1) + "," + p[1].toFixed(1)).join(" ");
+    const area = line + " L" + w + "," + h + " L0," + h + " Z";
+    const last = pts[pts.length - 1];
+    host.innerHTML =
+      '<svg viewBox="0 0 100 100" preserveAspectRatio="none">' +
+      '<path d="' + area + '" fill="rgba(255,255,255,0.08)"/>' +
+      '<path d="' + line + '" fill="none" stroke="#f5f5f3" stroke-width="1" vector-effect="non-scaling-stroke"/>' +
+      '</svg>' +
+      '<span style="position:absolute;left:' + (last[0] - 1.4) + '%;top:' + (last[1] - 1.4) + '%;width:7px;height:7px;border-radius:999px;background:#f5f5f3"></span>';
+  })();
 
   const avatar = q("#avatar");
   function hash(n) { let x = Math.sin(n * 12.9898) * 43758.5453; return x - Math.floor(x); }
