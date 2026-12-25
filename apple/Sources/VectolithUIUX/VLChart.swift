@@ -1,7 +1,7 @@
 import SwiftUI
 
 /// Compact price chart: the dotted grid is the rectangle (no outline), a white line with a soft fill,
-/// range pills below, and an empty state when there are no points yet.
+/// range pills below, and an empty state that keeps a faint flat line behind the message.
 public struct VLChart: View {
     public enum Range: String, CaseIterable { case day = "1D", week = "1W", month = "1M" }
     private let points: [Double]
@@ -28,7 +28,13 @@ public struct VLChart: View {
                         }
                         y += step
                     }
-                    guard points.count > 1 else { return }
+                    if points.count < 2 {
+                        var flat = Path()
+                        flat.move(to: CGPoint(x: 0, y: size.height / 2))
+                        flat.addLine(to: CGPoint(x: size.width, y: size.height / 2))
+                        context.stroke(flat, with: .color(Color.white.opacity(0.18)), style: StrokeStyle(lineWidth: 1.5, lineCap: .round))
+                        return
+                    }
                     let minV = points.min() ?? 0, maxV = points.max() ?? 1
                     let span = max(maxV - minV, 0.0001)
                     var line = Path()
