@@ -24,12 +24,13 @@
   .glass { background: var(--glass-fill); border: 1px solid var(--glass-edge);
     box-shadow: var(--glass-sheen), var(--glass-shadow); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
 
-  .screen { max-width: 420px; margin: 0 auto; min-height: 100vh; padding: 22px 18px 120px; display: flex; flex-direction: column; gap: 18px; }
+  .screen { max-width: 420px; margin: 0 auto; min-height: 100vh; padding: 22px 18px 140px; display: flex; flex-direction: column; gap: 18px; }
 
   .top { display: flex; align-items: center; justify-content: space-between; }
   .mark { display: inline-flex; align-items: center; gap: 6px; font-family: var(--font-heading); font-size: 18px; font-weight: 700; letter-spacing: -0.01em; }
   .mark svg { width: 15px; height: 15px; display: block; color: var(--ink); }
   .num { font-family: var(--font-heading); font-variant-numeric: tabular-nums; font-feature-settings: "tnum" 1; font-weight: 600; }
+  svg { display: block; }
 
   .profile { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 20px; }
   .avatar { width: 46px; height: 46px; border-radius: 999px; border: 1px solid var(--glass-edge); background: var(--glass-fill); overflow: hidden;
@@ -71,6 +72,39 @@
   .loader { display: flex; align-items: center; gap: 4px; height: 12px; }
   .loader i { display: block; width: 3px; height: 3px; border-radius: 999px; background: var(--ink); animation: dot 1.4s ease-in-out infinite; }
   @keyframes dot { 0%, 100% { opacity: 0.2; } 50% { opacity: 1; } }
+
+  /* Chips */
+  .filters { display: flex; gap: 6px; flex-wrap: wrap; }
+  .fchip { display: inline-flex; align-items: center; gap: 5px; height: 30px; padding: 0 12px; border-radius: 999px;
+    background: var(--surface-2); border: 1px solid var(--line); color: var(--ink); font-family: var(--font-heading); font-size: 12px; font-weight: 600; cursor: pointer; }
+  .fchip svg { width: 11px; height: 11px; }
+  .fchip.on { background: var(--ink); border-color: transparent; color: var(--paper); }
+
+  /* Skeleton */
+  .skeleton { display: flex; flex-direction: column; gap: 8px; }
+  .skrow { display: flex; align-items: center; gap: 10px; padding: 8px; border-radius: 14px;
+    background: var(--glass-fill); border: 1px solid var(--line); animation: breathe 1.8s ease-in-out infinite; }
+  .skrow .block { width: 34px; height: 34px; border-radius: 8px; background: var(--line); flex: none; }
+  .skrow .bars { display: flex; flex-direction: column; gap: 6px; }
+  .skrow .bars span { display: block; height: 8px; border-radius: 999px; background: var(--line); }
+  @keyframes breathe { 0%, 100% { opacity: 1; } 50% { opacity: 0.65; } }
+
+  /* EmptyState */
+  .empty { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 22px 0; }
+  .empty svg.reason { width: 24px; height: 24px; color: var(--mute); }
+  .empty p { margin: 0; font-size: 12px; color: var(--mute); }
+  .empty .cta { display: inline-flex; align-items: center; gap: 6px; height: 40px; padding: 0 18px; border-radius: 999px;
+    background: var(--glass-fill); border: 1px solid var(--glass-edge); box-shadow: var(--glass-sheen); color: var(--ink);
+    font-family: var(--font-heading); font-size: 13px; font-weight: 600; cursor: pointer; }
+  .empty .cta svg { width: 12px; height: 12px; }
+
+  /* Toast */
+  .toasts { display: flex; gap: 8px; flex-wrap: wrap; }
+  .toast { display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 16px; border-radius: 999px;
+    background: var(--glass-fill); border: 1px solid var(--glass-edge); box-shadow: var(--glass-sheen), var(--glass-shadow);
+    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); font-size: 12px; font-weight: 600; color: var(--ink); }
+  .toast svg { width: 13px; height: 13px; }
+  .toast.err { color: #ff7777; }
 
   .toggle-wrap { display: flex; align-items: center; justify-content: space-between; font-size: 12px; }
   .track { width: 62px; height: 34px; border-radius: 999px; border: 1px solid var(--glass-edge); background: var(--glass-fill);
@@ -136,10 +170,32 @@
 
     <div class="tabs" id="tabs"><button class="on">TABS</button><button>LISTS</button><button>SETS</button></div>
 
+    <div class="filters" id="filters">
+      <button class="fchip on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>All</button>
+      <button class="fchip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M4 18l5-5 4 4 3-3 4 4"/></svg>Art</button>
+      <button class="fchip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg>Music</button>
+      <button class="fchip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 12l-8 8-8-8 8-8z"/><circle cx="12" cy="12" r="1.6"/></svg>Tags</button>
+    </div>
+
     <div class="list">
       <div class="glass row"><span class="sq"></span><span class="meta"><b>Item Title</b><small class="num">&#8593; 12%</small></span><span class="val num">$142</span></div>
       <div class="glass row"><span class="sq"></span><span class="meta"><b>Night Harbor</b><small class="num">&#8595; 4%</small></span><span class="val num">$86</span></div>
-      <div class="glass row"><span class="sq"></span><span class="meta"><b>Salt &amp; Glass</b><small class="num">&#8593; 9%</small></span><span class="val num">$230</span></div>
+    </div>
+
+    <div class="skeleton">
+      <div class="skrow"><span class="block"></span><span class="bars"><span style="width:110px"></span><span style="width:64px"></span></span></div>
+      <div class="skrow"><span class="block"></span><span class="bars"><span style="width:92px"></span><span style="width:52px"></span></span></div>
+    </div>
+
+    <div class="empty">
+      <svg class="reason" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/><path d="M4 4l16 16"/></svg>
+      <p>No results</p>
+      <button class="cta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg>Explore</button>
+    </div>
+
+    <div class="toasts">
+      <span class="toast"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.8 2.8L16 9.5"/></svg>Copied</span>
+      <span class="toast err"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9 9l6 6M15 9l-6 6"/></svg>Failed</span>
     </div>
 
     <div class="stream">
@@ -171,6 +227,11 @@
   const q = (s) => document.querySelector(s);
 
   q("#toggle").addEventListener("click", (e) => e.currentTarget.classList.toggle("off"));
+
+  document.querySelectorAll("#filters .fchip").forEach((b) => b.addEventListener("click", () => {
+    document.querySelectorAll("#filters .fchip").forEach((x) => x.classList.remove("on"));
+    b.classList.add("on");
+  }));
 
   document.querySelectorAll("#tabs button").forEach((b) => b.addEventListener("click", () => {
     document.querySelectorAll("#tabs button").forEach((x) => x.classList.remove("on"));
