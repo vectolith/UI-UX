@@ -15,9 +15,20 @@ public enum VLColor {
 }
 
 public enum VLRadius {
+    public static let small: CGFloat = 4
     public static let medium: CGFloat = 10
     public static let large: CGFloat = 14
     public static let card: CGFloat = 16
+    public static let pill: CGFloat = 999
+}
+
+public enum VLSpace {
+    public static let s1: CGFloat = 4
+    public static let s2: CGFloat = 8
+    public static let s3: CGFloat = 12
+    public static let s4: CGFloat = 16
+    public static let s6: CGFloat = 24
+    public static let s8: CGFloat = 32
 }
 
 public enum VLMotion {
