@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Liquid Glass surface: translucent fill, blurred backdrop, specular hairline edge, inner highlight.
+/// Liquid Glass surface: translucent fill, blurred backdrop, hairline edge, a single soft top highlight.
 public struct VLGlassSurface<Content: View>: View {
     private let style: Style
     private let content: Content
@@ -14,17 +14,17 @@ public struct VLGlassSurface<Content: View>: View {
 
     public var body: some View {
         content
-            .background(.ultraThinMaterial)
+            .background(.thinMaterial)
             .background(
                 LinearGradient(
-                    colors: [Color.white.opacity(0.14), Color.white.opacity(0.055)],
+                    colors: [Color.white.opacity(0.07), Color.white.opacity(0.03)],
                     startPoint: .top, endPoint: .bottom
                 )
             )
-            .overlay(alignment: .top) { Color.white.opacity(0.30).frame(height: 1) }
-            .overlay { shape.strokeBorder(Color.white.opacity(0.20), lineWidth: 1) }
+            .overlay(alignment: .top) { Color.white.opacity(0.14).frame(height: 1) }
+            .overlay { shape.strokeBorder(Color.white.opacity(0.12), lineWidth: 1) }
             .clipShape(shape)
-            .shadow(color: Color.black.opacity(0.42), radius: 15, y: 10)
+            .shadow(color: Color.black.opacity(0.30), radius: 9, y: 6)
     }
 
     private var shape: AnyShape {

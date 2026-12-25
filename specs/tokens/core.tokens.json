@@ -13,12 +13,12 @@
     "danger": { "value": "#FF7777" }
   },
   "glass": {
-    "fill": { "value": "linear-gradient(180deg, rgba(255,255,255,0.14), rgba(255,255,255,0.055))" },
-    "fillHover": { "value": "linear-gradient(180deg, rgba(255,255,255,0.20), rgba(255,255,255,0.085))" },
-    "edge": { "value": "rgba(255,255,255,0.20)" },
-    "sheen": { "value": "inset 0 1px 0 rgba(255,255,255,0.30), inset 0 -1px 0 rgba(255,255,255,0.07)" },
-    "shadow": { "value": "0 10px 30px rgba(0,0,0,0.42)" },
-    "blur": { "value": "20px" }
+    "fill": { "value": "linear-gradient(180deg, rgba(255,255,255,0.07), rgba(255,255,255,0.03))" },
+    "fillHover": { "value": "linear-gradient(180deg, rgba(255,255,255,0.11), rgba(255,255,255,0.05))" },
+    "edge": { "value": "rgba(255,255,255,0.12)" },
+    "sheen": { "value": "inset 0 1px 0 rgba(255,255,255,0.14)" },
+    "shadow": { "value": "0 6px 18px rgba(0,0,0,0.32)" },
+    "blur": { "value": "14px" }
   },
   "radius": { "small": { "value": "4px" }, "medium": { "value": "10px" }, "large": { "value": "14px" }, "card": { "value": "16px" }, "pill": { "value": "999px" } },
   "space": { "1": { "value": "4px" }, "2": { "value": "8px" }, "3": { "value": "12px" }, "4": { "value": "16px" }, "6": { "value": "24px" }, "8": { "value": "32px" } },

@@ -85,9 +85,9 @@ object VLZ {
 }
 
 object VLGlass {
-    const val blur = 20
+    const val blur = 14
     const val scrollThumbAlpha = 0.55f
-    val fill: List<Color> = listOf(Color(0x24FFFFFF), Color(0x0EFFFFFF))
-    val edge = Color(0x33FFFFFF)
-    val sheen = Color(0x4DFFFFFF)
+    val fill: List<Color> = listOf(Color(0x12FFFFFF), Color(0x08FFFFFF))
+    val edge = Color(0x1FFFFFFF)
+    val sheen = Color(0x24FFFFFF)
 }
