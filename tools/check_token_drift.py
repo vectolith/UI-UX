@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Every colour, radius, motion and space token must exist in both platform theme files."""
+"""Every token in the spec must exist in both platform theme files."""
 import json
 import pathlib
 import re
@@ -11,11 +11,13 @@ FILES = {
     "apple": ROOT / "apple" / "Sources" / "VectolithUIUX" / "VLTheme.swift",
     "android": ROOT / "android" / "src" / "main" / "kotlin" / "com" / "vectolith" / "uiux" / "Theme.kt",
 }
-GROUPS = ("color", "radius", "motion", "space")
+GROUPS = ("color", "radius", "motion", "space", "typography", "icon", "opacity", "stroke", "elevation", "focus", "z")
 
 
 def constant_name(group, leaf):
-    return f"s{leaf}" if group == "space" else leaf
+    if group in ("space", "elevation"):
+        return f"s{leaf}"
+    return leaf
 
 
 def main():

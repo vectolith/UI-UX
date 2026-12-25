@@ -1,0 +1,1 @@
+{ "name": "LineScroller", "description": "Immersive thin equal-width scroll line: appears while scrolling and fades after it stops, like the Apple scroll indicator.", "platforms": ["apple", "android"], "variants": ["vertical"], "tokens": ["color.white", "motion.fast", "radius.pill", "opacity.thumb"], "states": ["hidden", "visible", "idle"] }

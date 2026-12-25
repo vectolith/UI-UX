@@ -22,5 +22,18 @@
   },
   "radius": { "small": { "value": "4px" }, "medium": { "value": "10px" }, "large": { "value": "14px" }, "card": { "value": "16px" }, "pill": { "value": "999px" } },
   "space": { "1": { "value": "4px" }, "2": { "value": "8px" }, "3": { "value": "12px" }, "4": { "value": "16px" }, "6": { "value": "24px" }, "8": { "value": "32px" } },
-  "motion": { "fast": { "value": "120ms" }, "normal": { "value": "180ms" }, "easing": { "value": "cubic-bezier(0.2, 0, 0, 1)" } }
+  "motion": { "fast": { "value": "120ms" }, "normal": { "value": "180ms" }, "easing": { "value": "cubic-bezier(0.2, 0, 0, 1)" } },
+  "typography": {
+    "display": { "value": "28/34 semibold" },
+    "title": { "value": "20/26 semibold" },
+    "body": { "value": "14/20 regular" },
+    "caption": { "value": "12/16 regular" },
+    "numeric": { "value": "tabular semibold" }
+  },
+  "icon": { "small": { "value": "12px" }, "medium": { "value": "16px" }, "large": { "value": "20px" }, "xlarge": { "value": "24px" } },
+  "opacity": { "disabled": { "value": "0.45" }, "scrim": { "value": "0.65" }, "thumb": { "value": "0.55" } },
+  "stroke": { "hairline": { "value": "1px" }, "underline": { "value": "2px" } },
+  "elevation": { "0": { "value": "none" }, "1": { "value": "0 4px 12px rgba(0,0,0,0.30)" }, "2": { "value": "0 10px 30px rgba(0,0,0,0.42)" }, "3": { "value": "0 16px 48px rgba(0,0,0,0.55)" } },
+  "focus": { "width": { "value": "2px" }, "offset": { "value": "3px" } },
+  "z": { "header": { "value": "50" }, "bottomNav": { "value": "40" }, "sheetScrim": { "value": "60" }, "sheet": { "value": "61" }, "dialog": { "value": "70" } }
 }
